@@ -90,13 +90,15 @@
   "gmail_local": {
     "oauth_client_file_present": true,
     "oauth_client_configured": true,
-    "authenticated_token_present": false,
-    "authenticated_token_configured": false,
-    "connected": false,
-    "connection_checked": false,
-    "scopes": [],
+    "authenticated_token_present": true,
+    "authenticated_token_configured": true,
+    "connected": true,
+    "connection_checked": true,
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ],
     "capabilities": {
-      "profile_metadata": "NOT_VERIFIED",
+      "profile_metadata": "VERIFIED",
       "message_read": "NOT_TESTED",
       "message_search": "NOT_TESTED",
       "send": "NOT_IMPLEMENTED",
@@ -104,8 +106,8 @@
       "mailbox_changes": "NOT_IMPLEMENTED"
     },
     "codex_gmail_plugin": "SEPARATE_CONNECTION_NOT_CHECKED",
-    "error_code": "USER_AUTHORIZATION_REQUIRED",
-    "checked_at": "2026-12-11T21:49:20.289220+00:00",
+    "error_code": null,
+    "checked_at": "2026-12-11T21:56:21.716948+00:00",
     "provider": "gmail-local-oauth"
   },
   "gmail_connector": {
@@ -120,11 +122,23 @@
     "hashes_preserved": true,
     "private_acl_restricted": true,
     "git_ignored": true,
-    "candidate_content_used_for_verification": false
+    "candidate_content_used_for_verification": false,
+    "gmail_token_secured": true,
+    "gmail_token_acl_user_and_system_only": true
   },
   "automated_tests": {
     "passed": 168,
     "skipped": 0,
     "seconds": 41.73
+  },
+  "gmail_followup": {
+    "checked_at": "2026-12-11T21:56:21.716948+00:00",
+    "dashboard_mode": "LIVE_VERIFIED",
+    "email_contents_read": false,
+    "messages_sent": false,
+    "new_paid_model_calls": 0,
+    "accounted_model_spend_usd": 0.000834,
+    "outstanding_reserved_usd": 0.0,
+    "full_suite_rerun": false
   }
 }

@@ -13,7 +13,7 @@ CareerFlow uses explicit providers. Selecting a live provider does not silently 
 | Direct Firecrawl | `RetrievalClient`: read-only search/scrape using a separate direct key and official v2 API | Live credential check, one public `example.com` scrape and one one-result search passed; no candidate content used |
 | Nasiko model router | Separate `LLMService` route requiring explicit endpoint, credential and reviewed upper-bound prices | Settings absent; no routed generation, hosted deployment or hosted trace verified |
 | Nasiko MCP gateway | `RetrievalClient`: initialized JSON-RPC catalog discovery, exact granted read-only tool names and inbound flow authorization | Mocked behavior verified; URL/token and authorized flow absent, so no live gateway call verified |
-| Gmail | Connected Codex plugin profile check; separate private local OAuth client configuration | Plugin profile access succeeded; CareerFlow's OAuth token is not authorized and no Gmail messages were processed |
+| Gmail | Connected Codex plugin and CareerFlow's own local OAuth verified independently | Local token has exactly `gmail.readonly`; live profile request succeeded at `2026-12-11T21:56:21.716948Z`. Email reading/search remain untested; no sending/draft methods exist |
 | Local telemetry | Structured JSONL with workflow/activity identifiers, PID, timings and error type | No prompts, candidate content, API keys, or invented token/cost metrics are logged |
 | Sandbox submission | Separate local persistent portal and idempotency receipts | Crash after portal acceptance recovered with two submit activity attempts and exactly one receipt; no real ATS submission |
 

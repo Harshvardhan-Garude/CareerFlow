@@ -67,7 +67,8 @@ Profile editing invalidates approval, and the API/UI includes material regenerat
 | Candidate, contacts, fixture opportunities and synthetic employer policies | FIXTURE |
 | Application submission and recruiter/referral events | SANDBOX |
 | Nasiko-compatible router and read-only MCP adapters | Implemented/mocked tests; unwired normal flow, no hosted verification |
-| Gmail, LinkedIn or real ATS integration | Not implemented |
+| Gmail | Local read-only OAuth/profile connectivity verified; mailbox search/response processing not implemented |
+| LinkedIn or real ATS integration | Not implemented |
 | Production identity, multi-user authorization, hosted deployment | Not implemented |
 
 ## Reproduce
@@ -87,4 +88,6 @@ The updated complete suite passed **168 tests in 41.73 seconds with no skips**. 
 
 One real direct OpenAI request used `gpt-5.4-mini`: **469 input tokens, 107 output tokens, conservative estimated cost $0.000834**. An identical request in a fresh process used the persistent cache: paid attempts stayed at one and incremental cost was zero. No outstanding reservation remained. Direct Firecrawl returned a public example.com page and one public search result. These live checks used synthetic/public input only.
 
-Nasiko gateway configuration and hosted invocation are absent; local Gmail OAuth still requires Google consent. They are explicitly unverified, not skipped tests reported as successes. The connected Codex Gmail plugin passed a separate profile check. Private OAuth/resume files were moved with content-hash verification and restricted ACLs; neither was committed or included in model/retrieval inputs. Public metadata evidence: [integration-checks.json](evidence/integration-checks.json). Full status: [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).
+Nasiko gateway configuration and hosted invocation are absent and explicitly unverified. After Google consent, CareerFlow's local OAuth token passed the live profile connectivity check at `2026-12-11T21:56:21.716948Z`, with exactly `gmail.readonly` scope. The request selected only `historyId`; its response body was not parsed or persisted. No message search/read, send, draft or mailbox-change request was made. The connected Codex Gmail plugin had independently passed a separate profile check.
+
+Private OAuth/resume files were moved with content-hash verification and restricted ACLs; the new Gmail token also has access restricted to the current Windows user and SYSTEM. All remain ignored by Git and absent from model/retrieval inputs. The live dashboard reported Gmail `LIVE_VERIFIED` after the check. No model call was made during Gmail verification: accounted spending remains $0.000834, one paid attempt and zero outstanding reservations. This follow-up updated documentation/evidence without rerunning the already-passing 168-test code suite. Public metadata: [integration-checks.json](evidence/integration-checks.json). Full status: [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).

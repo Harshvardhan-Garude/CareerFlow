@@ -106,7 +106,7 @@ flowchart LR
 
 SQLite is the source of truth for transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).
 
-Optional OpenAI, Nasiko and offline model providers now use validated JSON, a persistent $2.50 operational/$3 hard spending limit and restart-safe result caching. Direct OpenAI and Firecrawl were verified independently with synthetic/public inputs; the OpenAI check cost an estimated $0.000834. The normal application lifecycle remains deterministic. Nasiko hosting/gateway credentials and local Gmail consent remain pending. See the [integration status report](docs/INTEGRATION_STATUS.md). No hosted Nasiko tracing is claimed.
+Optional OpenAI, Nasiko and offline model providers now use validated JSON, a persistent $2.50 operational/$3 hard spending limit and restart-safe result caching. Direct OpenAI and Firecrawl were verified independently with synthetic/public inputs; the OpenAI check cost an estimated $0.000834. CareerFlow's own Gmail OAuth connection passed a profile-only check with exactly `gmail.readonly` access. Mailbox processing remains future work. The normal application lifecycle remains deterministic. Nasiko hosting/gateway configuration remains pending. See the [integration status report](docs/INTEGRATION_STATUS.md). No hosted Nasiko tracing is claimed.
 
 ## Data, attribution and limits
 
@@ -128,7 +128,7 @@ See [the current handoff](docs/HANDOFF.md) for implemented scope and remaining w
 # Separate routes; missing credentials are reported explicitly:
 .\.venv\Scripts\python.exe scripts/verify_integrations.py --provider firecrawl --live
 .\.venv\Scripts\python.exe scripts/verify_integrations.py --provider gateway --live
-# Local Gmail: explicit user sign-in, then profile connectivity only:
+# First-time Gmail setup only; skip authorization when the private token already works:
 .\.venv\Scripts\python.exe scripts/setup_gmail.py authorize
 .\.venv\Scripts\python.exe scripts/verify_integrations.py --provider gmail --live
 ```

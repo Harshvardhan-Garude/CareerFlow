@@ -10,7 +10,9 @@ Updated December 11, 2026. The end-to-end CareerFlow MVP runs. This is the compl
 4. **Materials and memory:** grounded Markdown resumes, known-contact drafts, manual edit review, actual Relate relationship retrieval and measured local audit.
 5. **Dashboard:** ranked opportunities, profile, policy evidence, application controls, tracker and recovery timeline. Regeneration, explicit reconsideration and lookup-only reconciliation are available.
 6. **Providers:** live read-only Greenhouse discovery and official Google policy verification, with explicit unknown/fixture modes.
-7. **Verification:** **78 tests passed, no skips**; real A/B/C recovery passed; native referral/follow-up timer-expiry proof passed; browser flow exercised. Exact evidence is in `VERIFICATION.md`.
+7. **Verification:** original 78-test MVP suite passed; the expanded suite now passes **168 tests with no skips**. Real A/B/C recovery and native referral/follow-up timers passed. Exact evidence is in `VERIFICATION.md`.
+8. **Guarded providers:** official OpenAI SDK, structured/evidence-validated suggestions, persistent $2.50 operational/$3 hard spending budget and restart-safe cache; direct OpenAI and Firecrawl live checks passed.
+9. **Private integration setup:** OAuth client, read-only Gmail token, LaTeX resume and model ledger secured locally. CareerFlow's own Gmail profile connectivity is verified after user consent; no mailbox contents were retrieved.
 
 Setup/run/test scripts, dependency lock, `.env.example`, attribution, architecture and three-minute demo instructions are present.
 
@@ -22,7 +24,7 @@ The sanitized implementation and evidence are published to `codex/careerflow-mvp
 
 - Hosted Nasiko deployment, actual routed model calls and hosted traces; compatibility adapters exist but are unwired to normal assessment.
 - More official company-policy sources and live job platforms.
-- Real ATS submission, Gmail/LinkedIn integration and outbound messaging.
+- Real ATS submission, Gmail message retrieval/response processing, LinkedIn integration and outbound messaging.
 - Production authentication, multi-user authorization and hosted operation.
 - Repeated follow-up campaigns, mailbox synchronization and polished resume document export.
 
