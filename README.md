@@ -104,7 +104,7 @@ flowchart LR
     WF --> T[Durable timers and approval events]
 ```
 
-SQLite is the source of truth for money-free transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).
+SQLite is the source of truth for transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).
 
 Nasiko-compatible router and read-only MCP gateway adapters are included, but they are **not wired into the normal assessment flow or verified against a hosted Nasiko deployment**. Current reasoning is local and deterministic; model calls are zero and token usage is unavailable. No hosted Nasiko tracing is claimed.
 

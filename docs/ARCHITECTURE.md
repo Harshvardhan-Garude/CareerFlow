@@ -42,6 +42,8 @@ The controlled test flag exits only the current worker after the portal commits 
 
 This is retry-safe behavior for the implemented portal. It is not a universal exactly-once guarantee for arbitrary future ATS APIs. A real provider would need an equivalent stable request key, receipt lookup, or a manual reconciliation path.
 
+The explicit reconciliation control only looks up a receipt and validates its key, payload hash and application/candidate/job identity. A missing or mismatched receipt stays uncertain. Separately, reconsideration after corrected facts starts a new `-review-N` deliberation for a completed held/review case. That deliberate new assessment is distinct from crash recovery, which preserves the existing workflow ID.
+
 ## Event ordering and follow-ups
 
 Referral waiting starts after the user confirms the prepared request was sent. This confirmation records an interaction; the app itself sends nothing. A referral event or the timer resolves the wait. Human approval remains a separate event.
@@ -72,4 +74,4 @@ The LOCAL workflow backend persists phases/deadlines for offline testing. It is 
 | `careerflow/api.py`, `careerflow/static/` | Dashboard, controls and normalized event API |
 | `scripts/live_demo.py` | Reproducible A/B/C test with owned worker processes |
 
-Historical generic quickstart evidence is retained separately. Current product evidence and pending limits belong in `VERIFICATION.md`.
+Historical generic quickstart evidence is retained separately. Current product evidence and scope limits are recorded in [VERIFICATION.md](VERIFICATION.md).

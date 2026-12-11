@@ -6,6 +6,8 @@ Verified December 11, 2026. This report distinguishes native cloud execution, ac
 
 The final complete-suite run passed **78 tests in 14.87 seconds, with no skips**. No skipped integration test is counted as passed. This comprises domain invariants, workflow behavior, providers/memory and API flows; actual live checks below were run separately.
 
+The published commit `e5f3e1d` also passed [GitHub Actions on Ubuntu with Python 3.12](https://github.com/Harshvardhan-Garude/CareerFlow/actions/runs/48874167133), including locked dependency installation and the complete offline test suite. Cloud crash tests remain separate from CI.
+
 Coverage includes:
 
 - Rolling 30-day boundaries, cooldown equality, mixed-case company identity, rejected applications and incomplete/future history.
@@ -49,7 +51,7 @@ Profile editing invalidates approval, and the API/UI includes material regenerat
 
 ## Live read-only providers
 
-- Greenhouse: a read-only Anthropic board request returned five full descriptions of 7,347–12,136 characters. Stable source URLs and content lengths are recorded in `.local/provider-live-check.json`.
+- Greenhouse: a read-only Anthropic board request returned five full descriptions of 7,347–12,136 characters. Stable source URLs and content lengths are recorded in [evidence/provider-live-check.json](evidence/provider-live-check.json).
 - Google official policy: fetched and verified at `2026-12-11T20:41:03.718321Z`. The source supported three applications in a rolling 30-day window and 90 days before applying to the same job again. Referral-before-application ordering remains unknown. [Official source](https://support.google.com/googlecareers/answer/6095391).
 - These checks retrieved public data only. No ATS submission endpoint was called.
 

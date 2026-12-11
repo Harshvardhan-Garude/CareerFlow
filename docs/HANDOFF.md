@@ -4,7 +4,7 @@ Updated December 11, 2026. **The end-to-end MVP is implemented, 78 automated tes
 
 ## Repository
 
-CareerFlow has its own Git root and origin `https://github.com/Harshvardhan-Garude/CareerFlow.git`, on branch `codex/careerflow-mvp`. No unrelated repository history or remote was reused. The root implementation session owns the final sanitized commit/push; inspect `git status` and `git log -1` for its resulting commit. Keep private `.env`, `.local`, databases, logs, resumes and tokens excluded.
+CareerFlow has its own Git root and origin `https://github.com/Harshvardhan-Garude/CareerFlow.git`, on branch `codex/careerflow-mvp`, which is also the GitHub default branch. The sanitized implementation is published: implementation milestone `1293161`, live evidence/documentation milestone `e5f3e1d`. GitHub Actions passed on the published evidence milestone. Use `git log -1` for the latest documentation commit. No unrelated repository history or remote was reused. Keep private `.env`, `.local`, databases, logs, resumes and tokens excluded.
 
 ## Implemented product
 

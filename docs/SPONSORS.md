@@ -4,7 +4,7 @@ CareerFlow uses explicit providers. Selecting a live provider does not silently 
 
 | Integration | Implementation | Verified scope |
 | --- | --- | --- |
-| Diagrid / Dapr | Real workflow runtime, activities, durable timers and external events; see the workflow and recovery report | Original LangGraph quickstart baseline and crash recovery were verified; CareerFlow-specific evidence is recorded separately in the final verification report |
+| Diagrid / Dapr | Real workflow runtime, activities, durable timers and external events | CareerFlow A/B/C verified against the cloud control plane; same-instance crash recovery, single-receipt reconciliation and native referral/follow-up timer expiry passed |
 | LangGraph | Deterministic candidate/job assessment graph inside workflow activities | Explainable heuristic scoring; it is not a hiring probability and does not claim an LLM call |
 | Neo4j Relate | Embedded `relate-db==1.5.0`, persisted file, graph traversal for candidate evidence, known contacts, company policies and applications | Actual engine tests passed for persistence across reopen, relationship queries, concurrent callers and refreshed projections |
 | Greenhouse | Read-only public Job Board API, full job descriptions and stable company/requisition identities | Live read verified on December 11, 2026: five Anthropic job descriptions retrieved, each 7,347–12,136 characters |
@@ -12,7 +12,7 @@ CareerFlow uses explicit providers. Selecting a live provider does not silently 
 | Nasiko-compatible model router | Optional HTTPS OpenAI-compatible chat endpoint, explicit configuration, measured call duration and returned token usage | Adapter tested with mocked HTTP; hosted Nasiko deployment and tracing have **not** been verified |
 | Nasiko MCP gateway | Optional standard MCP Streamable HTTP client; only granted `firecrawl_search` / `firecrawl_scrape` tools permitted | Implemented configuration path; not live-verified, because credentials/tool grants are unavailable |
 | Local telemetry | Structured JSONL with workflow/activity identifiers, PID, timings and error type | No prompts, candidate content, API keys, or invented token/cost metrics are logged |
-| Sandbox submission | Separate local persistent portal and idempotency receipts | Not a real ATS submission; see the final recovery verification for tested behavior |
+| Sandbox submission | Separate local persistent portal and idempotency receipts | Crash after portal acceptance recovered with two submit activity attempts and exactly one receipt; no real ATS submission |
 
 ## Relate relationship memory
 
@@ -50,7 +50,7 @@ These are new adapters against public SDK/protocol interfaces, not copied starte
 
 ## Integration tests
 
-The provider/memory subset completed **14 tests passed**, using the already-installed reference environment during implementation. The provider tests use mocked HTTP and must not be counted as live integration tests. Relate tests use the real local native engine. The separate live read-only smoke result is kept in ignored `.local/provider-live-check.json`; it includes source URLs, verification timestamp, counts and content lengths, without candidate data or credentials.
+The provider/memory subset completed **14 tests passed**, and the final project suite completed **78 passed with no skips**. The provider tests use mocked HTTP and must not be counted as live integration tests. Relate tests use the real local native engine. The separate [live read-only smoke evidence](evidence/provider-live-check.json) includes source URLs, verification timestamp, counts and content lengths, without candidate data or credentials.
 
 Run this subset in the CareerFlow environment:
 
@@ -58,4 +58,4 @@ Run this subset in the CareerFlow environment:
 .\.venv\Scripts\python.exe -m pytest tests/test_providers.py tests/test_memory.py -q
 ```
 
-The final verification report records the complete project's tests and any additional live workflow checks.
+The [verification report](VERIFICATION.md) records the complete project's tests and live workflow checks.

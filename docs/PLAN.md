@@ -16,7 +16,7 @@ Setup/run/test scripts, dependency lock, `.env.example`, attribution, architectu
 
 ## Final publication
 
-The root implementation session owns sanitized evidence export, staged-file private-data/secret review, commit and push to `codex/careerflow-mvp`. Use current Git state and the final report for the resulting commit. Never force-push or publish private runtime state.
+The sanitized implementation and evidence are published to `codex/careerflow-mvp`, the repository's default branch. Implementation milestone: `1293161`; evidence/documentation milestone: `e5f3e1d`. GitHub Actions passed on the evidence milestone. Staged-file checks excluded private runtime state and credentials. Use current Git state and the final report for the latest documentation commit. Never force-push or publish private runtime state.
 
 ## Deferred scope
 
