@@ -1,0 +1,50 @@
+{
+  "linkedin": {
+    "run_id": "9c32784d7ad542e8a363efcd4c9b97f3",
+    "workflow_id": "cf-v2-9c32784d7ad542e8a363efcd4c9b97f3",
+    "status": "DISCOVERY_COMPLETE",
+    "workflow": "COMPLETED",
+    "error": null,
+    "job_count": 69,
+    "metadata": {
+      "messages_found": 10,
+      "message_limit": 10,
+      "lookback_days": 7,
+      "last_poll_at": "2026-12-11T22:35:11.524323+00:00",
+      "mailbox_mutations": 0,
+      "model_calls": 0,
+      "raw_messages_local_only": true
+    },
+    "processed": null
+  },
+  "responses": {
+    "run_id": "2ca00c95a8ef4e74a9517ea48329d78f",
+    "workflow_id": "cf-v2-2ca00c95a8ef4e74a9517ea48329d78f",
+    "status": "MAIL_COMPLETE",
+    "workflow": "COMPLETED",
+    "error": null,
+    "job_count": 0,
+    "metadata": {
+      "cache_hits": 0,
+      "checked_at": "2026-12-11T22:35:13.757611+00:00",
+      "events_for_review": 4,
+      "events_matched": 0,
+      "has_more": false,
+      "lookback_days": 7,
+      "mailbox_mutations": 0,
+      "message_limit": 5,
+      "messages_fetched": 4,
+      "messages_found": 4,
+      "mode": "LIVE",
+      "model_calls": 0,
+      "purpose": "application_responses",
+      "raw_messages_local_only": true,
+      "source": "gmail-readonly"
+    },
+    "processed": {
+      "duplicates": 0,
+      "processed": 0,
+      "review": 4
+    }
+  }
+}

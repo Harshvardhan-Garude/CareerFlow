@@ -1,0 +1,1114 @@
+{
+  "project": "default",
+  "identity": "durable-agent",
+  "runs": [
+    {
+      "consoleUrl": "https://catalyst.diagrid.io/workflows/durable-agent/cf-v2-6a41872333254d76b8f455bd078416d2?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "execution": {
+        "appId": "durable-agent",
+        "conditions": {
+          "waitingExternalEvent": false
+        },
+        "createdAt": "2026-12-11T22:40:19.684311769Z",
+        "customStatus": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "executionTimeMs": 651708,
+        "input": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "name": "careerflow.opportunity.v2",
+        "previousStatus": "",
+        "startAt": "2026-12-11T22:40:19.689123522Z",
+        "status": "running",
+        "workflowId": "cf-v2-6a41872333254d76b8f455bd078416d2"
+      },
+      "verification": {
+        "eventCount": 43,
+        "status": "unsigned"
+      },
+      "payload_visibility": "Withheld by organization metadata-only data sharing; not empty",
+      "history": [
+        {
+          "date": "2026-12-11T22:44:18.32172323Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "0302f66a-61d8-5c98-a37b-7fe19b1724ac",
+            "task_scheduled_id": "13"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:15.848227731Z",
+          "eventId": "13",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "0302f66a-61d8-5c98-a37b-7fe19b1724ac",
+            "task_scheduled_id": "13"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:15.68992405Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "c42163fa-54cd-5bdd-9874-41fff7d9ee42",
+            "task_scheduled_id": "12"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:04.447472714Z",
+          "eventId": "12",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "c42163fa-54cd-5bdd-9874-41fff7d9ee42",
+            "task_scheduled_id": "12"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:04.289261793Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "30caf961-8046-5191-8bad-505418e96397",
+            "task_scheduled_id": "11"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:00.698762573Z",
+          "eventId": "11",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "30caf961-8046-5191-8bad-505418e96397",
+            "task_scheduled_id": "11"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:00.540609712Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "87a960de-b3dd-5a76-bc26-4346020d3277",
+            "task_scheduled_id": "10"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:00.346163118Z",
+          "eventId": "10",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "87a960de-b3dd-5a76-bc26-4346020d3277",
+            "task_scheduled_id": "10"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:00.189638787Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "6e698b1b-d585-54b2-879e-b4a833f637fd",
+            "task_scheduled_id": "9"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:00.000341967Z",
+          "eventId": "9",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "6e698b1b-d585-54b2-879e-b4a833f637fd",
+            "task_scheduled_id": "9"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:59.843244745Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "fc44e6b0-7860-5e65-bac3-c7028faa2792",
+            "task_scheduled_id": "8"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:59.648411342Z",
+          "eventId": "8",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "fc44e6b0-7860-5e65-bac3-c7028faa2792",
+            "task_scheduled_id": "8"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:59.49235483Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "968539bb-1756-54f8-86a4-ed5c16496f1f",
+            "task_scheduled_id": "7"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:59.290410406Z",
+          "eventId": "7",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "968539bb-1756-54f8-86a4-ed5c16496f1f",
+            "task_scheduled_id": "7"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:59.122494728Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.resume",
+            "task_execution_id": "c32c38ed-544d-55ff-a696-05758a087396",
+            "task_scheduled_id": "6"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:58.940096029Z",
+          "eventId": "6",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.resume",
+            "task_execution_id": "c32c38ed-544d-55ff-a696-05758a087396",
+            "task_scheduled_id": "6"
+          }
+        },
+        {
+          "date": "2026-12-11T22:43:58.778481934Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "resume"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:42.810542865Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "3ef5c7d3-8083-5869-9026-a9de912d8daf",
+            "task_scheduled_id": "5"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:40.670156768Z",
+          "eventId": "5",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "3ef5c7d3-8083-5869-9026-a9de912d8daf",
+            "task_scheduled_id": "5"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:40.506821321Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "d5773031-d8ab-556a-8a93-e3bf106c2a1f",
+            "task_scheduled_id": "4"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:34.600771682Z",
+          "eventId": "4",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "d5773031-d8ab-556a-8a93-e3bf106c2a1f",
+            "task_scheduled_id": "4"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:34.438996022Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "681f332f-e168-52e1-86fe-8523c7b775de",
+            "task_scheduled_id": "3"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:33.567217746Z",
+          "eventId": "3",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "681f332f-e168-52e1-86fe-8523c7b775de",
+            "task_scheduled_id": "3"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:33.401024812Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "394b6596-6b03-5b74-ac9f-6c2b7896850d",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:20.612547426Z",
+          "eventId": "2",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "394b6596-6b03-5b74-ac9f-6c2b7896850d",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:20.465230826Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "5895d8d5-b6fa-51dc-82d8-59ee9ab66c1b",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:19.835368792Z",
+          "eventId": "1",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "5895d8d5-b6fa-51dc-82d8-59ee9ab66c1b",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T22:40:19.684311769Z",
+          "eventId": "",
+          "eventType": "ExecutionStarted",
+          "metadata": {
+            "name": "careerflow.opportunity.v2",
+            "workflow_instance_id": "cf-v2-6a41872333254d76b8f455bd078416d2"
+          }
+        }
+      ]
+    },
+    {
+      "consoleUrl": "https://catalyst.diagrid.io/workflows/durable-agent/cf-v2-7e66e82cb7ce4222ad9d75a62129344f?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "execution": {
+        "appId": "durable-agent",
+        "conditions": {
+          "waitingExternalEvent": false
+        },
+        "createdAt": "2026-12-11T22:44:19.245622841Z",
+        "customStatus": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "executionTimeMs": 412024,
+        "input": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "name": "careerflow.opportunity.v2",
+        "previousStatus": "",
+        "startAt": "2026-12-11T22:44:19.251406814Z",
+        "status": "running",
+        "workflowId": "cf-v2-7e66e82cb7ce4222ad9d75a62129344f"
+      },
+      "verification": {
+        "eventCount": 23,
+        "status": "unsigned"
+      },
+      "payload_visibility": "Withheld by organization metadata-only data sharing; not empty",
+      "history": [
+        {
+          "date": "2026-12-11T22:44:54.361953135Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "80e06057-6e34-59dd-a749-79bfc9f52c77",
+            "task_scheduled_id": "7"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:52.48157088Z",
+          "eventId": "7",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "80e06057-6e34-59dd-a749-79bfc9f52c77",
+            "task_scheduled_id": "7"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:52.327420799Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "b7c5d02f-88f1-5a5c-bf79-6e8107e604d5",
+            "task_scheduled_id": "6"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:40.805749234Z",
+          "eventId": "6",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "b7c5d02f-88f1-5a5c-bf79-6e8107e604d5",
+            "task_scheduled_id": "6"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:40.650477096Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "31785168-892c-5b6f-abe9-75a53ce1573f",
+            "task_scheduled_id": "5"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:36.389595044Z",
+          "eventId": "5",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "31785168-892c-5b6f-abe9-75a53ce1573f",
+            "task_scheduled_id": "5"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:36.232354158Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "fc07a0e0-d8fe-543d-8217-5258c99e2296",
+            "task_scheduled_id": "4"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:21.394671818Z",
+          "eventId": "4",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "fc07a0e0-d8fe-543d-8217-5258c99e2296",
+            "task_scheduled_id": "4"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:21.239202702Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "d10073de-d6c7-5641-af84-9187c0ef8022",
+            "task_scheduled_id": "3"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:20.515667036Z",
+          "eventId": "3",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "d10073de-d6c7-5641-af84-9187c0ef8022",
+            "task_scheduled_id": "3"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:20.354806818Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "910bcff2-4887-59ef-ac4f-c4e1cead98c0",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:20.068304767Z",
+          "eventId": "2",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "910bcff2-4887-59ef-ac4f-c4e1cead98c0",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:19.911761953Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "12e11e7e-c33b-5769-a1cc-dd56068e3c3d",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:19.406458599Z",
+          "eventId": "1",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "12e11e7e-c33b-5769-a1cc-dd56068e3c3d",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:19.245622841Z",
+          "eventId": "",
+          "eventType": "ExecutionStarted",
+          "metadata": {
+            "name": "careerflow.opportunity.v2",
+            "workflow_instance_id": "cf-v2-7e66e82cb7ce4222ad9d75a62129344f"
+          }
+        }
+      ]
+    },
+    {
+      "consoleUrl": "https://catalyst.diagrid.io/workflows/durable-agent/cf-v2-c3682dec52db431cb1689fec8064ba74?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "execution": {
+        "appId": "durable-agent",
+        "conditions": {
+          "waitingExternalEvent": false
+        },
+        "createdAt": "2026-12-11T22:44:54.995967073Z",
+        "customStatus": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "endAt": "2026-12-11T22:51:30.949264301Z",
+        "executionTimeMs": 395948,
+        "input": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "name": "careerflow.opportunity.v2",
+        "output": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "previousStatus": "",
+        "startAt": "2026-12-11T22:44:55.001345585Z",
+        "status": "completed",
+        "workflowId": "cf-v2-c3682dec52db431cb1689fec8064ba74"
+      },
+      "verification": {
+        "eventCount": 92,
+        "status": "unsigned"
+      },
+      "payload_visibility": "Withheld by organization metadata-only data sharing; not empty",
+      "history": [
+        {
+          "date": "2026-12-11T22:51:30.949264301Z",
+          "eventId": "",
+          "eventType": "ExecutionCompleted",
+          "metadata": {
+            "name": "careerflow.opportunity.v2",
+            "workflow_status": "completed"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:30.778853187Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.response",
+            "task_execution_id": "53a71860-446a-5e96-b78c-aaf989fcd760",
+            "task_scheduled_id": "27"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:30.56435058Z",
+          "eventId": "27",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.response",
+            "task_execution_id": "53a71860-446a-5e96-b78c-aaf989fcd760",
+            "task_scheduled_id": "27"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:30.387049707Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "response"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:29.846538737Z",
+          "eventId": "26",
+          "eventType": "TimerCreated",
+          "metadata": {
+            "fire_at": "2026-12-11 22:52:59.301665 +0000 UTC",
+            "timer_id": "26"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:29.674307478Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.transition.followup_wait",
+            "task_execution_id": "0a4fdc3f-921b-5593-9022-06dbda4de8c5",
+            "task_scheduled_id": "25"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:29.46866097Z",
+          "eventId": "25",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.transition.followup_wait",
+            "task_execution_id": "0a4fdc3f-921b-5593-9022-06dbda4de8c5",
+            "task_scheduled_id": "25"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:29.301394143Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.manual_applied",
+            "task_execution_id": "f1f4ccf2-b745-5242-a1f9-47f53d554570",
+            "task_scheduled_id": "24"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:28.909872954Z",
+          "eventId": "24",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.manual_applied",
+            "task_execution_id": "f1f4ccf2-b745-5242-a1f9-47f53d554570",
+            "task_scheduled_id": "24"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:28.632015419Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "manual_applied"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:27.955241593Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.transition.manual_applied_check",
+            "task_execution_id": "de238fc2-0ce4-5283-a96d-295472004320",
+            "task_scheduled_id": "23"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:27.763954597Z",
+          "eventId": "23",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.transition.manual_applied_check",
+            "task_execution_id": "de238fc2-0ce4-5283-a96d-295472004320",
+            "task_scheduled_id": "23"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:27.591726677Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.approval",
+            "task_execution_id": "653d88ec-8709-5d53-a2b5-ae89934de783",
+            "task_scheduled_id": "22"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:27.254448128Z",
+          "eventId": "22",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.approval",
+            "task_execution_id": "653d88ec-8709-5d53-a2b5-ae89934de783",
+            "task_scheduled_id": "22"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:27.083539425Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "approval"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:26.233371891Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.transition.approval_check",
+            "task_execution_id": "3b810b69-2866-5777-a4a7-82a0bdcd5cea",
+            "task_scheduled_id": "21"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:26.024731178Z",
+          "eventId": "21",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.transition.approval_check",
+            "task_execution_id": "3b810b69-2866-5777-a4a7-82a0bdcd5cea",
+            "task_scheduled_id": "21"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:25.836571539Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.referral_response",
+            "task_execution_id": "1c92f1aa-11b0-55f4-aad6-59a3d0b06386",
+            "task_scheduled_id": "20"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:25.526647984Z",
+          "eventId": "20",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.referral_response",
+            "task_execution_id": "1c92f1aa-11b0-55f4-aad6-59a3d0b06386",
+            "task_scheduled_id": "20"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:25.337547205Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "referral_response"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:02.563299897Z",
+          "eventId": "19",
+          "eventType": "TimerCreated",
+          "metadata": {
+            "fire_at": "2026-12-11 22:52:32.044435 +0000 UTC",
+            "timer_id": "19"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:02.407859277Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.transition.referral_wait",
+            "task_execution_id": "e6d4848b-d67f-5ca0-9b68-fb00faa0c362",
+            "task_scheduled_id": "18"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:02.211511978Z",
+          "eventId": "18",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.transition.referral_wait",
+            "task_execution_id": "e6d4848b-d67f-5ca0-9b68-fb00faa0c362",
+            "task_scheduled_id": "18"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:02.044163384Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.referral_sent",
+            "task_execution_id": "b65efdf3-76bd-50cd-b09f-95eed3a8d4c2",
+            "task_scheduled_id": "17"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:01.773100061Z",
+          "eventId": "17",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.referral_sent",
+            "task_execution_id": "b65efdf3-76bd-50cd-b09f-95eed3a8d4c2",
+            "task_scheduled_id": "17"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:01.51668645Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "referral_sent"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:00.781997724Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "8a89de3e-c171-52a2-910e-3b47877dfcb0",
+            "task_scheduled_id": "16"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:00.397674777Z",
+          "eventId": "16",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "8a89de3e-c171-52a2-910e-3b47877dfcb0",
+            "task_scheduled_id": "16"
+          }
+        },
+        {
+          "date": "2026-12-11T22:51:00.239818109Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "a503bf47-55a4-5ca4-89e3-ed01b6ed7889",
+            "task_scheduled_id": "15"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:45.530403007Z",
+          "eventId": "15",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "a503bf47-55a4-5ca4-89e3-ed01b6ed7889",
+            "task_scheduled_id": "15"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:45.368566252Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "7f8554c7-f5fd-5b24-b60b-ad367de2e935",
+            "task_scheduled_id": "14"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:38.410692085Z",
+          "eventId": "14",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "7f8554c7-f5fd-5b24-b60b-ad367de2e935",
+            "task_scheduled_id": "14"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:38.243072208Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "427b3547-0c86-57bc-a165-0f1012822cdc",
+            "task_scheduled_id": "13"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:37.818642967Z",
+          "eventId": "13",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "427b3547-0c86-57bc-a165-0f1012822cdc",
+            "task_scheduled_id": "13"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:37.651646499Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "1c7870f1-5d21-5d11-b8ab-5ce4d89d872a",
+            "task_scheduled_id": "12"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:36.330866706Z",
+          "eventId": "12",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "1c7870f1-5d21-5d11-b8ab-5ce4d89d872a",
+            "task_scheduled_id": "12"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:36.160008181Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "4bb7c6f5-adfe-5797-bd47-e225b29f98a4",
+            "task_scheduled_id": "11"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:35.799094711Z",
+          "eventId": "11",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "4bb7c6f5-adfe-5797-bd47-e225b29f98a4",
+            "task_scheduled_id": "11"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:35.632576821Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "e37c09ef-ae45-58ee-a371-62409ac4c51b",
+            "task_scheduled_id": "10"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:35.402233393Z",
+          "eventId": "10",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "e37c09ef-ae45-58ee-a371-62409ac4c51b",
+            "task_scheduled_id": "10"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:35.237265854Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.event.approval",
+            "task_execution_id": "c8b126e9-8a4b-5856-a2e5-a5910da10b18",
+            "task_scheduled_id": "9"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:34.932946449Z",
+          "eventId": "9",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.event.approval",
+            "task_execution_id": "c8b126e9-8a4b-5856-a2e5-a5910da10b18",
+            "task_scheduled_id": "9"
+          }
+        },
+        {
+          "date": "2026-12-11T22:50:34.754960706Z",
+          "eventId": "",
+          "eventType": "EventRaised",
+          "metadata": {
+            "name": "approval"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:14.409703251Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.transition.approval_check",
+            "task_execution_id": "bfe8b08d-be01-5207-b32d-339e9b2c5b75",
+            "task_scheduled_id": "8"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:14.201635133Z",
+          "eventId": "8",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.transition.approval_check",
+            "task_execution_id": "bfe8b08d-be01-5207-b32d-339e9b2c5b75",
+            "task_scheduled_id": "8"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:14.05020007Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "05932f78-dc94-5ab3-9ab6-fc5e1cdeb926",
+            "task_scheduled_id": "7"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:12.234821315Z",
+          "eventId": "7",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.outreach",
+            "task_execution_id": "05932f78-dc94-5ab3-9ab6-fc5e1cdeb926",
+            "task_scheduled_id": "7"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:12.083600062Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "19eb5a7d-b4a5-523b-8a82-5c3ea6dd4533",
+            "task_scheduled_id": "6"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:01.903962286Z",
+          "eventId": "6",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.tailor_resume",
+            "task_execution_id": "19eb5a7d-b4a5-523b-8a82-5c3ea6dd4533",
+            "task_scheduled_id": "6"
+          }
+        },
+        {
+          "date": "2026-12-11T22:45:01.751179433Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "61a376cb-66d1-5573-9871-2b1bc0872d4a",
+            "task_scheduled_id": "5"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:59.75854949Z",
+          "eventId": "5",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.strategy",
+            "task_execution_id": "61a376cb-66d1-5573-9871-2b1bc0872d4a",
+            "task_scheduled_id": "5"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:59.595100732Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "3151140f-d0fa-55a7-9b71-b5cbe77f4d97",
+            "task_scheduled_id": "4"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:57.216435835Z",
+          "eventId": "4",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.analyze_fit",
+            "task_execution_id": "3151140f-d0fa-55a7-9b71-b5cbe77f4d97",
+            "task_scheduled_id": "4"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:57.063737883Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "f989f414-19e8-5fb6-bb8f-535b93bb6391",
+            "task_scheduled_id": "3"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:55.953327441Z",
+          "eventId": "3",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_evidence",
+            "task_execution_id": "f989f414-19e8-5fb6-bb8f-535b93bb6391",
+            "task_scheduled_id": "3"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:55.799080171Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "d9b189fc-91ae-5c62-9969-a66c13cb3959",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:55.553129076Z",
+          "eventId": "2",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.research_policy",
+            "task_execution_id": "d9b189fc-91ae-5c62-9969-a66c13cb3959",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:55.402171601Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "0c79d3f8-9871-5b52-afcc-c4fa3bb1feb5",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:55.150050764Z",
+          "eventId": "1",
+          "eventType": "TaskScheduled",
+          "metadata": {
+            "name": "careerflow.v2.stage.retrieve_jd",
+            "task_execution_id": "0c79d3f8-9871-5b52-afcc-c4fa3bb1feb5",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T22:44:54.995967073Z",
+          "eventId": "",
+          "eventType": "ExecutionStarted",
+          "metadata": {
+            "name": "careerflow.opportunity.v2",
+            "workflow_instance_id": "cf-v2-c3682dec52db431cb1689fec8064ba74"
+          }
+        }
+      ]
+    }
+  ]
+}

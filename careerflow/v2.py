@@ -27,7 +27,10 @@ from .fixtures import build_fixtures
 from .llm import LLMService, ModelUnavailable, ProviderOutcomeUnknown, StructuredOutputError, StrategyResult
 from .llm_budget import BudgetError
 from .memory import GraphMemory
+from .gmail_readonly import OAuthSetupError
+from .retrieval import RetrievalError
 from .storage import digest, dumps
+from .v2_discovery import DiscoveryError
 from .v2_storage import V2Store
 
 
@@ -555,13 +558,20 @@ class V2Service:
                 return self._blocked(run_id, stage, "MODEL_NOT_CONFIGURED")
             except StructuredOutputError:
                 return self._blocked(run_id, stage, "MODEL_VALIDATION_FAILED")
+            except (RetrievalError, DiscoveryError, OAuthSetupError) as exc:
+                provider_code = getattr(exc, "code", None)
+                if isinstance(exc, OAuthSetupError) and provider_code is None and len(exc.args) == 1:
+                    # This module's exception contract uses a fixed code as
+                    # its sole argument rather than a .code attribute.
+                    provider_code = exc.args[0]
+                code = provider_code.upper() if isinstance(provider_code, str) else ""
+                if not re.fullmatch(r"[A-Z][A-Z0-9_]{0,79}", code):
+                    code = "PROVIDER_FAILED"
+                return self._blocked(run_id, stage, code)
             except Exception as exc:
                 # Provider exceptions may contain private request bodies/URLs.
                 # Cloud history receives a fixed class-derived code only.
                 code = "INPUT_TOO_LARGE" if isinstance(exc, ValueError) and "16000-token" in str(exc) else "ACTIVITY_FAILED"
-                provider_code = getattr(exc, "code", None)
-                if isinstance(provider_code, str) and re.fullmatch(r"[A-Z][A-Z0-9_]{0,60}", provider_code):
-                    code = "PROVIDER_"+provider_code
                 return self._blocked(run_id, stage, code)
 
     def _blocked(self, run_id, stage, code):

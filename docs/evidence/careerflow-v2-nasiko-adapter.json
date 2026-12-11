@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-11T23:13:29.372196+00:00",
+  "preallocated_session_adapter_verified": true,
+  "current_health_status": "catalog_verified",
+  "available_operations": [
+    "search",
+    "scrape"
+  ],
+  "session_id": "ses_f60b3c4415da4ac2b67ca7a98bbba6fa",
+  "trace_id": "9854ce68ceea4ee483cd1487c87698b9",
+  "request_key": "702aecbb03a756b625ff516e2d759c914e420886833c4ce901ed1003272fe56b",
+  "model_calls": 0,
+  "firecrawl_operations_executed": 0,
+  "correlation_is_local_only": true
+}

@@ -16,6 +16,8 @@ Private resume import stays local. Before using private evidence with OpenAI, re
 
 The first real V2 opportunity completed all seven preparation activities with `gpt-5.4-mini`, actual Relate reads and a compiled PDF. Unknown company policy correctly requires review. See [V2 status and live evidence](docs/V2_STATUS.md), [integration status](docs/INTEGRATION_STATUS.md) and [the handoff](docs/HANDOFF.md) for exact verification and remaining limits.
 
+To reopen this machine's existing verified workspace after its owned worker stops, run `.\.venv\Scripts\python.exe scripts/resume_v2.py`. The launcher requires the existing state and budget ledger, preserves the accelerated demo timers, and disables crash injection. It starts no demonstration or new workflow; pending work resumes through Diagrid. `--check` validates configuration and the free loopback port without starting a worker.
+
 ![Live dashboard with verified sandbox application history](docs/screenshots/tracker.jpg)
 
 ## Preserved V1 sandbox demonstration
@@ -37,7 +39,7 @@ The first real V2 opportunity completed all seven preparation activities with `g
 Prerequisites: Python **3.11–3.13**. Verified on Windows with Python 3.12.14. The setup script installs the locked dependencies into a project-local `.venv`; no Node build is needed.
 
 ```powershell
-git clone https://github.com/Harshvardhan-Garude/CareerFlow.git
+git clone --branch codex/careerflow-v2 https://github.com/Harshvardhan-Garude/CareerFlow.git
 cd CareerFlow
 .\scripts\Setup.ps1
 .\scripts\Start.ps1 -Local -Demo
@@ -97,21 +99,23 @@ The script creates isolated synthetic data, owns its worker processes on port 80
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-**168 tests passed with no skips.** Tests cover policy boundaries, cooldowns, unknowns, job deduplication, concurrent reservations, evidence validation, approval invalidation, duplicate submission, receipt reconciliation, referral timing, persistent state and recruiter-response cancellation. Native Relate tests use the actual embedded engine. Mocked provider tests and the LOCAL workflow simulator are distinguished from the separately executed real Diagrid runs, including native timer expiry. Exact results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+**311 tests passed with no skips in the V2 regression run.** Tests cover policy boundaries, cooldowns, unknowns, job deduplication, concurrent reservations, evidence validation, approval invalidation, duplicate submission, receipt reconciliation, referral timing, persistent state and recruiter-response cancellation. Native Relate tests use the actual embedded engine. Mocked provider tests and the LOCAL workflow simulator are distinguished from the separately executed real Diagrid runs, including native timer expiry. Exact results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## Architecture and sponsor roles
 
 ```mermaid
 flowchart LR
     UI[Dashboard / FastAPI] --> D[Domain guards and SQLite]
-    UI --> WF[Diagrid / Dapr workflow]
-    WF --> A[Activities]
-    A --> LG[LangGraph assessment]
+    UI --> WF[Versioned Diagrid workflows]
+    WF --> A[Durable activities]
     A --> D
-    D --> G[Neo4j Relate projection]
-    A --> P[Independent sandbox portal]
-    UI --> R[Greenhouse / official policy sources]
-    WF --> T[Durable timers and approval events]
+    A --> G[Neo4j Relate evidence and history]
+    A --> R[Employer APIs / direct Firecrawl]
+    A --> N[Nasiko public research agent]
+    A --> L[Guarded direct OpenAI]
+    A --> M[Local resume rendering / read-only Gmail]
+    WF --> T[Durable timers and human events]
+    A --> V1[Preserved V1 LangGraph / sandbox portal]
 ```
 
 SQLite is the source of truth for transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).

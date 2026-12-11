@@ -53,6 +53,7 @@ def integration_status(env=None):
     openai_check = _check('openai-live')
     firecrawl_check = _check('firecrawl-live')
     gmail_check = _check('gmail-live')
+    gmail_v2_check = _check('gmail-v2-live')
     connector_check = _check('gmail-connector')
     current_model = values.get('CAREERFLOW_OPENAI_MODEL', DEFAULT_MODEL)
     openai_verified = (bool(values.get('CAREERFLOW_OPENAI_API_KEY')) and openai_check.get('verified') is True
@@ -62,8 +63,11 @@ def integration_status(env=None):
     gmail_verified = gmail_check.get('connected') is True and gmail.get('authenticated_token_configured') is True
     gateway_configured = all(values.get(k) for k in ('MCP_GATEWAY_URL', 'MCP_GATEWAY_TOKEN'))
     router_configured = all(values.get(k) for k in ('NASIKO_ROUTER_BASE_URL', 'NASIKO_ROUTER_API_KEY', 'NASIKO_ROUTER_MODEL'))
+    nasiko_check = _check('nasiko-live')
+    nasiko_deployed = nasiko_check.get('deployment_verified') is True
+    nasiko_tools = all(nasiko_check.get('checks', {}).get(operation, {}).get('verified') is True for operation in ('search', 'scrape'))
     return {
-        'llm_provider': {**llm_status, 'description': 'Optional guarded suggestions; the application lifecycle still uses deterministic assessment.'},
+        'llm_provider': {**llm_status, 'description': 'Guarded V2 fit, strategy and materials generation. Application restrictions, approval and duplicate prevention remain deterministic.'},
         'openai': {'mode': 'VERIFIED_PREVIOUSLY' if openai_verified else 'CONFIGURED' if values.get('CAREERFLOW_OPENAI_API_KEY') else 'UNAVAILABLE',
                    'configured': bool(values.get('CAREERFLOW_OPENAI_API_KEY')), 'model': values.get('CAREERFLOW_OPENAI_MODEL', DEFAULT_MODEL),
                    'last_synthetic_verification': openai_check.get('checked_at'), 'pricing_source': PRICING_SOURCE,
@@ -71,18 +75,30 @@ def integration_status(env=None):
         'firecrawl': {'mode': 'VERIFIED_PREVIOUSLY' if firecrawl_verified and retrieval.get('provider') == 'firecrawl-direct' else 'CONFIGURED' if retrieval.get('configured') else 'UNAVAILABLE',
                       **retrieval, 'last_direct_verification': firecrawl_check.get('checked_at'),
                       'direct_route_previously_verified': firecrawl_verified,
-                      'description': 'Gateway preferred when configured; direct Firecrawl is a separately verified route.'},
-        'nasiko': {'mode': 'CONFIGURED_UNVERIFIED' if gateway_configured or router_configured else 'UNAVAILABLE',
+                      'description': 'Direct Firecrawl powers independent discovery and public policy research. Hosted Nasiko research is configured and verified separately.'},
+        'nasiko': {'mode': 'LIVE_VERIFIED' if nasiko_deployed and nasiko_tools else 'DEPLOYED_UNVERIFIED' if nasiko_deployed else 'CONFIGURED_UNVERIFIED' if gateway_configured or router_configured else 'UNAVAILABLE',
                    'router_configured': router_configured, 'gateway_configured': gateway_configured,
-                   'hosted_agent_verified': False, 'hosted_traces_verified': False,
-                   'description': 'Gateway calls require a real inbound authorized trace. Direct OpenAI does not establish Nasiko integration.'},
+                   'hosted_agent': 'careerflow-research', 'model_free': True,
+                   'hosted_agent_verified': nasiko_deployed,
+                   'hosted_capabilities_verified': nasiko_check.get('capabilities_verified') is True,
+                   'hosted_tools_verified': nasiko_tools,
+                   'hosted_sessions_verified': nasiko_check.get('sessions_verified') is True,
+                   'hosted_traces_verified': nasiko_check.get('traces_verified') is True,
+                   'durable_discovery_verified': nasiko_check.get('durable_discovery_verified') is True,
+                   'last_hosted_verification': nasiko_check.get('checked_at'),
+                   'remaining_capacity': None,
+                   'description': 'Separate authenticated CLI invokes the isolated hosted public researcher. Only Firecrawl search/scrape are permitted; each call forwards the real inbound trace. Direct OpenAI and scheduled direct Firecrawl remain separate.'},
         'gmail': {'mode': 'LIVE_VERIFIED' if gmail_verified else 'AUTHORIZATION_REQUIRED' if gmail.get('oauth_client_configured') else 'UNAVAILABLE',
                   'oauth_client_configured': gmail.get('oauth_client_configured', False),
                   'authenticated_token_configured': gmail.get('authenticated_token_configured', False),
                   'last_profile_verification': gmail_check.get('checked_at'),
+                  'alert_discovery_verified': gmail_v2_check.get('linkedin', {}).get('workflow') == 'COMPLETED',
+                  'response_ingestion_verified': gmail_v2_check.get('responses', {}).get('workflow') == 'COMPLETED',
+                  'last_alert_discovery': gmail_v2_check.get('linkedin', {}).get('metadata', {}).get('last_poll_at'),
+                  'last_response_ingestion': gmail_v2_check.get('responses', {}).get('metadata', {}).get('checked_at'),
                   'codex_connector_verified_separately': connector_check.get('connected') is True,
                   'error_code': gmail.get('error_code'),
-                  'description': 'Read-only local OAuth. Profile connectivity only; no email contents read or messages sent.'},
+                  'description': 'Read-only local OAuth supports scoped job alerts and application responses. Raw messages remain local; ambiguous matches require review. No email is sent.'},
         'private_resume': {'mode': 'LOCAL', 'present': _path(values.get('CAREERFLOW_RESUME_PATH', '.local/private/resume/master.tex')).is_file(),
                            'description': 'Private LaTeX source retained locally; never included in synthetic verification.'},
     }

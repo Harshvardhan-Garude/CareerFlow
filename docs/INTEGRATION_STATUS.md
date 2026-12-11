@@ -1,91 +1,120 @@
 # Integration status
 
-Updated December 11, 2026. CareerFlow's existing durable application workflow remains deterministic. This integration increment adds guarded provider interfaces and validates connections separately; it does **not** claim that every planned provider call is already a durable workflow activity.
+Updated December 11, 2026. V2 connects public job research, actual Relate evidence, guarded OpenAI reasoning, local resume rendering and read-only Gmail through separate durable activities. V1 and its evidence are preserved. The first live V2 opportunity, all four V2 recovery scenarios and additional native startup/manual discovery checks passed. The full regression passed 311 tests and published core commit `99aea55` passed GitHub Actions. Hosted Nasiko search, scrape and native product consumption also passed.
 
-## Verified now
+## Verified capabilities and limits
 
-| Integration | Evidence and current scope | Remaining boundary |
+| Integration | Verified scope | Remaining boundary |
 | --- | --- | --- |
-| Diagrid / Dapr | CareerFlow A/B/C recovery and native referral/follow-up timer expiry previously passed; see [verification](VERIFICATION.md) | New provider-backed activity sequence is planned below |
-| Neo4j Relate | Actual local embedded engine supplies candidate evidence/contact/policy relationships | Private resume ingestion is separate from the existing synthetic fixture |
-| Greenhouse and Google policy source | Prior live public job-description retrieval and official policy verification passed | Broader sources require their own validation |
-| Direct Firecrawl | Credential endpoint passed at `2026-12-11T21:41:12.979996Z`; one public `example.com` scrape and one one-result search passed at `2026-12-11T21:41:49.000772Z` | No private candidate data was sent; these checks do not verify Nasiko |
-| Direct OpenAI | `models.retrieve` succeeded for `gpt-5.4-mini` using the direct provider credential | Real synthetic structured generation passed: 469 input + 107 output tokens; conservative estimated cost $0.000834; fresh-process cache reuse made no additional paid call |
-| Nasiko MCP gateway | `RetrievalClient` implements initialized capability discovery and read-only tool calls; mocked tests pass | Gateway URL/token and an authorized inbound flow are absent; no live gateway call verified |
-| Nasiko model router | `LLMService` has a separate explicitly configured route and reviewed-price requirement | Router settings are absent; no routed generation verified |
-| Nasiko hosting / OTel | Public hosting/trace contract researched | No hosted CareerFlow deployment or OTel export configuration; no hosted trace claimed |
-| Gmail through the connected Codex plugin | Read-only profile access succeeded | This is a different authorization context from CareerFlow's local OAuth client |
-| Gmail through CareerFlow | User consent completed; private token validated with exactly `gmail.readonly`; live profile connectivity passed at `2026-12-11T21:56:21.716948Z` | Message reading/search and response processing remain untested; send/draft-write methods are not implemented |
-| Private resume | TeX file moved into ignored local storage with byte-preserving verification | No model call has used the private resume; no completed tailored LaTeX output claimed |
+| Diagrid / Dapr V1 | A/B/C recovery and native referral/follow-up timer expiry; exact historical IDs in [verification](VERIFICATION.md) | Preserved independently of V2 |
+| Diagrid / Dapr V2 | Real discovery/opportunity/mailbox workflows; seven-stage live preparation; committed research and paid fit reuse, referral-wait restart, duplicate-mail cancellation all passed | Fixture lifecycle events remain separate from real provider/runtime proof |
+| Embedded Neo4j Relate | Actual local graph retrieval of verified candidate evidence, contacts, policies and application relationships; live synthetic V2 run | Local protected projection, not cloud storage or transactional authority |
+| Public employer sources | Greenhouse, Ashby and Lever adapters; live full-description reads from Airbnb, Anthropic, Ramp and Palantir reported in V2 verification | No ATS submissions; alerts/search hits are not employer-confirmed openings |
+| Direct Firecrawl | Earlier real credential, public scrape and search checks; bounded public-research adapter used by V2 | Separate credentials/credits; direct success is not Nasiko gateway proof |
+| Company policy | Reviewed official Google limit of three applications in a rolling 30-day window and 90-day same-job cooldown | Other company evidence stays UNKNOWN unless reviewed; no invented policy from an LLM |
+| Direct OpenAI | Real `gpt-5.4-mini` synthetic fit, strategy, materials and outreach-plan results in durable V2; global accounting and restart reuse | No private candidate evidence authorized/sent; a completed empty outreach plan is not an addressed draft |
+| CareerFlow Gmail OAuth | Exact `gmail.readonly`; profile connectivity plus bounded real alert and response reads | No send, draft-write, mark-read, delete or mailbox modification |
+| Private resume | Byte-preserved local master ingestion into fourteen evidence records; consent preview/version binding implemented | Private model use not authorized; live compiled PDF proof used synthetic evidence |
+| Nasiko hosted researcher | Sanitized model-free agent deployed; actual gateway search/scrape and native Diagrid product consumption passed | Read-only public research only; numerical remaining hosting quota unavailable; trace evidence detailed below |
+| Nasiko paid model router | Separate guarded configuration and mocked tests | No routed generation verified; direct OpenAI does not count as router usage |
 
-The Firecrawl scrape returned one document with nonempty content in 594.16 ms; search returned one result in 414.76 ms. Metadata-only evidence is stored in ignored `.local/integration-checks/firecrawl-health.json` and `firecrawl-live.json`. Account balances, credentials, source content and candidate facts are not included. Provider billing remains authoritative; these timings do not establish a latency guarantee.
+LIVE, LOCAL, FIXTURE, MANUAL and SANDBOX describe distinct parts of the system. Real runtime/provider checks do not make synthetic lifecycle events real employer interactions. The LOCAL workflow runner is an explicit simulator.
 
-## Provider interfaces and credential isolation
+## V2 workflow boundaries and private storage
 
-Use `careerflow.llm.LLMService` for model suggestions and `careerflow.retrieval.RetrievalClient` for search/scrape. The earlier `telemetry.NasikoRouter` and `telemetry.NasikoReadOnlyGateway` were retired; telemetry is now metadata logging only.
+V2 registers `careerflow.discovery.v2`, `careerflow.opportunity.v2` and `careerflow.mailbox.v2`. The opportunity stages are full JD retrieval, policy research, Relate evidence retrieval, model fit, strategy, resume preparation and outreach. Discovery and mailbox processing have separate persisted activities. Provider operations run in activities; waits use native timers/events.
 
-`RetrievalClient` selects one route before making requests. `auto` prefers a configured Nasiko gateway and otherwise selects a configured direct Firecrawl key. A partial gateway configuration is an error. Authentication failures, permission denials, timeouts and tool errors never switch providers. Explicit `direct`, `gateway` and `disabled` modes are also available.
+The cloud boundary is an allowlisted envelope: `ok`, `run_id`, `status`, `result_ref`, `error_code`. Events carry opaque local references. Full job descriptions, private evidence, mail, drafts, model outputs and generated files stay in ignored local storage. A restart must preserve local data as well as the cloud workflow identity. Completed artifacts are reused by input hash, including across an explicit corrected-input reassessment.
 
-| Setting | Purpose |
+V1 still uses its LangGraph assessment, transactional SQLite reservations and independent sandbox portal. Its workflow definitions/history and old proof files were not replaced by V2.
+
+## Direct OpenAI and the shared development budget
+
+Use `careerflow.llm.LLMService`; all paid paths pass the same persistent ledger. Direct OpenAI uses only `https://api.openai.com/v1`, its own `CAREERFLOW_OPENAI_API_KEY`, official SDK, zero SDK retries and no redirects or paid tools. Legacy `OPENAI_API_KEY` use requires explicit opt-in and an explicitly official base URL. It is never silently treated as a Nasiko key.
+
+The reviewed model is `gpt-5.4-mini`, including reviewed snapshot `gpt-5.4-mini-2026-03-17`. Rates verified December 11, 2026 were $0.75 input, $4.50 output and $0.075 cached input per million tokens. Accounting deliberately ignores the cached-input discount. [Official model reference](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [pricing](https://developers.openai.com/api/docs/pricing).
+
+Structured operations cover fit/full-JD fit, strategy, exact-evidence material selection, public policy extraction and outreach evidence plans. Required/preferred qualifications cite exact JD excerpts. Full JDs remain intact; excessive requests block rather than silently truncate. Displayed qualification lists are selected highlights, not an exhaustive extraction. V2 hard strategy decisions and supplied evidence IDs are narrowed in JSON schema and validated again after generation. Model policy extraction is advisory and cannot set VERIFIED.
+
+The fixed ledger is `.local/private/llm-budget.sqlite3`. Operational ceiling: **$2.50**. Hard ceiling: **$3.00**. Per-request cap: **$0.05**. Default output cap is 900; the explicitly reviewed live V2 harness uses at most 1,200, including reasoning. Input is bounded conservatively over the complete request. No automatic model escalation or retries are enabled.
+
+A conservative reservation is committed before every paid call. Known usage settles success or invalid output. Unknown outcomes, missing usage and orphaned reservations retain their maximum and block further paid calls until billing evidence is reconciled. Exact successful inputs use a persistent cache. Changing application directories never resets spending. Temporary test ledgers are only for offline/mocked transports.
+
+| Recorded checkpoint | Attempts | Accounted total | Unresolved |
+| --- | ---: | ---: | ---: |
+| Original synthetic smoke | 1 | $0.000834 | 0 |
+| V2 first live preparation | 6 | $0.016157 | 0 |
+| Committed-AI recovery checkpoint | 15 | $0.039545 | 0 |
+| Completed four-scenario V2 harness | 21 | $0.048032 | 0 |
+
+The harness finished at `2026-12-11T22:51:30.991271Z` (2:51 PM Pacific). Its increment was twenty attempts/$0.047198 over the original smoke; the total includes two fully accounted invalid outputs. No reservation is unresolved. This is the final core-harness checkpoint; later calls must be accounted separately. Provider billing remains authoritative; Firecrawl credits are separate.
+
+The first V2 fit hit its 900-token limit: $0.005562 was fully accounted as INVALID. Explicitly revised instructions and a bounded cap produced a valid 423-output-token fit in the same workflow. A later strategy failure was also accounted before a constrained-schema correction. Safe diagnostic codes include `OutputLength`, `SchemaValidation`, `UnknownEvidence` and `DeterministicConstraint`; no source/response contents are included in these diagnostics. V1 prompts/cache identities were preserved.
+
+## Private evidence authorization and local materials
+
+Private import alone authorizes no model transmission. Each opportunity exposes a minimized evidence packet, destination, profile version and payload hash. Approval binds the exact packet and public job version. Names, contact details, raw TeX, source spans, file paths and mail are excluded. A changed profile/job invalidates consent; a changed material version invalidates application approval. Private evidence cannot use Nasiko routing. The private profile is currently not authorized for external use.
+
+Minimization currently allowlists/redacts fields while retaining all verified facts; no per-job evidence subset is claimed. A local fourteen-fact profile/public-JD size check was within the conservative bound (14,260/16,000) with zero transmission. Longer descriptions or strategy context can still block safely. This check is not private model-generation verification.
+
+Resume preparation selects exact verified source claims. Local rendering preserves the master design; compatibility guards affect the derivative, not the master. Tectonic runs in untrusted mode with fixed arguments, no shell escape and restricted inherited settings. Compilation failure retains source and a private log. A real synthetic one-page PDF was inspected. Do not claim a private PDF from that evidence.
+
+Screening answers are enriched locally. Experience comes from verified claims; relocation from stated preferences. Work authorization, citizenship, sponsorship and salary are not inferred. Outreach remains a draft. If the model returns no plan but a verified contact exists, a grounded local referral fallback is explicitly labeled; it is not represented as model-authored wording or another model request.
+
+## Gmail live batch verification
+
+CareerFlow's own local OAuth token is independent of the Codex Gmail plugin and has exactly `https://www.googleapis.com/auth/gmail.readonly`. Earlier profile-only connectivity was verified at `2026-12-11T21:56:21.716948Z`. The V2 request then authorized bounded alert and response ingestion.
+
+| Batch | Workflow | Actual scope/result |
+| --- | --- | --- |
+| LinkedIn alerts | `cf-v2-9c32784d7ad542e8a363efcd4c9b97f3` | Ten relevant messages from seven days; 69 extracted job records; checked at `2026-12-11T22:35:11.524323Z` |
+| Application responses | `cf-v2-2ca00c95a8ef4e74a9517ea48329d78f` | Limit five/seven days; four found/read, zero automatic matches, four review records; checked at `2026-12-11T22:35:13.757611Z` |
+
+Both completed native workflows with zero mailbox mutations and zero model calls. Metadata is in ignored `.local/integration-checks/gmail-v2-live.json`. No raw subject, sender, body, token or private evidence is public.
+
+Messages are parsed locally, normalized and deduplicated by stable IDs. Ambiguous matches require explicit user assignment; unknown classifications are not invented. Response cancellation is committed before event delivery. A persistent outbox transfers only opaque references. Decisive responses respect timestamp ordering so an older rejection cannot replace a newer offer. Read-only access does not enable send/draft/modify endpoints.
+
+## Public retrieval routes and Nasiko
+
+`RetrievalClient` supports explicit direct/gateway/disabled routes. Its generic `auto` selects a configured gateway first, otherwise a configured direct key; partial configuration fails. Authentication, authorization, timeout or execution errors never silently switch providers. The V2 application explicitly uses independent direct Firecrawl for ordinary public research and a separate hosted-research boundary for Nasiko.
+
+Direct Firecrawl uses `https://api.firecrawl.dev/v2`. Earlier real checks verified one public `example.com` scrape and one one-result search at `2026-12-11T21:41:49.000772Z`; their recorded times were 594.16 ms and 414.76 ms. These are historical observations, not latency guarantees or Nasiko proof. [Credit usage](https://docs.firecrawl.dev/api-reference/endpoint/credit-usage), [search](https://docs.firecrawl.dev/api-reference/endpoint/search), [scrape](https://docs.firecrawl.dev/api-reference/endpoint/scrape).
+
+Additional native V2 discovery checks completed: `cf-v2-ce353bf494ae48628c5d93eb8305f9d6` returned three UNVERIFIED startup-search records through direct Firecrawl; `cf-v2-651e6b63ea6b43898bf347b1861e9a56` returned one OPEN_VERIFIED manual-URL/employer result and deduplicated it to the existing Ramp posting with both Ashby/manual provenance. Safe local metadata is `.local/integration-checks/v2-additional-discovery.json`. Model spending remained $0.048032.
+
+The isolated hosted agent is `careerflow-research`, ID `839b3b98-c489-4596-885b-90cf4e66226f`, running version `0.2.14`. The CLI is authenticated, deployment succeeded, and initialized gateway discovery and actual Firecrawl search/scrape passed. Only those two operations are permitted; 41 other Firecrawl tools were blocked. Its seven-file archive contains no candidate files, Gmail tokens, environment files, runtime databases or direct OpenAI credentials. The local CLI boundary uses its own login and a restricted inherited environment. Deployment demonstrates capacity for this agent; numerical remaining hosting quota is unavailable.
+
+Public search returned one document in 1,414.84 ms, session `ses_f56cc71d278c4b159f7031fada16a187`, trace `28b81271b6af48a99d26e9714d0f61d0`. Public scrape returned one document in 546.83 ms, session `ses_423f2c33b9e1451aa2f06689d269067c`, trace `d4ab3d9c2ae54d08be6da5eaae29d41f`. Scrape output was recovered from its complete saved session history after CLI display truncation; the tool was not repeated. A no-credit capabilities invocation verified the corrected session-preallocation/history path.
+
+CareerFlow consumed one hosted job result in native workflow `cf-v2-9e4e946e6018435c8f46400568858823`, COMPLETED, session `ses_036b0a44c0db4d799dbc712d3c51d4ee`, trace `39d9be2dac2048139414cdf9b469e566`. Diagrid independently confirmed its search activity and completion in 2.609 seconds. The result remains UNVERIFIED until employer confirmation. Completed-request replay reused the same session/result with zero new CLI calls. Unknown outcomes block new invocation; reconciliation is lookup-only. This is client replay protection, not exactly-once gateway billing. See [product evidence](evidence/careerflow-v2-nasiko-product.json), [Diagrid metadata](evidence/careerflow-v2-nasiko-cloud.json), and [setup/recovery](NASIKO.md). No hosted model calls or private uploads occurred. Nasiko paid model routing remains separately unverified.
+
+Independent authenticated `nasiko observe session <id> --json` and `nasiko observe trace-detail <id> --json` reads verified all three search, scrape and product session/trace pairs. Each trace contains nine spans and matches its session. Recorded token/cost counters are zero because this agent is model-free; this does not mean Firecrawl credits are free. No dashboard permission or manual action is required. See [observability evidence](evidence/careerflow-v2-nasiko-observability.json) and [hosted verification](evidence/careerflow-v2-nasiko.json).
+
+Gateway execution requires the actual authorized inbound flow context. Do not fabricate `traceparent`, substitute a direct API response, or treat local logs as hosted trace proof. [A2A contract](https://docs.nasiko.com/build/a2a), [deployment](https://docs.nasiko.com/build/deploy), [MCP integration](https://docs.nasiko.com/build/mcp/agent-integration), [sessions/traces](https://docs.nasiko.com/dashboard/sessions-and-traces).
+
+## Relevant configuration and assets
+
+| Setting/path | Purpose |
 | --- | --- |
-| `CAREERFLOW_RETRIEVAL_MODE` | `auto`, `gateway`, `direct` or `disabled` |
-| `FIRECRAWL_API_KEY` | Used only with the fixed official Firecrawl API endpoint |
-| `MCP_GATEWAY_URL`, `MCP_GATEWAY_TOKEN` | Nasiko endpoint and its separate agent credential |
-| `CAREERFLOW_MCP_SEARCH_TOOL`, `CAREERFLOW_MCP_SCRAPE_TOOL` | Optional exact advertised names when multiple permitted connectors match |
-| `CAREERFLOW_RETRIEVAL_TIMEOUT_SECONDS` | Bounded request timeout |
-| `CAREERFLOW_LLM_PROVIDER` | Explicit `offline`, `openai` or `nasiko` route |
-| `CAREERFLOW_OPENAI_API_KEY`, `CAREERFLOW_OPENAI_MODEL` | Direct OpenAI credential and reviewed model |
-| `NASIKO_ROUTER_BASE_URL`, `NASIKO_ROUTER_API_KEY`, `NASIKO_ROUTER_MODEL` | Separate Nasiko model-routing configuration |
-| `NASIKO_ROUTER_PRICES_REVIEWED`, `NASIKO_ROUTER_INPUT_USD_PER_MILLION`, `NASIKO_ROUTER_OUTPUT_USD_PER_MILLION` | Explicit reviewed upper-bound router prices before paid routing |
+| `DAPR_APP_ID=durable-agent` | Existing identity in project `default`, organization `puma-poggle-the-lesser` |
+| `CAREERFLOW_V2_DATA_DIR` | Local V2 artifacts/SQL/graph override; default `.local/private/v2` |
+| `CAREERFLOW_LLM_PROVIDER` | Explicit `offline`, `openai`, `nasiko`; default remains offline outside the live harness |
+| `CAREERFLOW_OPENAI_API_KEY`, `CAREERFLOW_OPENAI_MODEL` | Direct model configuration |
+| `NASIKO_ROUTER_*` | Separate endpoint/key/model plus explicitly reviewed upper-bound prices |
+| `FIRECRAWL_API_KEY` | Independent direct retrieval |
+| `MCP_GATEWAY_URL`, `MCP_GATEWAY_TOKEN` | Separate gateway route and its authorization |
+| `.local/private/gmail/client_secret.json`, `token.json` | Private CareerFlow OAuth configuration/token |
+| `.local/private/resume/master.tex` | Private unchanged source |
+| `.local/private/llm-budget.sqlite3` | Global model budget/cache; never reset for live work |
 
-Direct OpenAI uses only `https://api.openai.com/v1`; direct Firecrawl uses only `https://api.firecrawl.dev/v2`. Redirects are disabled. A legacy `OPENAI_API_KEY` requires explicit opt-in and an explicitly official endpoint; it is not automatically reused as a Nasiko credential.
+The current live V2 directory is `.local/live-v2/milestone-a/v2-private`, separate from V1 runtime files. The current safe harness report is `.local/live-v2/milestone-a/verification.json`. Private files use restricted local permissions and remain ignored by Git. Never print or publish credentials, provider cache contents, candidate facts or mailbox records.
 
-`RetrievalClient.search()` and `.scrape()` are asynchronous and return provenance, timestamps, duration and documents marked as untrusted source content. `.status()` makes no network request. `.health_check()` checks credentials or the gateway catalog and returns metadata only. A successful health check does not claim successful tool execution. Direct checks use the [Firecrawl credit-usage endpoint](https://docs.firecrawl.dev/api-reference/endpoint/credit-usage); retrieval uses the documented [search](https://docs.firecrawl.dev/api-reference/endpoint/search) and [scrape](https://docs.firecrawl.dev/api-reference/endpoint/scrape) APIs.
+## Evidence and test scope
 
-## Model and development budget
+Preserve existing [V1 A/B/C](evidence/careerflow-live.json), [cloud histories](evidence/careerflow-cloud-history.json), [native timers](evidence/careerflow-timers.json), [provider smoke metadata](evidence/integration-checks.json), screenshots and historical verification. The original OpenAI smoke used 469 input/107 output tokens; its fresh-process duplicate used cache at zero additional cost.
 
-The reviewed direct model is `gpt-5.4-mini`, also available through its dated snapshot `gpt-5.4-mini-2026-03-17`. On December 11, 2026, published standard rates were **$0.75 input, $4.50 output and $0.075 cached input per million tokens**. These are token rates, not a measured session charge. [OpenAI model reference](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [OpenAI pricing](https://developers.openai.com/api/docs/pricing).
+The complete regression passed **311 tests in 102.69 seconds with no skips**. The earlier 237-test run is a historical V2 checkpoint. Targeted checks cover full-JD source quotes, exact private consent, actual Relate, cached activity reuse, schema-constrained strategy/evidence, review/approval invalidation, quota concurrency, manual uncertainty acknowledgment, mailbox deduplication/order/cancellation, HTTP product flows and hosted adapter boundaries. Three subsequent focused policy-change/local-outreach/empty-mail-JD checks also passed. These offline/mocked checks are separate from actual live results. Core commit [`99aea55`](https://github.com/Harshvardhan-Garude/CareerFlow/commit/99aea55) is pushed and [GitHub Actions run 48893332824](https://github.com/Harshvardhan-Garude/CareerFlow/actions/runs/48893332824) succeeded for `99aea55d86475fd79c81e79ab29cd92e9e95030e`. Hosted tool execution, sessions/traces, product consumption, all four V2 recovery scenarios and the additional native public-source checks are complete.
 
-`LLMService` exposes schema-validated fit, strategy and materials suggestions. Candidate evidence IDs and exact resume claims are validated after generation; deterministic constraints still control eligibility, quota and approval. The service grants no model tools, does not send applications/messages, disables SDK retries and does not escalate to another model after a failure.
+Sanitized V2 evidence: [recovery](evidence/careerflow-v2-live.json), [cloud metadata](evidence/careerflow-v2-cloud-metadata.json), [Gmail](evidence/careerflow-v2-gmail.json), [discovery](evidence/careerflow-v2-discovery.json). Historical reports were retained.
 
-Every paid model request reserves a conservative upper bound in one repository-wide SQLite budget ledger before network access. The default operational limit is $2.50, below the hard $3.00 ceiling; each request is capped at $0.05. Accounting deliberately uses uncached input rates. Reported token usage settles successful requests; missing usage or uncertain outcomes retain their reservation and block further paid calls pending evidence-based billing reconciliation. Exact validated results can be reused from the persistent cache without another paid request. Resetting an application data directory does not reset the ledger.
-
-The real structured-generation smoke passed at `2026-12-11T21:48:47.464292Z`: 469 input and 107 output tokens, conservatively estimated at **$0.000834**. A fresh process repeated the identical request at `21:49:13.415835Z` and served the cache with **$0 additional cost**. The persistent ledger contains one paid attempt, $0 outstanding reservations and $2.499166 remaining under the operational ceiling. Provider billing remains authoritative. Firecrawl credits are separate. Safe evidence: [integration checks](evidence/integration-checks.json).
-
-## Nasiko hosting and trace requirements
-
-Nasiko's documented container contract requires an agent card at `/.well-known/agent-card.json`, A2A `message/send`, and HTTP 200 health handling. CareerFlow's existing browser/API app alone is not evidence of that hosting contract. Nasiko supports local-image deployment with `nasiko deploy` and remote source builds with `nasiko upload`; a real deployment and invocation must be verified separately. [A2A contract](https://docs.nasiko.com/build/a2a), [deployment documentation](https://docs.nasiko.com/build/deploy).
-
-The gateway receives its own bearer credential and the current inbound request's `traceparent`. Tool discovery can work outside a live flow; tool execution requires an authorized flow. CareerFlow initializes the gateway, fetches the current catalog, selects an exact advertised read-only search/scrape name and preserves that inbound header against HTTP auto-instrumentation. It rejects missing flow context, ungranted/ambiguous tools and approval requirements without silently using a direct key. [Gateway integration contract](https://docs.nasiko.com/build/mcp/agent-integration).
-
-The inspected [Ankit reference project](https://github.com/nasiko-ankit/brief-graph-diagrid) uses platform-injected model/gateway settings and `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_SERVICE_NAME`, and `OTEL_LOGS_EXPORTER`. None of those OTel settings is currently configured here. Local timing records are not hosted trace evidence; Nasiko's [Session Trace view](https://docs.nasiko.com/dashboard/sessions-and-traces) must show an actual invoked flow before hosted observability is claimed. Provider implementations here are original; no unlicensed reference source was copied.
-
-## Planned nine activity boundaries
-
-These are future integration boundaries requested for the expanded agent, not nine newly deployed activities:
-
-| Boundary | Intended persisted result and control |
-| --- | --- |
-| 1. Search opportunities | Dated source results through the selected read-only retrieval route |
-| 2. Retrieve individual job descriptions | Full source content and stable job identity, with retrieval provenance |
-| 3. Research company policies | Dated reviewed evidence; unsupported restrictions remain unknown |
-| 4. Retrieve candidate evidence from Relate | Exact candidate evidence IDs and known-contact relationships |
-| 5. OpenAI fit analysis | Schema-validated fit result, budget reservation and usage/cache record |
-| 6. Generate strategy | Bounded suggestion subordinate to deterministic policy, history and quota checks |
-| 7. Tailor LaTeX resume | Evidence-preserving output from the private master, followed by human review |
-| 8. Outreach generation | Draft for a verified known contact; no implicit send |
-| 9. Gmail response processing | Separately authorized read access, normalized idempotent events and follow-up cancellation |
-
-Provider I/O belongs inside durable activities, with input hashes, reusable results and explicit blocked states for authorization, credits or unknown paid outcomes. The current workflow still registers `evaluate`, `prepare`, `waiting`, `referral_sent`, `referral_result`, `approval`, `submit`, `response` and `follow_up`; its existing deterministic behavior and sandbox portal remain unchanged by this provider work. The new provider interfaces and budget cache prepare for the future boundaries without claiming they are already wired together.
-
-## Private local assets and Gmail boundary
-
-The OAuth client JSON and master TeX resume were moved into `.local/private/gmail/client_secret.json` and `.local/private/resume/master.tex`. Hashes were preserved, access was restricted to the current Windows user and SYSTEM, and the original source copies were removed. Private environment paths now point to those locations. The files remain ignored by Git; their contents are not public evidence.
-
-A configured OAuth client is not an authorized mailbox token. After the user completed Google consent, CareerFlow's separate local token passed a live `users.getProfile` request using only the `historyId` field selector at **1:56 PM Pacific on December 11, 2026**. The response body was not parsed, displayed or saved. The stored scope is exactly `https://www.googleapis.com/auth/gmail.readonly`. The token remains in ignored `.local/private/gmail/token.json`, with Windows access limited to the current user and SYSTEM. The running dashboard reports `LIVE_VERIFIED` for Gmail without a restart.
-
-This establishes CareerFlow's own authentication independently of the connected Codex Gmail plugin. No email contents were read, searched or sent; no drafts or mailbox changes were made, and no private resume was submitted to a model. Mailbox retrieval and normalized response processing remain future work. No new OpenAI calls were made for this Gmail verification; the accounted total remains $0.000834 with zero outstanding reservations.
-
-## Verification scope
-
-Retrieval's focused suite passed 26 mocked tests covering provider selection, key isolation, capability discovery, gateway permission outcomes, safe errors and metadata, source validation and no-fallback behavior. The existing native Relate and earlier live durability evidence remain separate. The last complete code suite passed **168 tests in 41.73 seconds with no skips**. This includes 35 budget/model tests, 26 retrieval tests, 28 Gmail tests and two status tests, alongside the existing product tests. The subsequent Gmail verification changed reports/evidence only; the full code suite was not rerun for that documentation update. Live checks are separate; missing Nasiko credentials are not counted as a successful integration. Public metadata: [integration-checks.json](evidence/integration-checks.json).
+See [HANDOFF.md](HANDOFF.md) for continuation commands and exact current/historical workflow IDs, [V2_STATUS.md](V2_STATUS.md) for the active milestone, and [VERIFICATION.md](VERIFICATION.md) for the final evidence owner’s updates.

@@ -107,7 +107,7 @@ def test_hosted_factory_forces_gateway_and_does_not_read_direct_credentials(monk
 def test_a2a_streaming_method_returns_completed_event(monkeypatch):
     module=app_module(monkeypatch)
     class Fake:
-        async def health_check(self): return {'verified':True,'tool_execution_verified':False}
+        async def health_check(self,**kwargs): return {'verified':True,'tool_execution_verified':False}
     monkeypatch.setattr(module,'client_factory',lambda:Fake())
     envelope=payload({'operation':'capabilities'})
     envelope['method']='message/stream'
@@ -138,13 +138,14 @@ def test_local_cli_adapter_returns_public_results_and_correlation_without_creden
     def runner(args,**kwargs):
         calls.append(args)
         assert not any(key in kwargs['env'] for key in ('OPENAI_API_KEY','FIRECRAWL_API_KEY','DAPR_API_TOKEN'))
+        if args[1]=='create-session':return subprocess.CompletedProcess(args,0,'ses_public','')
         return subprocess.CompletedProcess(args,0,'\x1b[2magent\x1b[0m\n'+json.dumps(data),'')
-    client=NasikoResearchClient(cli_path='nasiko',runner=runner)
+    client=NasikoResearchClient(cli_path='nasiko',runner=runner,data_dir=tmp_path)
     discovery=V2Discovery(tmp_path,hosted_research=client)
     rows=asyncio.run(discovery.nasiko('site:example.com engineer',workflow_id='cf-v2-public',activity_id='discovery_search'))
     assert rows[0]['provider']=='nasiko' and rows[0]['verification_status']=='UNVERIFIED'
     assert rows[0]['nasiko']['trace_id']=='a'*32 and 'token' not in rows[0]['nasiko']
-    assert 'CAREERFLOW_PUBLIC_REQUEST=' in calls[0][-1]
+    assert 'CAREERFLOW_PUBLIC_REQUEST=' in calls[1][-1]
     assert rows[0]['correlation']['workflow_id']=='cf-v2-public'
 
 
@@ -172,11 +173,14 @@ def test_hosted_scrape_drops_email_and_token_query_parameters():
 
 
 def test_internal_gateway_http_requires_explicit_hosted_opt_in():
-    for url in ('http://mcp-gateway:8000/api/mcp','http://server:8080/api/mcp','http://mcp-gateway.nasiko.svc.cluster.local/api/mcp'):
+    for url in ('http://mcp-gateway:8000/api/mcp','http://server:8080/api/mcp','http://mcp-gateway.nasiko.svc.cluster.local/api/mcp','http://10.24.0.15/api/mcp'):
         with pytest.raises(RetrievalError):RetrievalClient(RetrievalConfig(mode='gateway',gateway_url=url,gateway_token='test'))
         assert RetrievalClient(RetrievalConfig(mode='gateway',gateway_url=url,gateway_token='test',allow_injected_internal_http=True)).provider=='nasiko-mcp'
     with pytest.raises(RetrievalError):
         RetrievalClient(RetrievalConfig(mode='gateway',gateway_url='http://public.example.com/api/mcp',gateway_token='test',allow_injected_internal_http=True))
+    for url in ('http://10.24.0.16/api/mcp','http://169.254.169.254/api/mcp','http://127.0.0.1/api/mcp','http://unrecognized/api/mcp'):
+        with pytest.raises(RetrievalError):
+            RetrievalClient(RetrievalConfig(mode='gateway',gateway_url=url,gateway_token='test',allow_injected_internal_http=True))
 
 
 def test_missing_stream_artifact_reads_exact_new_session_without_repeat_execution():
@@ -190,3 +194,60 @@ def test_missing_stream_artifact_reads_exact_new_session_without_repeat_executio
     client=NasikoResearchClient(cli_path='nasiko',runner=runner)
     result=asyncio.run(client.health_check())
     assert result['verified'] is True and len(calls)==2
+
+
+def test_durable_request_journal_reuses_result_across_client_restart(tmp_path):
+    calls=[]
+    def runner(args,**kwargs):
+        calls.append(args)
+        if args[1]=='create-session':return subprocess.CompletedProcess(args,0,'ses_test','')
+        return subprocess.CompletedProcess(args,0,json.dumps({'research':{'documents':[]},'model_calls':0}),'')
+    args=dict(cli_path='nasiko',runner=runner,data_dir=tmp_path)
+    first=asyncio.run(NasikoResearchClient(**args).search('public jobs',workflow_id='cf-public',activity_id='discovery_search'))
+    replay=asyncio.run(NasikoResearchClient(**args).search('public jobs',workflow_id='cf-public',activity_id='discovery_search'))
+    assert [call[1] for call in calls]==['create-session','chat','history'] and replay['cache_hit'] is True
+    assert replay['nasiko']['request_key']==first['nasiko']['request_key']
+
+
+def test_durable_request_unknown_outcome_never_creates_another_chat(tmp_path):
+    calls=[]
+    def runner(args,**kwargs):
+        calls.append(args)
+        raise subprocess.TimeoutExpired(args,110)
+    args=dict(cli_path='nasiko',runner=runner,data_dir=tmp_path)
+    for _ in range(2):
+        with pytest.raises(RetrievalError,match='nasiko_outcome_unknown'):
+            asyncio.run(NasikoResearchClient(**args).search('public jobs',workflow_id='cf-public',activity_id='discovery_search'))
+    assert len(calls)==1
+
+
+def test_proven_cli_launch_failure_does_not_leave_unknown_barrier(tmp_path):
+    calls=[]
+    def runner(args,**kwargs):
+        calls.append(args)
+        if len(calls)==1:raise FileNotFoundError('missing executable')
+        if args[1]=='create-session':return subprocess.CompletedProcess(args,0,'ses_test','')
+        return subprocess.CompletedProcess(args,0,json.dumps({'research':{'documents':[]},'model_calls':0}),'')
+    client=NasikoResearchClient(cli_path='nasiko',runner=runner,data_dir=tmp_path)
+    with pytest.raises(RetrievalError,match='nasiko_cli_unavailable'):
+        asyncio.run(client.search('public jobs',workflow_id='cf-public',activity_id='discovery_search'))
+    assert asyncio.run(client.search('public jobs',workflow_id='cf-public',activity_id='discovery_search'))['documents']==[]
+
+
+def test_reconcile_reads_only_the_known_session(tmp_path):
+    import sqlite3
+    calls=[]
+    artifact={'research':{'documents':[]},'model_calls':0}
+    def runner(args,**kwargs):
+        calls.append(args)
+        if args[1]=='create-session':return subprocess.CompletedProcess(args,0,'ses_safe','')
+        if args[1]=='chat':return subprocess.CompletedProcess(args,0,'','session: ses_safe')
+        if len(calls)==3:raise subprocess.TimeoutExpired(args,110)
+        return subprocess.CompletedProcess(args,0,'[assistant] '+json.dumps(artifact),'')
+    client=NasikoResearchClient(cli_path='nasiko',runner=runner,data_dir=tmp_path)
+    with pytest.raises(RetrievalError,match='nasiko_outcome_unknown'):
+        asyncio.run(client.search('public jobs',workflow_id='cf-public',activity_id='discovery_search'))
+    with sqlite3.connect(client.journal) as db:key=db.execute('SELECT id FROM requests').fetchone()[0]
+    recovered=asyncio.run(client.reconcile(key))
+    assert recovered['nasiko']['request_key']==key
+    assert [call[1] for call in calls]==['create-session','chat','history','history']

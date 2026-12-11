@@ -1,0 +1,81 @@
+{
+  "console_url": "https://catalyst.diagrid.io/workflows/durable-agent/cf-v2-9e4e946e6018435c8f46400568858823?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+  "execution": {
+    "appId": "durable-agent",
+    "conditions": {
+      "waitingExternalEvent": false
+    },
+    "createdAt": "2026-12-11T23:10:42.695160479Z",
+    "customStatus": {
+      "reason": "data_sharing_level_metadata",
+      "withheld": true
+    },
+    "endAt": "2026-12-11T23:10:45.31896841Z",
+    "executionTimeMs": 2609,
+    "input": {
+      "reason": "data_sharing_level_metadata",
+      "withheld": true
+    },
+    "name": "careerflow.discovery.v2",
+    "output": {
+      "reason": "data_sharing_level_metadata",
+      "withheld": true
+    },
+    "previousStatus": "",
+    "startAt": "2026-12-11T23:10:42.710321209Z",
+    "status": "completed",
+    "workflowId": "cf-v2-9e4e946e6018435c8f46400568858823"
+  },
+  "history": [
+    {
+      "date": "2026-12-11T23:10:45.31896841Z",
+      "eventId": "",
+      "eventType": "ExecutionCompleted",
+      "metadata": {
+        "name": "careerflow.discovery.v2",
+        "workflow_status": "completed"
+      }
+    },
+    {
+      "date": "2026-12-11T23:10:45.163219214Z",
+      "eventId": "",
+      "eventType": "TaskCompleted",
+      "metadata": {
+        "name": "careerflow.v2.stage.discovery_search",
+        "task_execution_id": "eca0b8b1-dd50-5756-9a28-4287fd13d2f7",
+        "task_scheduled_id": "1"
+      },
+      "output": {
+        "reason": "data_sharing_level_metadata",
+        "withheld": true
+      }
+    },
+    {
+      "date": "2026-12-11T23:10:42.859745895Z",
+      "eventId": "1",
+      "eventType": "TaskScheduled",
+      "input": {
+        "reason": "data_sharing_level_metadata",
+        "withheld": true
+      },
+      "metadata": {
+        "name": "careerflow.v2.stage.discovery_search",
+        "task_execution_id": "eca0b8b1-dd50-5756-9a28-4287fd13d2f7",
+        "task_scheduled_id": "1"
+      }
+    },
+    {
+      "date": "2026-12-11T23:10:42.695160479Z",
+      "eventId": "",
+      "eventType": "ExecutionStarted",
+      "metadata": {
+        "name": "careerflow.discovery.v2",
+        "workflow_instance_id": "cf-v2-9e4e946e6018435c8f46400568858823"
+      }
+    }
+  ],
+  "verification": {
+    "eventCount": 6,
+    "status": "unsigned"
+  }
+}

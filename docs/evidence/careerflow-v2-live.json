@@ -1,0 +1,5777 @@
+{
+  "started_at": "2026-12-11T22:28:57.667212+00:00",
+  "provider": "LIVE_DIAGRID",
+  "candidate": "SYNTHETIC",
+  "public_research": "LIVE",
+  "application_and_mail_effects": "SYNTHETIC_MANUAL_EVENTS",
+  "network_message_sends": 0,
+  "ats_submissions": 0,
+  "requests": [
+    {
+      "at": "2026-12-11T22:29:06.027357+00:00",
+      "method": "POST",
+      "path": "/api/v2/discovery",
+      "status": 200,
+      "duration_ms": 624.29
+    },
+    {
+      "at": "2026-12-11T22:29:06.655259+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/f44ef8b6b41240c2b01cb9e251b3787d",
+      "status": 200,
+      "duration_ms": 245.58
+    },
+    {
+      "at": "2026-12-11T22:29:07.401561+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/f44ef8b6b41240c2b01cb9e251b3787d",
+      "status": 200,
+      "duration_ms": 274.79
+    },
+    {
+      "at": "2026-12-11T22:29:07.675981+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs",
+      "status": 200,
+      "duration_ms": 593.88
+    },
+    {
+      "at": "2026-12-11T22:29:08.269677+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 263.16
+    },
+    {
+      "at": "2026-12-11T22:29:09.033843+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 308.85
+    },
+    {
+      "at": "2026-12-11T22:29:09.842997+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 289.25
+    },
+    {
+      "at": "2026-12-11T22:29:10.632713+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 324.56
+    },
+    {
+      "at": "2026-12-11T22:29:11.457501+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 370.76
+    },
+    {
+      "at": "2026-12-11T22:29:12.328849+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 288.69
+    },
+    {
+      "at": "2026-12-11T22:29:13.117716+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 275.45
+    },
+    {
+      "at": "2026-12-11T22:29:13.893585+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 286.2
+    },
+    {
+      "at": "2026-12-11T22:29:14.680504+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 326.13
+    },
+    {
+      "at": "2026-12-11T22:29:15.507066+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 288.33
+    },
+    {
+      "at": "2026-12-11T22:29:16.295720+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 279.41
+    },
+    {
+      "at": "2026-12-11T22:29:17.075380+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 290.81
+    },
+    {
+      "at": "2026-12-11T22:29:17.866479+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 292.31
+    },
+    {
+      "at": "2026-12-11T22:29:18.659306+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 297.75
+    },
+    {
+      "at": "2026-12-11T22:29:19.458107+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 279.43
+    },
+    {
+      "at": "2026-12-11T22:33:20.602984+00:00",
+      "method": "GET",
+      "path": "/api/v2/state",
+      "status": 200,
+      "duration_ms": 110.0
+    },
+    {
+      "at": "2026-12-11T22:33:20.713519+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d/events",
+      "status": 200,
+      "duration_ms": 298.59
+    },
+    {
+      "at": "2026-12-11T22:33:21.012132+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 277.14
+    },
+    {
+      "at": "2026-12-11T22:33:21.791169+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 298.18
+    },
+    {
+      "at": "2026-12-11T22:33:22.089143+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 269.58
+    },
+    {
+      "at": "2026-12-11T22:33:22.859418+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 315.75
+    },
+    {
+      "at": "2026-12-11T22:33:23.675812+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 328.42
+    },
+    {
+      "at": "2026-12-11T22:33:24.504504+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 329.77
+    },
+    {
+      "at": "2026-12-11T22:33:25.334904+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 323.92
+    },
+    {
+      "at": "2026-12-11T22:33:26.159464+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 347.51
+    },
+    {
+      "at": "2026-12-11T22:33:27.007787+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 267.23
+    },
+    {
+      "at": "2026-12-11T22:33:27.775532+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 295.57
+    },
+    {
+      "at": "2026-12-11T22:33:28.571730+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 287.5
+    },
+    {
+      "at": "2026-12-11T22:33:29.359896+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 295.22
+    },
+    {
+      "at": "2026-12-11T22:33:30.155708+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 335.23
+    },
+    {
+      "at": "2026-12-11T22:33:30.991334+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 324.99
+    },
+    {
+      "at": "2026-12-11T22:33:31.816897+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 268.62
+    },
+    {
+      "at": "2026-12-11T22:33:32.585882+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 285.45
+    },
+    {
+      "at": "2026-12-11T22:33:33.374176+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 330.01
+    },
+    {
+      "at": "2026-12-11T22:33:34.205405+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 303.03
+    },
+    {
+      "at": "2026-12-11T22:33:35.009002+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 314.4
+    },
+    {
+      "at": "2026-12-11T22:33:35.823808+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 342.93
+    },
+    {
+      "at": "2026-12-11T22:33:36.668772+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 319.47
+    },
+    {
+      "at": "2026-12-11T22:33:37.488735+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 310.61
+    },
+    {
+      "at": "2026-12-11T22:33:38.299729+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 290.29
+    },
+    {
+      "at": "2026-12-11T22:33:39.090318+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 319.67
+    },
+    {
+      "at": "2026-12-11T22:33:39.910311+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 315.47
+    },
+    {
+      "at": "2026-12-11T22:33:40.726064+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 289.45
+    },
+    {
+      "at": "2026-12-11T22:33:41.516254+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 294.05
+    },
+    {
+      "at": "2026-12-11T22:33:42.310985+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 363.82
+    },
+    {
+      "at": "2026-12-11T22:33:43.175119+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 356.37
+    },
+    {
+      "at": "2026-12-11T22:33:44.032496+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 312.69
+    },
+    {
+      "at": "2026-12-11T22:33:44.845945+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 297.57
+    },
+    {
+      "at": "2026-12-11T22:33:45.643756+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 395.31
+    },
+    {
+      "at": "2026-12-11T22:33:46.539696+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 302.21
+    },
+    {
+      "at": "2026-12-11T22:33:47.342561+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 386.74
+    },
+    {
+      "at": "2026-12-11T22:33:48.229633+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 282.05
+    },
+    {
+      "at": "2026-12-11T22:33:49.012340+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "status": 200,
+      "duration_ms": 369.9
+    },
+    {
+      "at": "2026-12-11T22:40:18.404070+00:00",
+      "method": "GET",
+      "path": "/api/v2/state",
+      "status": 200,
+      "duration_ms": 122.69
+    },
+    {
+      "at": "2026-12-11T22:40:18.524170+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs",
+      "status": 200,
+      "duration_ms": 592.22
+    },
+    {
+      "at": "2026-12-11T22:40:32.635779+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 245.73
+    },
+    {
+      "at": "2026-12-11T22:40:33.388012+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 338.83
+    },
+    {
+      "at": "2026-12-11T22:40:34.227264+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 339.2
+    },
+    {
+      "at": "2026-12-11T22:40:35.066782+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 374.6
+    },
+    {
+      "at": "2026-12-11T22:40:35.941753+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 285.96
+    },
+    {
+      "at": "2026-12-11T22:40:36.728397+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 257.97
+    },
+    {
+      "at": "2026-12-11T22:40:37.486655+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 261.0
+    },
+    {
+      "at": "2026-12-11T22:40:38.248048+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 241.95
+    },
+    {
+      "at": "2026-12-11T22:40:38.990366+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 264.59
+    },
+    {
+      "at": "2026-12-11T22:40:39.755587+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 291.7
+    },
+    {
+      "at": "2026-12-11T22:40:40.547856+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 270.39
+    },
+    {
+      "at": "2026-12-11T22:40:41.318645+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 257.07
+    },
+    {
+      "at": "2026-12-11T22:40:42.076406+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 272.73
+    },
+    {
+      "at": "2026-12-11T22:43:57.731576+00:00",
+      "method": "GET",
+      "path": "/api/v2/state",
+      "status": 200,
+      "duration_ms": 74.69
+    },
+    {
+      "at": "2026-12-11T22:43:57.796601+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2/events",
+      "status": 200,
+      "duration_ms": 222.68
+    },
+    {
+      "at": "2026-12-11T22:43:58.030324+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 211.78
+    },
+    {
+      "at": "2026-12-11T22:43:58.743272+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 245.35
+    },
+    {
+      "at": "2026-12-11T22:43:59.031640+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 218.43
+    },
+    {
+      "at": "2026-12-11T22:43:59.750951+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 227.76
+    },
+    {
+      "at": "2026-12-11T22:44:00.479110+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 321.5
+    },
+    {
+      "at": "2026-12-11T22:44:01.301053+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 259.75
+    },
+    {
+      "at": "2026-12-11T22:44:02.061130+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 212.81
+    },
+    {
+      "at": "2026-12-11T22:44:02.774373+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 231.48
+    },
+    {
+      "at": "2026-12-11T22:44:03.506245+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 252.48
+    },
+    {
+      "at": "2026-12-11T22:44:04.259323+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 226.79
+    },
+    {
+      "at": "2026-12-11T22:44:04.986366+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 232.22
+    },
+    {
+      "at": "2026-12-11T22:44:05.719322+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 253.41
+    },
+    {
+      "at": "2026-12-11T22:44:06.472967+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 287.9
+    },
+    {
+      "at": "2026-12-11T22:44:07.261117+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 295.62
+    },
+    {
+      "at": "2026-12-11T22:44:08.056919+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 284.75
+    },
+    {
+      "at": "2026-12-11T22:44:08.842426+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 364.61
+    },
+    {
+      "at": "2026-12-11T22:44:09.709402+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 620.07
+    },
+    {
+      "at": "2026-12-11T22:44:10.831502+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 293.36
+    },
+    {
+      "at": "2026-12-11T22:44:11.625166+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 240.09
+    },
+    {
+      "at": "2026-12-11T22:44:12.365803+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 237.69
+    },
+    {
+      "at": "2026-12-11T22:44:13.103868+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 259.29
+    },
+    {
+      "at": "2026-12-11T22:44:13.863588+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 285.85
+    },
+    {
+      "at": "2026-12-11T22:44:14.649859+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 273.92
+    },
+    {
+      "at": "2026-12-11T22:44:15.424378+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 244.01
+    },
+    {
+      "at": "2026-12-11T22:44:16.168942+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 253.46
+    },
+    {
+      "at": "2026-12-11T22:44:16.922662+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 263.53
+    },
+    {
+      "at": "2026-12-11T22:44:17.686804+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/6a41872333254d76b8f455bd078416d2",
+      "status": 200,
+      "duration_ms": 261.95
+    },
+    {
+      "at": "2026-12-11T22:44:17.962417+00:00",
+      "method": "GET",
+      "path": "/api/v2/state",
+      "status": 200,
+      "duration_ms": 111.46
+    },
+    {
+      "at": "2026-12-11T22:44:18.074029+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs",
+      "status": 200,
+      "duration_ms": 615.83
+    },
+    {
+      "at": "2026-12-11T22:44:36.335082+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 300.73
+    },
+    {
+      "at": "2026-12-11T22:44:37.136650+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 227.9
+    },
+    {
+      "at": "2026-12-11T22:44:37.864889+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 245.28
+    },
+    {
+      "at": "2026-12-11T22:44:38.610921+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 262.41
+    },
+    {
+      "at": "2026-12-11T22:44:39.373575+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 267.14
+    },
+    {
+      "at": "2026-12-11T22:44:40.141062+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 282.4
+    },
+    {
+      "at": "2026-12-11T22:44:40.923951+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 237.46
+    },
+    {
+      "at": "2026-12-11T22:44:41.661605+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 285.5
+    },
+    {
+      "at": "2026-12-11T22:44:42.447327+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 288.3
+    },
+    {
+      "at": "2026-12-11T22:44:43.236325+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 260.74
+    },
+    {
+      "at": "2026-12-11T22:44:43.997355+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 306.01
+    },
+    {
+      "at": "2026-12-11T22:44:44.803768+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 308.57
+    },
+    {
+      "at": "2026-12-11T22:44:45.612610+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 313.61
+    },
+    {
+      "at": "2026-12-11T22:44:46.426625+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 304.55
+    },
+    {
+      "at": "2026-12-11T22:44:47.231421+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 289.23
+    },
+    {
+      "at": "2026-12-11T22:44:48.021324+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 270.25
+    },
+    {
+      "at": "2026-12-11T22:44:48.792198+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 305.74
+    },
+    {
+      "at": "2026-12-11T22:44:49.602251+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 265.34
+    },
+    {
+      "at": "2026-12-11T22:44:50.368206+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 244.95
+    },
+    {
+      "at": "2026-12-11T22:44:51.113435+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 253.09
+    },
+    {
+      "at": "2026-12-11T22:44:51.866906+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 283.99
+    },
+    {
+      "at": "2026-12-11T22:44:52.651385+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 272.16
+    },
+    {
+      "at": "2026-12-11T22:44:53.423873+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/7e66e82cb7ce4222ad9d75a62129344f",
+      "status": 200,
+      "duration_ms": 252.68
+    },
+    {
+      "at": "2026-12-11T22:44:53.691295+00:00",
+      "method": "POST",
+      "path": "/api/v2/demo/fixtures",
+      "status": 200,
+      "duration_ms": 80.48
+    },
+    {
+      "at": "2026-12-11T22:44:53.772462+00:00",
+      "method": "GET",
+      "path": "/api/v2/state",
+      "status": 200,
+      "duration_ms": 92.76
+    },
+    {
+      "at": "2026-12-11T22:44:53.862743+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs",
+      "status": 200,
+      "duration_ms": 547.22
+    },
+    {
+      "at": "2026-12-11T22:44:54.412258+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 262.99
+    },
+    {
+      "at": "2026-12-11T22:44:55.176377+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 293.49
+    },
+    {
+      "at": "2026-12-11T22:44:55.970162+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 315.09
+    },
+    {
+      "at": "2026-12-11T22:44:56.785556+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 340.88
+    },
+    {
+      "at": "2026-12-11T22:44:57.626692+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 301.13
+    },
+    {
+      "at": "2026-12-11T22:44:58.428428+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 302.42
+    },
+    {
+      "at": "2026-12-11T22:44:59.232059+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 312.97
+    },
+    {
+      "at": "2026-12-11T22:45:00.047078+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 301.01
+    },
+    {
+      "at": "2026-12-11T22:45:00.848529+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 321.21
+    },
+    {
+      "at": "2026-12-11T22:45:01.670707+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 301.1
+    },
+    {
+      "at": "2026-12-11T22:45:02.472150+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 291.1
+    },
+    {
+      "at": "2026-12-11T22:45:03.263757+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 312.03
+    },
+    {
+      "at": "2026-12-11T22:45:04.076128+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 292.2
+    },
+    {
+      "at": "2026-12-11T22:45:04.868809+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 286.28
+    },
+    {
+      "at": "2026-12-11T22:45:05.655646+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 283.0
+    },
+    {
+      "at": "2026-12-11T22:45:06.439049+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 302.89
+    },
+    {
+      "at": "2026-12-11T22:45:07.242314+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 272.97
+    },
+    {
+      "at": "2026-12-11T22:45:08.015880+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 283.96
+    },
+    {
+      "at": "2026-12-11T22:45:08.800292+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 256.09
+    },
+    {
+      "at": "2026-12-11T22:45:09.556732+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 280.91
+    },
+    {
+      "at": "2026-12-11T22:45:10.338136+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 276.28
+    },
+    {
+      "at": "2026-12-11T22:45:11.114926+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 274.65
+    },
+    {
+      "at": "2026-12-11T22:45:11.889823+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 250.09
+    },
+    {
+      "at": "2026-12-11T22:45:12.640538+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 246.52
+    },
+    {
+      "at": "2026-12-11T22:45:13.388509+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 322.28
+    },
+    {
+      "at": "2026-12-11T22:45:14.212046+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 297.72
+    },
+    {
+      "at": "2026-12-11T22:45:15.010408+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 279.58
+    },
+    {
+      "at": "2026-12-11T22:45:15.790209+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 242.87
+    },
+    {
+      "at": "2026-12-11T22:45:16.533687+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 231.82
+    },
+    {
+      "at": "2026-12-11T22:45:17.266051+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 261.24
+    },
+    {
+      "at": "2026-12-11T22:45:18.027630+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 230.95
+    },
+    {
+      "at": "2026-12-11T22:45:18.759073+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 265.19
+    },
+    {
+      "at": "2026-12-11T22:45:19.524929+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 252.89
+    },
+    {
+      "at": "2026-12-11T22:45:20.278316+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 221.15
+    },
+    {
+      "at": "2026-12-11T22:45:20.999725+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 233.71
+    },
+    {
+      "at": "2026-12-11T22:45:21.734037+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 277.11
+    },
+    {
+      "at": "2026-12-11T22:45:22.511809+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 257.11
+    },
+    {
+      "at": "2026-12-11T22:45:23.269163+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 240.45
+    },
+    {
+      "at": "2026-12-11T22:45:24.009858+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 255.99
+    },
+    {
+      "at": "2026-12-11T22:45:24.766177+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 263.65
+    },
+    {
+      "at": "2026-12-11T22:45:25.530459+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 255.81
+    },
+    {
+      "at": "2026-12-11T22:45:26.286559+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 270.27
+    },
+    {
+      "at": "2026-12-11T22:45:27.057443+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 300.55
+    },
+    {
+      "at": "2026-12-11T22:45:27.858655+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 316.07
+    },
+    {
+      "at": "2026-12-11T22:45:28.675452+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 265.5
+    },
+    {
+      "at": "2026-12-11T22:45:29.441495+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 226.25
+    },
+    {
+      "at": "2026-12-11T22:45:30.168062+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 239.28
+    },
+    {
+      "at": "2026-12-11T22:45:30.907686+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 261.66
+    },
+    {
+      "at": "2026-12-11T22:45:31.670029+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 251.45
+    },
+    {
+      "at": "2026-12-11T22:45:32.421750+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 286.72
+    },
+    {
+      "at": "2026-12-11T22:45:33.208998+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 284.28
+    },
+    {
+      "at": "2026-12-11T22:45:33.993733+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 282.18
+    },
+    {
+      "at": "2026-12-11T22:45:34.776333+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 219.35
+    },
+    {
+      "at": "2026-12-11T22:45:35.496232+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 271.62
+    },
+    {
+      "at": "2026-12-11T22:45:36.268242+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 245.38
+    },
+    {
+      "at": "2026-12-11T22:45:37.014137+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 244.49
+    },
+    {
+      "at": "2026-12-11T22:45:37.759197+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 248.28
+    },
+    {
+      "at": "2026-12-11T22:45:38.507873+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 249.9
+    },
+    {
+      "at": "2026-12-11T22:45:39.258259+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 226.39
+    },
+    {
+      "at": "2026-12-11T22:45:39.984858+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 249.77
+    },
+    {
+      "at": "2026-12-11T22:45:40.734998+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 277.97
+    },
+    {
+      "at": "2026-12-11T22:45:41.513480+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 245.38
+    },
+    {
+      "at": "2026-12-11T22:45:42.259356+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 236.17
+    },
+    {
+      "at": "2026-12-11T22:45:42.996541+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 234.22
+    },
+    {
+      "at": "2026-12-11T22:45:43.731590+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 228.05
+    },
+    {
+      "at": "2026-12-11T22:45:44.460170+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 237.4
+    },
+    {
+      "at": "2026-12-11T22:45:45.198278+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 258.09
+    },
+    {
+      "at": "2026-12-11T22:45:45.956713+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 278.77
+    },
+    {
+      "at": "2026-12-11T22:45:46.735896+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 231.43
+    },
+    {
+      "at": "2026-12-11T22:45:47.467911+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 221.87
+    },
+    {
+      "at": "2026-12-11T22:45:48.190267+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 271.61
+    },
+    {
+      "at": "2026-12-11T22:45:48.962352+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 271.65
+    },
+    {
+      "at": "2026-12-11T22:45:49.734463+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 256.76
+    },
+    {
+      "at": "2026-12-11T22:45:50.491489+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 276.12
+    },
+    {
+      "at": "2026-12-11T22:45:51.268206+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 260.62
+    },
+    {
+      "at": "2026-12-11T22:45:52.029574+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 233.48
+    },
+    {
+      "at": "2026-12-11T22:45:52.763497+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 227.54
+    },
+    {
+      "at": "2026-12-11T22:45:53.491421+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 258.1
+    },
+    {
+      "at": "2026-12-11T22:45:54.250094+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 245.89
+    },
+    {
+      "at": "2026-12-11T22:45:54.996258+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 240.15
+    },
+    {
+      "at": "2026-12-11T22:45:55.736916+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 252.63
+    },
+    {
+      "at": "2026-12-11T22:45:56.489993+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 230.25
+    },
+    {
+      "at": "2026-12-11T22:45:57.220734+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 217.19
+    },
+    {
+      "at": "2026-12-11T22:45:57.938521+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 269.44
+    },
+    {
+      "at": "2026-12-11T22:45:58.708390+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 278.75
+    },
+    {
+      "at": "2026-12-11T22:45:59.487583+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 269.52
+    },
+    {
+      "at": "2026-12-11T22:46:00.257444+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 252.74
+    },
+    {
+      "at": "2026-12-11T22:46:01.010506+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 243.32
+    },
+    {
+      "at": "2026-12-11T22:46:01.754183+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 276.19
+    },
+    {
+      "at": "2026-12-11T22:46:02.530814+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 274.07
+    },
+    {
+      "at": "2026-12-11T22:46:03.305256+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 296.35
+    },
+    {
+      "at": "2026-12-11T22:46:04.102313+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 324.0
+    },
+    {
+      "at": "2026-12-11T22:46:04.926573+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 270.57
+    },
+    {
+      "at": "2026-12-11T22:46:05.697381+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 224.61
+    },
+    {
+      "at": "2026-12-11T22:46:06.422322+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 255.02
+    },
+    {
+      "at": "2026-12-11T22:46:07.177977+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 253.51
+    },
+    {
+      "at": "2026-12-11T22:46:07.932065+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 234.67
+    },
+    {
+      "at": "2026-12-11T22:46:08.667256+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 254.73
+    },
+    {
+      "at": "2026-12-11T22:46:09.422205+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 260.38
+    },
+    {
+      "at": "2026-12-11T22:46:10.183183+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 240.63
+    },
+    {
+      "at": "2026-12-11T22:46:10.924516+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 234.78
+    },
+    {
+      "at": "2026-12-11T22:46:11.659607+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 259.43
+    },
+    {
+      "at": "2026-12-11T22:46:12.419402+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 257.71
+    },
+    {
+      "at": "2026-12-11T22:46:13.177703+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 281.45
+    },
+    {
+      "at": "2026-12-11T22:46:13.959778+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 259.71
+    },
+    {
+      "at": "2026-12-11T22:46:14.720192+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 274.59
+    },
+    {
+      "at": "2026-12-11T22:46:15.495537+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 237.51
+    },
+    {
+      "at": "2026-12-11T22:46:16.233237+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 263.94
+    },
+    {
+      "at": "2026-12-11T22:46:16.997703+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 257.95
+    },
+    {
+      "at": "2026-12-11T22:46:17.756147+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 248.0
+    },
+    {
+      "at": "2026-12-11T22:46:18.504854+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 251.31
+    },
+    {
+      "at": "2026-12-11T22:46:19.256760+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 238.94
+    },
+    {
+      "at": "2026-12-11T22:46:19.995986+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 252.21
+    },
+    {
+      "at": "2026-12-11T22:46:20.748367+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 254.42
+    },
+    {
+      "at": "2026-12-11T22:46:21.503299+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 252.61
+    },
+    {
+      "at": "2026-12-11T22:46:22.256104+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 306.97
+    },
+    {
+      "at": "2026-12-11T22:46:23.063300+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 431.7
+    },
+    {
+      "at": "2026-12-11T22:46:23.995427+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 341.18
+    },
+    {
+      "at": "2026-12-11T22:46:24.837001+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 388.93
+    },
+    {
+      "at": "2026-12-11T22:46:25.726245+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 243.98
+    },
+    {
+      "at": "2026-12-11T22:46:26.470643+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 291.5
+    },
+    {
+      "at": "2026-12-11T22:46:27.262493+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 268.89
+    },
+    {
+      "at": "2026-12-11T22:46:28.031972+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 236.42
+    },
+    {
+      "at": "2026-12-11T22:46:28.768887+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 262.06
+    },
+    {
+      "at": "2026-12-11T22:46:29.531275+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 262.11
+    },
+    {
+      "at": "2026-12-11T22:46:30.294249+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 269.1
+    },
+    {
+      "at": "2026-12-11T22:46:31.063562+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 247.96
+    },
+    {
+      "at": "2026-12-11T22:46:31.812019+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 324.77
+    },
+    {
+      "at": "2026-12-11T22:46:32.637239+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 246.21
+    },
+    {
+      "at": "2026-12-11T22:46:33.383832+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 258.94
+    },
+    {
+      "at": "2026-12-11T22:46:34.143350+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 287.01
+    },
+    {
+      "at": "2026-12-11T22:46:34.930804+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 317.79
+    },
+    {
+      "at": "2026-12-11T22:46:35.748994+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 289.85
+    },
+    {
+      "at": "2026-12-11T22:46:36.539096+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 285.66
+    },
+    {
+      "at": "2026-12-11T22:46:37.325410+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 276.4
+    },
+    {
+      "at": "2026-12-11T22:46:38.102225+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 301.16
+    },
+    {
+      "at": "2026-12-11T22:46:38.903980+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 288.95
+    },
+    {
+      "at": "2026-12-11T22:46:39.693359+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 255.14
+    },
+    {
+      "at": "2026-12-11T22:46:40.448780+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 246.15
+    },
+    {
+      "at": "2026-12-11T22:46:41.195238+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 301.93
+    },
+    {
+      "at": "2026-12-11T22:46:41.997839+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 284.63
+    },
+    {
+      "at": "2026-12-11T22:46:42.782975+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 264.88
+    },
+    {
+      "at": "2026-12-11T22:46:43.548564+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 417.41
+    },
+    {
+      "at": "2026-12-11T22:46:44.466435+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 268.35
+    },
+    {
+      "at": "2026-12-11T22:46:45.235516+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 263.24
+    },
+    {
+      "at": "2026-12-11T22:46:45.999193+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 336.85
+    },
+    {
+      "at": "2026-12-11T22:46:46.836398+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 280.74
+    },
+    {
+      "at": "2026-12-11T22:46:47.617569+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 280.84
+    },
+    {
+      "at": "2026-12-11T22:46:48.398845+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 273.0
+    },
+    {
+      "at": "2026-12-11T22:46:49.172463+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 261.9
+    },
+    {
+      "at": "2026-12-11T22:46:49.934746+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 293.47
+    },
+    {
+      "at": "2026-12-11T22:46:50.728843+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 288.54
+    },
+    {
+      "at": "2026-12-11T22:46:51.517912+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 271.17
+    },
+    {
+      "at": "2026-12-11T22:46:52.289342+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 328.24
+    },
+    {
+      "at": "2026-12-11T22:46:53.118307+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 317.1
+    },
+    {
+      "at": "2026-12-11T22:46:53.936001+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 294.26
+    },
+    {
+      "at": "2026-12-11T22:46:54.730766+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 307.91
+    },
+    {
+      "at": "2026-12-11T22:46:55.539211+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 337.74
+    },
+    {
+      "at": "2026-12-11T22:46:56.377988+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 330.6
+    },
+    {
+      "at": "2026-12-11T22:46:57.209110+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 296.28
+    },
+    {
+      "at": "2026-12-11T22:46:58.005715+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 439.9
+    },
+    {
+      "at": "2026-12-11T22:46:58.946268+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 345.56
+    },
+    {
+      "at": "2026-12-11T22:46:59.792291+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 278.05
+    },
+    {
+      "at": "2026-12-11T22:47:00.570667+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 439.72
+    },
+    {
+      "at": "2026-12-11T22:47:01.511140+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 400.9
+    },
+    {
+      "at": "2026-12-11T22:47:02.414065+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 376.69
+    },
+    {
+      "at": "2026-12-11T22:47:03.291436+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 348.11
+    },
+    {
+      "at": "2026-12-11T22:47:04.139844+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 344.81
+    },
+    {
+      "at": "2026-12-11T22:47:04.985290+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 361.37
+    },
+    {
+      "at": "2026-12-11T22:47:05.847379+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 380.01
+    },
+    {
+      "at": "2026-12-11T22:47:06.734526+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 453.09
+    },
+    {
+      "at": "2026-12-11T22:47:07.688860+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 423.77
+    },
+    {
+      "at": "2026-12-11T22:47:08.614108+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 456.21
+    },
+    {
+      "at": "2026-12-11T22:47:09.571010+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 409.54
+    },
+    {
+      "at": "2026-12-11T22:47:10.480905+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 395.99
+    },
+    {
+      "at": "2026-12-11T22:47:11.377453+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 422.37
+    },
+    {
+      "at": "2026-12-11T22:47:12.308476+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 362.87
+    },
+    {
+      "at": "2026-12-11T22:47:13.172878+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 375.38
+    },
+    {
+      "at": "2026-12-11T22:47:14.049087+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 377.84
+    },
+    {
+      "at": "2026-12-11T22:47:14.927396+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 371.64
+    },
+    {
+      "at": "2026-12-11T22:47:15.799527+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 335.0
+    },
+    {
+      "at": "2026-12-11T22:47:16.635164+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 312.82
+    },
+    {
+      "at": "2026-12-11T22:47:17.448428+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 330.99
+    },
+    {
+      "at": "2026-12-11T22:47:18.279796+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 384.43
+    },
+    {
+      "at": "2026-12-11T22:47:19.164791+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 414.15
+    },
+    {
+      "at": "2026-12-11T22:47:20.079612+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 382.77
+    },
+    {
+      "at": "2026-12-11T22:47:20.962928+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 378.76
+    },
+    {
+      "at": "2026-12-11T22:47:21.842224+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 436.1
+    },
+    {
+      "at": "2026-12-11T22:47:22.788885+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 399.36
+    },
+    {
+      "at": "2026-12-11T22:47:23.689197+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 506.22
+    },
+    {
+      "at": "2026-12-11T22:47:24.696296+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 462.05
+    },
+    {
+      "at": "2026-12-11T22:47:25.658828+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 426.06
+    },
+    {
+      "at": "2026-12-11T22:47:26.587649+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 434.39
+    },
+    {
+      "at": "2026-12-11T22:47:27.522812+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 434.95
+    },
+    {
+      "at": "2026-12-11T22:47:28.458481+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 442.37
+    },
+    {
+      "at": "2026-12-11T22:47:29.401517+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 368.34
+    },
+    {
+      "at": "2026-12-11T22:47:30.270624+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 432.12
+    },
+    {
+      "at": "2026-12-11T22:47:31.204256+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 422.58
+    },
+    {
+      "at": "2026-12-11T22:47:32.127375+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 395.58
+    },
+    {
+      "at": "2026-12-11T22:47:33.023706+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 445.33
+    },
+    {
+      "at": "2026-12-11T22:47:33.969629+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 394.23
+    },
+    {
+      "at": "2026-12-11T22:47:34.864532+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 357.27
+    },
+    {
+      "at": "2026-12-11T22:47:35.722322+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 388.77
+    },
+    {
+      "at": "2026-12-11T22:47:36.611783+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 445.1
+    },
+    {
+      "at": "2026-12-11T22:47:37.557646+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 510.33
+    },
+    {
+      "at": "2026-12-11T22:47:38.568631+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 516.79
+    },
+    {
+      "at": "2026-12-11T22:47:39.586352+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 520.64
+    },
+    {
+      "at": "2026-12-11T22:47:40.609238+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 582.62
+    },
+    {
+      "at": "2026-12-11T22:47:41.692560+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 593.07
+    },
+    {
+      "at": "2026-12-11T22:47:42.786795+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 985.03
+    },
+    {
+      "at": "2026-12-11T22:47:44.272877+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 623.38
+    },
+    {
+      "at": "2026-12-11T22:47:45.397514+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 594.66
+    },
+    {
+      "at": "2026-12-11T22:47:46.497032+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 557.48
+    },
+    {
+      "at": "2026-12-11T22:47:47.555883+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 444.45
+    },
+    {
+      "at": "2026-12-11T22:47:48.500936+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 433.54
+    },
+    {
+      "at": "2026-12-11T22:47:49.435007+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 458.26
+    },
+    {
+      "at": "2026-12-11T22:47:50.394129+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 441.24
+    },
+    {
+      "at": "2026-12-11T22:47:51.336322+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 369.16
+    },
+    {
+      "at": "2026-12-11T22:47:52.205852+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 552.71
+    },
+    {
+      "at": "2026-12-11T22:47:53.259280+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 529.38
+    },
+    {
+      "at": "2026-12-11T22:47:54.289231+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 469.14
+    },
+    {
+      "at": "2026-12-11T22:50:33.005468+00:00",
+      "method": "POST",
+      "path": "/api/v2/demo/fixtures",
+      "status": 200,
+      "duration_ms": 155.4
+    },
+    {
+      "at": "2026-12-11T22:50:33.161520+00:00",
+      "method": "GET",
+      "path": "/api/v2/state",
+      "status": 200,
+      "duration_ms": 186.87
+    },
+    {
+      "at": "2026-12-11T22:50:33.348030+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 371.77
+    },
+    {
+      "at": "2026-12-11T22:50:33.719029+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74/events",
+      "status": 200,
+      "duration_ms": 304.71
+    },
+    {
+      "at": "2026-12-11T22:50:34.025577+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 405.34
+    },
+    {
+      "at": "2026-12-11T22:50:34.931565+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 462.08
+    },
+    {
+      "at": "2026-12-11T22:50:35.894210+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 525.3
+    },
+    {
+      "at": "2026-12-11T22:50:36.919952+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 392.93
+    },
+    {
+      "at": "2026-12-11T22:50:37.815274+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 478.79
+    },
+    {
+      "at": "2026-12-11T22:50:38.794912+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 427.22
+    },
+    {
+      "at": "2026-12-11T22:50:39.722563+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 660.36
+    },
+    {
+      "at": "2026-12-11T22:50:40.883218+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 400.42
+    },
+    {
+      "at": "2026-12-11T22:50:41.784057+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 391.36
+    },
+    {
+      "at": "2026-12-11T22:50:42.676185+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 326.05
+    },
+    {
+      "at": "2026-12-11T22:50:43.502743+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 362.41
+    },
+    {
+      "at": "2026-12-11T22:50:44.365875+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 359.25
+    },
+    {
+      "at": "2026-12-11T22:50:45.225590+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 407.44
+    },
+    {
+      "at": "2026-12-11T22:50:46.133814+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 333.04
+    },
+    {
+      "at": "2026-12-11T22:50:46.967668+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 387.77
+    },
+    {
+      "at": "2026-12-11T22:50:47.855907+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 359.31
+    },
+    {
+      "at": "2026-12-11T22:50:48.716199+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 343.26
+    },
+    {
+      "at": "2026-12-11T22:50:49.560017+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 355.15
+    },
+    {
+      "at": "2026-12-11T22:50:50.415746+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 338.85
+    },
+    {
+      "at": "2026-12-11T22:50:51.255223+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 393.22
+    },
+    {
+      "at": "2026-12-11T22:50:52.148974+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 326.8
+    },
+    {
+      "at": "2026-12-11T22:50:52.976431+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 355.93
+    },
+    {
+      "at": "2026-12-11T22:50:53.832711+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 344.18
+    },
+    {
+      "at": "2026-12-11T22:50:54.677458+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 390.81
+    },
+    {
+      "at": "2026-12-11T22:50:55.570354+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 373.11
+    },
+    {
+      "at": "2026-12-11T22:50:56.444018+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 357.99
+    },
+    {
+      "at": "2026-12-11T22:50:57.302402+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 489.78
+    },
+    {
+      "at": "2026-12-11T22:50:58.292826+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 330.82
+    },
+    {
+      "at": "2026-12-11T22:50:59.124179+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 410.81
+    },
+    {
+      "at": "2026-12-11T22:51:00.035612+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 414.7
+    },
+    {
+      "at": "2026-12-11T22:51:00.449600+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74/events",
+      "status": 200,
+      "duration_ms": 427.91
+    },
+    {
+      "at": "2026-12-11T22:51:00.877508+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 412.15
+    },
+    {
+      "at": "2026-12-11T22:51:01.790945+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 370.78
+    },
+    {
+      "at": "2026-12-11T22:51:24.224091+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74/events",
+      "status": 200,
+      "duration_ms": 391.12
+    },
+    {
+      "at": "2026-12-11T22:51:24.615457+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 473.28
+    },
+    {
+      "at": "2026-12-11T22:51:25.589048+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 434.85
+    },
+    {
+      "at": "2026-12-11T22:51:26.024910+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74/events",
+      "status": 200,
+      "duration_ms": 328.17
+    },
+    {
+      "at": "2026-12-11T22:51:26.351482+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 353.19
+    },
+    {
+      "at": "2026-12-11T22:51:27.206845+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 367.0
+    },
+    {
+      "at": "2026-12-11T22:51:27.573959+00:00",
+      "method": "POST",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74/events",
+      "status": 200,
+      "duration_ms": 435.13
+    },
+    {
+      "at": "2026-12-11T22:51:28.009304+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 386.38
+    },
+    {
+      "at": "2026-12-11T22:51:28.896338+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 364.17
+    },
+    {
+      "at": "2026-12-11T22:51:29.258757+00:00",
+      "method": "POST",
+      "path": "/api/v2/mail/events",
+      "status": 200,
+      "duration_ms": 392.24
+    },
+    {
+      "at": "2026-12-11T22:51:29.651625+00:00",
+      "method": "POST",
+      "path": "/api/v2/mail/events",
+      "status": 200,
+      "duration_ms": 113.88
+    },
+    {
+      "at": "2026-12-11T22:51:29.765390+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 371.59
+    },
+    {
+      "at": "2026-12-11T22:51:30.638963+00:00",
+      "method": "GET",
+      "path": "/api/v2/runs/c3682dec52db431cb1689fec8064ba74",
+      "status": 200,
+      "duration_ms": 352.01
+    }
+  ],
+  "workers": [
+    {
+      "generation": 1,
+      "pid": 11904,
+      "started_at": "2026-12-11T22:29:06.027357+00:00",
+      "stdout": "worker-1.stdout.log",
+      "stderr": "worker-1.stderr.log"
+    },
+    {
+      "generation": 2,
+      "pid": 17520,
+      "started_at": "2026-12-11T22:33:20.600970+00:00",
+      "stdout": "worker-2.stdout.log",
+      "stderr": "worker-2.stderr.log"
+    },
+    {
+      "generation": 3,
+      "pid": 18688,
+      "started_at": "2026-12-11T22:40:18.398076+00:00",
+      "stdout": "worker-3.stdout.log",
+      "stderr": "worker-3.stderr.log",
+      "stopped_at": "2026-12-11T22:40:23.885189+00:00",
+      "stop_reason": "committed_v2_checkpoint",
+      "stage": "research_policy"
+    },
+    {
+      "generation": 4,
+      "pid": 13084,
+      "started_at": "2026-12-11T22:40:32.635779+00:00",
+      "stdout": "worker-4.stdout.log",
+      "stderr": "worker-4.stderr.log"
+    },
+    {
+      "generation": 5,
+      "pid": 12708,
+      "started_at": "2026-12-11T22:43:57.713315+00:00",
+      "stdout": "worker-5.stdout.log",
+      "stderr": "worker-5.stderr.log",
+      "stopped_at": "2026-12-11T22:44:27.605954+00:00",
+      "stop_reason": "committed_v2_checkpoint",
+      "stage": "analyze_fit"
+    },
+    {
+      "generation": 6,
+      "pid": 10992,
+      "started_at": "2026-12-11T22:44:36.327878+00:00",
+      "stdout": "worker-6.stdout.log",
+      "stderr": "worker-6.stderr.log"
+    },
+    {
+      "generation": 7,
+      "pid": 6872,
+      "started_at": "2026-12-11T22:50:32.979957+00:00",
+      "stdout": "worker-7.stdout.log",
+      "stderr": "worker-7.stderr.log",
+      "stopped_at": "2026-12-11T22:51:02.248868+00:00",
+      "stop_reason": "restart_during_v2_referral_wait"
+    },
+    {
+      "generation": 8,
+      "pid": 1972,
+      "started_at": "2026-12-11T22:51:24.182933+00:00",
+      "stdout": "worker-8.stdout.log",
+      "stderr": "worker-8.stderr.log"
+    }
+  ],
+  "scenarios": {
+    "interrupted_research": {
+      "result": "passed",
+      "checkpoint_stage": "research_policy",
+      "before_pid": 18688,
+      "after_pid": 13084,
+      "completion_pid": 12708,
+      "recovery_attempt_proof": {
+        "before_pid": 18688,
+        "after_pid": 13084,
+        "checkpoint_result_ref": "v2-931f8e1b6b73499ca9857478b11f1657",
+        "checkpoint_activity_attempts": 3,
+        "checkpoint_artifact_reuses": 2,
+        "jd_activity_attempts": 2,
+        "jd_artifact_reuses": 1,
+        "worker_pids": [
+          18688,
+          13084,
+          12708
+        ]
+      },
+      "before_budget": {
+        "attempt_count": 6,
+        "accounted_spend_usd": 0.016157,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          }
+        ]
+      },
+      "committed_budget": {
+        "attempt_count": 6,
+        "accounted_spend_usd": 0.016157,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          }
+        ]
+      },
+      "after_budget": {
+        "attempt_count": 11,
+        "accounted_spend_usd": 0.029145,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          },
+          {
+            "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2160,
+            "output_tokens": 414,
+            "cost_usd": 0.003483
+          },
+          {
+            "id": "e863253c34a34106a020e068365b7e33",
+            "operation": "strategy",
+            "state": "INVALID",
+            "input_tokens": 2400,
+            "output_tokens": 147,
+            "cost_usd": 0.002462
+          },
+          {
+            "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2406,
+            "output_tokens": 199,
+            "cost_usd": 0.0027
+          },
+          {
+            "id": "2b5944392d884aeb9627e0a5a144085d",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1961,
+            "output_tokens": 195,
+            "cost_usd": 0.002349
+          },
+          {
+            "id": "25d0b485f03f4d71a2eceed13567dde4",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1956,
+            "output_tokens": 117,
+            "cost_usd": 0.001994
+          }
+        ]
+      },
+      "evidence": {
+        "run_id": "6a41872333254d76b8f455bd078416d2",
+        "workflow_id": "cf-v2-6a41872333254d76b8f455bd078416d2",
+        "status": "NEEDS_REVIEW",
+        "strategy": "NEEDS_REVIEW",
+        "followup_status": "NOT_SCHEDULED",
+        "referral_status": "NOT_SENT",
+        "completed_stages": [
+          "analyze_fit",
+          "outreach",
+          "research_policy",
+          "retrieve_evidence",
+          "retrieve_jd",
+          "strategy",
+          "tailor_resume"
+        ],
+        "stage_refs": {
+          "analyze_fit": "v2-5dfb38f43007417a9f74c30aecac75a2",
+          "outreach": "v2-0a9889e0075d445c8e2de8d3920ba0f5",
+          "research_policy": "v2-931f8e1b6b73499ca9857478b11f1657",
+          "retrieve_evidence": "v2-65d910709b984ed88ec4bfbcd56e45e0",
+          "retrieve_jd": "v2-b5500615b1424b9ab4d0a425915e97b4",
+          "strategy": "v2-dea682141ce649c7bec6be31b4893cbb",
+          "tailor_resume": "v2-29a010fc3569474c8d491948df3ce874"
+        },
+        "model": {
+          "analyze_fit": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "cache_hit": false,
+            "cost_usd": 0.003483,
+            "usage": {
+              "input_tokens": 2160,
+              "output_tokens": 414,
+              "total_tokens": 2574
+            }
+          },
+          "outreach": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "25d0b485f03f4d71a2eceed13567dde4",
+            "cache_hit": false,
+            "cost_usd": 0.001994,
+            "usage": {
+              "input_tokens": 1956,
+              "output_tokens": 117,
+              "total_tokens": 2073
+            }
+          },
+          "strategy": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "cache_hit": false,
+            "cost_usd": 0.0027,
+            "usage": {
+              "input_tokens": 2406,
+              "output_tokens": 199,
+              "total_tokens": 2605
+            }
+          },
+          "tailor_resume": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "2b5944392d884aeb9627e0a5a144085d",
+            "cache_hit": false,
+            "cost_usd": 0.002349,
+            "usage": {
+              "input_tokens": 1961,
+              "output_tokens": 195,
+              "total_tokens": 2156
+            }
+          }
+        },
+        "workflow": {
+          "run_id": "6a41872333254d76b8f455bd078416d2",
+          "workflow_id": "cf-v2-6a41872333254d76b8f455bd078416d2",
+          "kind": "opportunity",
+          "mode": "LIVE",
+          "phase": "AWAITING_RESUME",
+          "deadline": null,
+          "error_code": null,
+          "attempts": [
+            {
+              "operation": "stage",
+              "stage": "retrieve_jd",
+              "pid": 18688,
+              "started_at": "2026-12-11T22:40:19.080655+00:00",
+              "duration_ms": 477.19,
+              "status": "JD_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-b5500615b1424b9ab4d0a425915e97b4",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "research_policy",
+              "pid": 18688,
+              "started_at": "2026-12-11T22:40:19.859739+00:00",
+              "duration_ms": 1807.44,
+              "status": "POLICY_RESEARCHED",
+              "error_code": null,
+              "result_ref": "v2-931f8e1b6b73499ca9857478b11f1657",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "research_policy",
+              "pid": 13084,
+              "started_at": "2026-12-11T22:40:32.438110+00:00",
+              "duration_ms": 48.01,
+              "status": "POLICY_RESEARCHED",
+              "error_code": null,
+              "result_ref": "v2-931f8e1b6b73499ca9857478b11f1657",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_evidence",
+              "pid": 13084,
+              "started_at": "2026-12-11T22:40:32.816520+00:00",
+              "duration_ms": 683.67,
+              "status": "EVIDENCE_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-65d910709b984ed88ec4bfbcd56e45e0",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "analyze_fit",
+              "pid": 13084,
+              "started_at": "2026-12-11T22:40:33.849209+00:00",
+              "duration_ms": 5744.14,
+              "status": "FIT_ANALYZED",
+              "error_code": null,
+              "result_ref": "v2-5dfb38f43007417a9f74c30aecac75a2",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "strategy",
+              "pid": 13084,
+              "started_at": "2026-12-11T22:40:39.919473+00:00",
+              "duration_ms": 1976.94,
+              "status": "BLOCKED",
+              "error_code": "MODEL_VALIDATION_FAILED",
+              "result_ref": null,
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "resume",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:43:58.180097+00:00",
+              "duration_ms": 25.03,
+              "status": "REASSESS",
+              "error_code": null,
+              "result_ref": "v2-01d7b2d36968413ebf57b064e605814f",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_jd",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:43:58.537329+00:00",
+              "duration_ms": 45.95,
+              "status": "JD_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-b5500615b1424b9ab4d0a425915e97b4",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "research_policy",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:43:58.880007+00:00",
+              "duration_ms": 40.92,
+              "status": "POLICY_RESEARCHED",
+              "error_code": null,
+              "result_ref": "v2-931f8e1b6b73499ca9857478b11f1657",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_evidence",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:43:59.229694+00:00",
+              "duration_ms": 33.95,
+              "status": "EVIDENCE_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-65d910709b984ed88ec4bfbcd56e45e0",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "analyze_fit",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:43:59.579841+00:00",
+              "duration_ms": 39.22,
+              "status": "FIT_ANALYZED",
+              "error_code": null,
+              "result_ref": "v2-5dfb38f43007417a9f74c30aecac75a2",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "strategy",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:43:59.939561+00:00",
+              "duration_ms": 3424.34,
+              "status": "NEEDS_REVIEW",
+              "error_code": null,
+              "result_ref": "v2-dea682141ce649c7bec6be31b4893cbb",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "tailor_resume",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:44:03.686114+00:00",
+              "duration_ms": 11083.49,
+              "status": "MATERIALS_READY",
+              "error_code": null,
+              "result_ref": "v2-29a010fc3569474c8d491948df3ce874",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "outreach",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:44:15.089380+00:00",
+              "duration_ms": 2315.99,
+              "status": "NEEDS_REVIEW",
+              "error_code": null,
+              "result_ref": "v2-0a9889e0075d445c8e2de8d3920ba0f5",
+              "artifact_reused": 0
+            }
+          ],
+          "runtime_status": "RUNNING"
+        },
+        "timeline": [
+          {
+            "event": "created",
+            "at": "2026-12-11T22:40:18.597713+00:00",
+            "details": {}
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:40:19.114077+00:00",
+            "details": {
+              "stage": "retrieve_jd"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:40:19.535323+00:00",
+            "details": {
+              "stage": "retrieve_jd",
+              "result_ref": "v2-b5500615b1424b9ab4d0a425915e97b4",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:40:19.880837+00:00",
+            "details": {
+              "stage": "research_policy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:40:21.630110+00:00",
+            "details": {
+              "stage": "research_policy",
+              "result_ref": "v2-931f8e1b6b73499ca9857478b11f1657",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:40:32.465082+00:00",
+            "details": {
+              "stage": "research_policy",
+              "result_ref": "v2-931f8e1b6b73499ca9857478b11f1657"
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:40:32.831449+00:00",
+            "details": {
+              "stage": "retrieve_evidence"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:40:33.447269+00:00",
+            "details": {
+              "stage": "retrieve_evidence",
+              "result_ref": "v2-65d910709b984ed88ec4bfbcd56e45e0",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:40:33.876358+00:00",
+            "details": {
+              "stage": "analyze_fit"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:40:39.578289+00:00",
+            "details": {
+              "stage": "analyze_fit",
+              "result_ref": "v2-5dfb38f43007417a9f74c30aecac75a2",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:40:39.956816+00:00",
+            "details": {
+              "stage": "strategy"
+            }
+          },
+          {
+            "event": "activity_blocked",
+            "at": "2026-12-11T22:40:41.882722+00:00",
+            "details": {
+              "stage": "strategy",
+              "error_code": "MODEL_VALIDATION_FAILED"
+            }
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:43:58.546526+00:00",
+            "details": {
+              "stage": "retrieve_jd",
+              "result_ref": "v2-b5500615b1424b9ab4d0a425915e97b4"
+            }
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:43:58.912303+00:00",
+            "details": {
+              "stage": "research_policy",
+              "result_ref": "v2-931f8e1b6b73499ca9857478b11f1657"
+            }
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:43:59.259605+00:00",
+            "details": {
+              "stage": "retrieve_evidence",
+              "result_ref": "v2-65d910709b984ed88ec4bfbcd56e45e0"
+            }
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:43:59.596269+00:00",
+            "details": {
+              "stage": "analyze_fit",
+              "result_ref": "v2-5dfb38f43007417a9f74c30aecac75a2"
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:43:59.962759+00:00",
+            "details": {
+              "stage": "strategy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:03.352209+00:00",
+            "details": {
+              "stage": "strategy",
+              "result_ref": "v2-dea682141ce649c7bec6be31b4893cbb",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:03.720395+00:00",
+            "details": {
+              "stage": "tailor_resume"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:14.745424+00:00",
+            "details": {
+              "stage": "tailor_resume",
+              "result_ref": "v2-29a010fc3569474c8d491948df3ce874",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:15.119850+00:00",
+            "details": {
+              "stage": "outreach"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:17.390922+00:00",
+            "details": {
+              "stage": "outreach",
+              "result_ref": "v2-0a9889e0075d445c8e2de8d3920ba0f5",
+              "cache_hit": false
+            }
+          }
+        ]
+      }
+    },
+    "interrupted_ai": {
+      "result": "passed",
+      "checkpoint_stage": "analyze_fit",
+      "before_pid": 12708,
+      "after_pid": 10992,
+      "completion_pid": 10992,
+      "recovery_attempt_proof": {
+        "before_pid": 12708,
+        "after_pid": 10992,
+        "checkpoint_result_ref": "v2-d9db294bfe3446cd966a62ceaafd6e60",
+        "checkpoint_activity_attempts": 2,
+        "checkpoint_artifact_reuses": 1,
+        "jd_activity_attempts": 1,
+        "jd_artifact_reuses": 0,
+        "worker_pids": [
+          12708,
+          10992
+        ]
+      },
+      "before_budget": {
+        "attempt_count": 11,
+        "accounted_spend_usd": 0.029145,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          },
+          {
+            "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2160,
+            "output_tokens": 414,
+            "cost_usd": 0.003483
+          },
+          {
+            "id": "e863253c34a34106a020e068365b7e33",
+            "operation": "strategy",
+            "state": "INVALID",
+            "input_tokens": 2400,
+            "output_tokens": 147,
+            "cost_usd": 0.002462
+          },
+          {
+            "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2406,
+            "output_tokens": 199,
+            "cost_usd": 0.0027
+          },
+          {
+            "id": "2b5944392d884aeb9627e0a5a144085d",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1961,
+            "output_tokens": 195,
+            "cost_usd": 0.002349
+          },
+          {
+            "id": "25d0b485f03f4d71a2eceed13567dde4",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1956,
+            "output_tokens": 117,
+            "cost_usd": 0.001994
+          }
+        ]
+      },
+      "committed_budget": {
+        "attempt_count": 12,
+        "accounted_spend_usd": 0.032699,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          },
+          {
+            "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2160,
+            "output_tokens": 414,
+            "cost_usd": 0.003483
+          },
+          {
+            "id": "e863253c34a34106a020e068365b7e33",
+            "operation": "strategy",
+            "state": "INVALID",
+            "input_tokens": 2400,
+            "output_tokens": 147,
+            "cost_usd": 0.002462
+          },
+          {
+            "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2406,
+            "output_tokens": 199,
+            "cost_usd": 0.0027
+          },
+          {
+            "id": "2b5944392d884aeb9627e0a5a144085d",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1961,
+            "output_tokens": 195,
+            "cost_usd": 0.002349
+          },
+          {
+            "id": "25d0b485f03f4d71a2eceed13567dde4",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1956,
+            "output_tokens": 117,
+            "cost_usd": 0.001994
+          },
+          {
+            "id": "0a8fe28debd14ac2859c2b3bcf7dd5d2",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2212,
+            "output_tokens": 421,
+            "cost_usd": 0.003554
+          }
+        ]
+      },
+      "after_budget": {
+        "attempt_count": 15,
+        "accounted_spend_usd": 0.039545,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          },
+          {
+            "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2160,
+            "output_tokens": 414,
+            "cost_usd": 0.003483
+          },
+          {
+            "id": "e863253c34a34106a020e068365b7e33",
+            "operation": "strategy",
+            "state": "INVALID",
+            "input_tokens": 2400,
+            "output_tokens": 147,
+            "cost_usd": 0.002462
+          },
+          {
+            "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2406,
+            "output_tokens": 199,
+            "cost_usd": 0.0027
+          },
+          {
+            "id": "2b5944392d884aeb9627e0a5a144085d",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1961,
+            "output_tokens": 195,
+            "cost_usd": 0.002349
+          },
+          {
+            "id": "25d0b485f03f4d71a2eceed13567dde4",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1956,
+            "output_tokens": 117,
+            "cost_usd": 0.001994
+          },
+          {
+            "id": "0a8fe28debd14ac2859c2b3bcf7dd5d2",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2212,
+            "output_tokens": 421,
+            "cost_usd": 0.003554
+          },
+          {
+            "id": "761ee802ad8941fcbb369cd29ebbc5ae",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2466,
+            "output_tokens": 170,
+            "cost_usd": 0.002615
+          },
+          {
+            "id": "62c2f755cdde4c1fa7ca7031d0fe47e5",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 2013,
+            "output_tokens": 212,
+            "cost_usd": 0.002464
+          },
+          {
+            "id": "2c92d8377cef46f2b18899604786fe3c",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 2008,
+            "output_tokens": 58,
+            "cost_usd": 0.001767
+          }
+        ]
+      },
+      "evidence": {
+        "run_id": "7e66e82cb7ce4222ad9d75a62129344f",
+        "workflow_id": "cf-v2-7e66e82cb7ce4222ad9d75a62129344f",
+        "status": "NEEDS_REVIEW",
+        "strategy": "NEEDS_REVIEW",
+        "followup_status": "NOT_SCHEDULED",
+        "referral_status": "NOT_SENT",
+        "completed_stages": [
+          "analyze_fit",
+          "outreach",
+          "research_policy",
+          "retrieve_evidence",
+          "retrieve_jd",
+          "strategy",
+          "tailor_resume"
+        ],
+        "stage_refs": {
+          "analyze_fit": "v2-d9db294bfe3446cd966a62ceaafd6e60",
+          "outreach": "v2-d7fa50081ee348f7b945150fbd782c4f",
+          "research_policy": "v2-0a87e2b3f39c45a0bcda528ad8107d9a",
+          "retrieve_evidence": "v2-cf0d822375da4bd8bd3d8f34d5569a17",
+          "retrieve_jd": "v2-dd32e1867b5746479f791803623a6fa5",
+          "strategy": "v2-c0f8d4cc3a2f473e978a4595f9d1d129",
+          "tailor_resume": "v2-a4635e1bcc0847fb81b0bcd1063014bb"
+        },
+        "model": {
+          "analyze_fit": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "0a8fe28debd14ac2859c2b3bcf7dd5d2",
+            "cache_hit": false,
+            "cost_usd": 0.003554,
+            "usage": {
+              "input_tokens": 2212,
+              "output_tokens": 421,
+              "total_tokens": 2633
+            }
+          },
+          "outreach": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "2c92d8377cef46f2b18899604786fe3c",
+            "cache_hit": false,
+            "cost_usd": 0.001767,
+            "usage": {
+              "input_tokens": 2008,
+              "output_tokens": 58,
+              "total_tokens": 2066
+            }
+          },
+          "strategy": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "761ee802ad8941fcbb369cd29ebbc5ae",
+            "cache_hit": false,
+            "cost_usd": 0.002615,
+            "usage": {
+              "input_tokens": 2466,
+              "output_tokens": 170,
+              "total_tokens": 2636
+            }
+          },
+          "tailor_resume": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "62c2f755cdde4c1fa7ca7031d0fe47e5",
+            "cache_hit": false,
+            "cost_usd": 0.002464,
+            "usage": {
+              "input_tokens": 2013,
+              "output_tokens": 212,
+              "total_tokens": 2225
+            }
+          }
+        },
+        "workflow": {
+          "run_id": "7e66e82cb7ce4222ad9d75a62129344f",
+          "workflow_id": "cf-v2-7e66e82cb7ce4222ad9d75a62129344f",
+          "kind": "opportunity",
+          "mode": "LIVE",
+          "phase": "OUTREACH",
+          "deadline": null,
+          "error_code": null,
+          "attempts": [
+            {
+              "operation": "stage",
+              "stage": "retrieve_jd",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:44:18.650967+00:00",
+              "duration_ms": 343.18,
+              "status": "JD_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-dd32e1867b5746479f791803623a6fa5",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "research_policy",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:44:19.320565+00:00",
+              "duration_ms": 129.84,
+              "status": "POLICY_RESEARCHED",
+              "error_code": null,
+              "result_ref": "v2-0a87e2b3f39c45a0bcda528ad8107d9a",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_evidence",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:44:19.756923+00:00",
+              "duration_ms": 568.62,
+              "status": "EVIDENCE_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-cf0d822375da4bd8bd3d8f34d5569a17",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "analyze_fit",
+              "pid": 12708,
+              "started_at": "2026-12-11T22:44:20.639629+00:00",
+              "duration_ms": 4644.31,
+              "status": "FIT_ANALYZED",
+              "error_code": null,
+              "result_ref": "v2-d9db294bfe3446cd966a62ceaafd6e60",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "analyze_fit",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:35.260125+00:00",
+              "duration_ms": 57.65,
+              "status": "FIT_ANALYZED",
+              "error_code": null,
+              "result_ref": "v2-d9db294bfe3446cd966a62ceaafd6e60",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "strategy",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:35.632073+00:00",
+              "duration_ms": 4105.43,
+              "status": "NEEDS_REVIEW",
+              "error_code": null,
+              "result_ref": "v2-c0f8d4cc3a2f473e978a4595f9d1d129",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "tailor_resume",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:40.047265+00:00",
+              "duration_ms": 11365.27,
+              "status": "MATERIALS_READY",
+              "error_code": null,
+              "result_ref": "v2-a4635e1bcc0847fb81b0bcd1063014bb",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "outreach",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:51.724582+00:00",
+              "duration_ms": 1725.08,
+              "status": "NEEDS_REVIEW",
+              "error_code": null,
+              "result_ref": "v2-d7fa50081ee348f7b945150fbd782c4f",
+              "artifact_reused": 0
+            }
+          ],
+          "runtime_status": "RUNNING"
+        },
+        "timeline": [
+          {
+            "event": "created",
+            "at": "2026-12-11T22:44:18.135652+00:00",
+            "details": {}
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:18.687378+00:00",
+            "details": {
+              "stage": "retrieve_jd"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:18.969176+00:00",
+            "details": {
+              "stage": "retrieve_jd",
+              "result_ref": "v2-dd32e1867b5746479f791803623a6fa5",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:19.347941+00:00",
+            "details": {
+              "stage": "research_policy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:19.410979+00:00",
+            "details": {
+              "stage": "research_policy",
+              "result_ref": "v2-0a87e2b3f39c45a0bcda528ad8107d9a",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:19.790007+00:00",
+            "details": {
+              "stage": "retrieve_evidence"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:20.292451+00:00",
+            "details": {
+              "stage": "retrieve_evidence",
+              "result_ref": "v2-cf0d822375da4bd8bd3d8f34d5569a17",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:20.656474+00:00",
+            "details": {
+              "stage": "analyze_fit"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:25.254965+00:00",
+            "details": {
+              "stage": "analyze_fit",
+              "result_ref": "v2-d9db294bfe3446cd966a62ceaafd6e60",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:44:35.302132+00:00",
+            "details": {
+              "stage": "analyze_fit",
+              "result_ref": "v2-d9db294bfe3446cd966a62ceaafd6e60"
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:35.674417+00:00",
+            "details": {
+              "stage": "strategy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:39.719376+00:00",
+            "details": {
+              "stage": "strategy",
+              "result_ref": "v2-c0f8d4cc3a2f473e978a4595f9d1d129",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:40.083810+00:00",
+            "details": {
+              "stage": "tailor_resume"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:51.396261+00:00",
+            "details": {
+              "stage": "tailor_resume",
+              "result_ref": "v2-a4635e1bcc0847fb81b0bcd1063014bb",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:51.771763+00:00",
+            "details": {
+              "stage": "outreach"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:53.429831+00:00",
+            "details": {
+              "stage": "outreach",
+              "result_ref": "v2-d7fa50081ee348f7b945150fbd782c4f",
+              "cache_hit": false
+            }
+          }
+        ]
+      }
+    },
+    "referral_restart": {
+      "result": "passed",
+      "before_pid": 6872,
+      "after_pid": 1972,
+      "evidence": {
+        "run_id": "c3682dec52db431cb1689fec8064ba74",
+        "workflow_id": "cf-v2-c3682dec52db431cb1689fec8064ba74",
+        "status": "INTERVIEWING",
+        "strategy": "REFERRAL_FIRST",
+        "followup_status": "CANCELLED",
+        "referral_status": "RECEIVED",
+        "completed_stages": [
+          "analyze_fit",
+          "outreach",
+          "research_policy",
+          "retrieve_evidence",
+          "retrieve_jd",
+          "strategy",
+          "tailor_resume"
+        ],
+        "stage_refs": {
+          "analyze_fit": "v2-ace98887b6cf467eb20363f22e0f0ec1",
+          "outreach": "v2-a947ca3a596447ec9bedcf6f282bcc55",
+          "research_policy": "v2-c0f91e11302244208d6ad177b0398b0a",
+          "retrieve_evidence": "v2-5a10f96f1981420db46cca1d429527dc",
+          "retrieve_jd": "v2-436edee76b3c4ab3be787829ad73299e",
+          "strategy": "v2-a713e69bcd3d49248f323600518f4c58",
+          "tailor_resume": "v2-766d04c2081e4a73bde054eb43bcaaf9"
+        },
+        "model": {
+          "analyze_fit": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "1ccc93a6ebfb4133b696b25298307850",
+            "cache_hit": true,
+            "cost_usd": 0.0,
+            "usage": {
+              "input_tokens": 976,
+              "output_tokens": 242,
+              "total_tokens": 1218
+            }
+          },
+          "outreach": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "20cbe5de1d3e4dfe93bcbbd20218eea3",
+            "cache_hit": true,
+            "cost_usd": 0.0,
+            "usage": {
+              "input_tokens": 772,
+              "output_tokens": 75,
+              "total_tokens": 847
+            }
+          },
+          "strategy": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "58ea88a993434bc1a1bd6b09ea194375",
+            "cache_hit": false,
+            "cost_usd": 0.001477,
+            "usage": {
+              "input_tokens": 1057,
+              "output_tokens": 152,
+              "total_tokens": 1209
+            }
+          },
+          "tailor_resume": {
+            "provider": "openai",
+            "model": "gpt-5.4-mini",
+            "mode": "LIVE",
+            "request_id": "0c305d8e625d4b4c944ed8fe0529dbbd",
+            "cache_hit": false,
+            "cost_usd": 0.001555,
+            "usage": {
+              "input_tokens": 777,
+              "output_tokens": 216,
+              "total_tokens": 993
+            }
+          }
+        },
+        "workflow": {
+          "run_id": "c3682dec52db431cb1689fec8064ba74",
+          "workflow_id": "cf-v2-c3682dec52db431cb1689fec8064ba74",
+          "kind": "opportunity",
+          "mode": "LIVE",
+          "phase": "COMPLETE",
+          "deadline": null,
+          "error_code": null,
+          "attempts": [
+            {
+              "operation": "stage",
+              "stage": "retrieve_jd",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:54.401245+00:00",
+              "duration_ms": 92.08,
+              "status": "JD_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-436edee76b3c4ab3be787829ad73299e",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "research_policy",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:54.790989+00:00",
+              "duration_ms": 90.64,
+              "status": "POLICY_RESEARCHED",
+              "error_code": null,
+              "result_ref": "v2-93f24d8bde8a4040b0236c8d65293aa9",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_evidence",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:55.202204+00:00",
+              "duration_ms": 947.57,
+              "status": "EVIDENCE_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-6b59f913bb1842fa9f1b34152dde5f9d",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "analyze_fit",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:56.459121+00:00",
+              "duration_ms": 2223.26,
+              "status": "FIT_ANALYZED",
+              "error_code": null,
+              "result_ref": "v2-bfd1035b39b84055b4d62daad1d18f27",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "strategy",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:44:59.005042+00:00",
+              "duration_ms": 1834.7,
+              "status": "APPLY_FIRST",
+              "error_code": null,
+              "result_ref": "v2-c37c08626eb8457797114aef102ae484",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "tailor_resume",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:45:01.149489+00:00",
+              "duration_ms": 10021.07,
+              "status": "MATERIALS_READY",
+              "error_code": null,
+              "result_ref": "v2-ee7f9d37d4be4a6b95b4de6899d6a386",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "outreach",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:45:11.475671+00:00",
+              "duration_ms": 1660.76,
+              "status": "MATERIALS_READY",
+              "error_code": null,
+              "result_ref": "v2-572c870f882d4ceaad6975c3b69f3250",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "transition",
+              "stage": "approval_check",
+              "pid": 10992,
+              "started_at": "2026-12-11T22:45:13.448010+00:00",
+              "duration_ms": 50.51,
+              "status": "AWAITING_APPROVAL",
+              "error_code": null,
+              "result_ref": null,
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "approval",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:34.202240+00:00",
+              "duration_ms": 101.53,
+              "status": "REASSESS",
+              "error_code": null,
+              "result_ref": "v2-a2d02ace071445b5adbda815ba9f159c",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_jd",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:34.645244+00:00",
+              "duration_ms": 65.94,
+              "status": "JD_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-436edee76b3c4ab3be787829ad73299e",
+              "artifact_reused": 1
+            },
+            {
+              "operation": "stage",
+              "stage": "research_policy",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:35.048314+00:00",
+              "duration_ms": 190.57,
+              "status": "POLICY_RESEARCHED",
+              "error_code": null,
+              "result_ref": "v2-c0f91e11302244208d6ad177b0398b0a",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "retrieve_evidence",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:35.577455+00:00",
+              "duration_ms": 1154.62,
+              "status": "EVIDENCE_RETRIEVED",
+              "error_code": null,
+              "result_ref": "v2-5a10f96f1981420db46cca1d429527dc",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "analyze_fit",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:37.069531+00:00",
+              "duration_ms": 249.31,
+              "status": "FIT_ANALYZED",
+              "error_code": null,
+              "result_ref": "v2-ace98887b6cf467eb20363f22e0f0ec1",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "strategy",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:37.659891+00:00",
+              "duration_ms": 6786.75,
+              "status": "REFERRAL_FIRST",
+              "error_code": null,
+              "result_ref": "v2-a713e69bcd3d49248f323600518f4c58",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "tailor_resume",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:44.777974+00:00",
+              "duration_ms": 14513.01,
+              "status": "MATERIALS_READY",
+              "error_code": null,
+              "result_ref": "v2-766d04c2081e4a73bde054eb43bcaaf9",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "stage",
+              "stage": "outreach",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:50:59.637226+00:00",
+              "duration_ms": 222.52,
+              "status": "MATERIALS_READY",
+              "error_code": null,
+              "result_ref": "v2-a947ca3a596447ec9bedcf6f282bcc55",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "referral_sent",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:51:01.030506+00:00",
+              "duration_ms": 92.41,
+              "status": "AWAITING_REFERRAL",
+              "error_code": null,
+              "result_ref": "v2-6ad9b55e22a248b79cd0392980103123",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "transition",
+              "stage": "referral_wait",
+              "pid": 6872,
+              "started_at": "2026-12-11T22:51:01.458825+00:00",
+              "duration_ms": 39.81,
+              "status": "AWAITING_REFERRAL",
+              "error_code": null,
+              "result_ref": null,
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "referral_response",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:24.859239+00:00",
+              "duration_ms": 70.96,
+              "status": "REFERRAL_RECEIVED",
+              "error_code": null,
+              "result_ref": "v2-83c4a688ac24431485a0dadd42664478",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "transition",
+              "stage": "approval_check",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:25.274113+00:00",
+              "duration_ms": 39.56,
+              "status": "AWAITING_APPROVAL",
+              "error_code": null,
+              "result_ref": null,
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "approval",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:26.537332+00:00",
+              "duration_ms": 130.3,
+              "status": "APPROVED",
+              "error_code": null,
+              "result_ref": "v2-42a43edd64104993b34310e2dec3afe9",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "transition",
+              "stage": "manual_applied_check",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:27.005259+00:00",
+              "duration_ms": 29.55,
+              "status": "AWAITING_MANUAL_APPLICATION",
+              "error_code": null,
+              "result_ref": null,
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "manual_applied",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:28.156396+00:00",
+              "duration_ms": 220.36,
+              "status": "APPLIED",
+              "error_code": null,
+              "result_ref": "v2-bcf06bcd6d57414c819894161cac7cf0",
+              "artifact_reused": 0
+            },
+            {
+              "operation": "transition",
+              "stage": "followup_wait",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:28.712142+00:00",
+              "duration_ms": 39.74,
+              "status": "AWAITING_FOLLOWUP",
+              "error_code": null,
+              "result_ref": null,
+              "artifact_reused": 0
+            },
+            {
+              "operation": "event",
+              "stage": "response",
+              "pid": 1972,
+              "started_at": "2026-12-11T22:51:29.804786+00:00",
+              "duration_ms": 48.16,
+              "status": "RESPONSE_RECEIVED",
+              "error_code": null,
+              "result_ref": "v2-f1df33ec48c4456cb17ba30d88bdb355",
+              "artifact_reused": 0
+            }
+          ],
+          "runtime_status": "COMPLETED"
+        },
+        "timeline": [
+          {
+            "event": "created",
+            "at": "2026-12-11T22:44:53.921593+00:00",
+            "details": {}
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:54.443101+00:00",
+            "details": {
+              "stage": "retrieve_jd"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:54.466960+00:00",
+            "details": {
+              "stage": "retrieve_jd",
+              "result_ref": "v2-436edee76b3c4ab3be787829ad73299e",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:54.828405+00:00",
+            "details": {
+              "stage": "research_policy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:54.866843+00:00",
+            "details": {
+              "stage": "research_policy",
+              "result_ref": "v2-93f24d8bde8a4040b0236c8d65293aa9",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:55.239508+00:00",
+            "details": {
+              "stage": "retrieve_evidence"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:56.080764+00:00",
+            "details": {
+              "stage": "retrieve_evidence",
+              "result_ref": "v2-6b59f913bb1842fa9f1b34152dde5f9d",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:56.497683+00:00",
+            "details": {
+              "stage": "analyze_fit"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:44:58.665736+00:00",
+            "details": {
+              "stage": "analyze_fit",
+              "result_ref": "v2-bfd1035b39b84055b4d62daad1d18f27",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:44:59.054878+00:00",
+            "details": {
+              "stage": "strategy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:45:00.819345+00:00",
+            "details": {
+              "stage": "strategy",
+              "result_ref": "v2-c37c08626eb8457797114aef102ae484",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:45:01.200188+00:00",
+            "details": {
+              "stage": "tailor_resume"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:45:11.152048+00:00",
+            "details": {
+              "stage": "tailor_resume",
+              "result_ref": "v2-ee7f9d37d4be4a6b95b4de6899d6a386",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:45:11.514287+00:00",
+            "details": {
+              "stage": "outreach"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:45:13.122817+00:00",
+            "details": {
+              "stage": "outreach",
+              "result_ref": "v2-572c870f882d4ceaad6975c3b69f3250",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "workflow_transition",
+            "at": "2026-12-11T22:45:13.483319+00:00",
+            "details": {}
+          },
+          {
+            "event": "activity_reused",
+            "at": "2026-12-11T22:50:34.687370+00:00",
+            "details": {
+              "stage": "retrieve_jd",
+              "result_ref": "v2-436edee76b3c4ab3be787829ad73299e"
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:50:35.125092+00:00",
+            "details": {
+              "stage": "research_policy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:50:35.216578+00:00",
+            "details": {
+              "stage": "research_policy",
+              "result_ref": "v2-c0f91e11302244208d6ad177b0398b0a",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:50:35.622657+00:00",
+            "details": {
+              "stage": "retrieve_evidence"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:50:36.691730+00:00",
+            "details": {
+              "stage": "retrieve_evidence",
+              "result_ref": "v2-5a10f96f1981420db46cca1d429527dc",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:50:37.146175+00:00",
+            "details": {
+              "stage": "analyze_fit"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:50:37.280750+00:00",
+            "details": {
+              "stage": "analyze_fit",
+              "result_ref": "v2-ace98887b6cf467eb20363f22e0f0ec1",
+              "cache_hit": true
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:50:37.717321+00:00",
+            "details": {
+              "stage": "strategy"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:50:44.425736+00:00",
+            "details": {
+              "stage": "strategy",
+              "result_ref": "v2-a713e69bcd3d49248f323600518f4c58",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:50:44.838427+00:00",
+            "details": {
+              "stage": "tailor_resume"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:50:59.247583+00:00",
+            "details": {
+              "stage": "tailor_resume",
+              "result_ref": "v2-766d04c2081e4a73bde054eb43bcaaf9",
+              "cache_hit": false
+            }
+          },
+          {
+            "event": "activity_started",
+            "at": "2026-12-11T22:50:59.693251+00:00",
+            "details": {
+              "stage": "outreach"
+            }
+          },
+          {
+            "event": "activity_completed",
+            "at": "2026-12-11T22:50:59.840221+00:00",
+            "details": {
+              "stage": "outreach",
+              "result_ref": "v2-a947ca3a596447ec9bedcf6f282bcc55",
+              "cache_hit": true
+            }
+          },
+          {
+            "event": "referral_sent_confirmed",
+            "at": "2026-12-11T22:51:01.082615+00:00",
+            "details": {}
+          },
+          {
+            "event": "workflow_transition",
+            "at": "2026-12-11T22:51:01.473038+00:00",
+            "details": {}
+          },
+          {
+            "event": "mail_event",
+            "at": "2026-12-11T22:51:24.338094+00:00",
+            "details": {
+              "event_id": "v2-demo-referral-response"
+            }
+          },
+          {
+            "event": "workflow_transition",
+            "at": "2026-12-11T22:51:25.291788+00:00",
+            "details": {}
+          },
+          {
+            "event": "approved",
+            "at": "2026-12-11T22:51:26.632218+00:00",
+            "details": {}
+          },
+          {
+            "event": "workflow_transition",
+            "at": "2026-12-11T22:51:27.017031+00:00",
+            "details": {}
+          },
+          {
+            "event": "manual_application_confirmed",
+            "at": "2026-12-11T22:51:28.331988+00:00",
+            "details": {}
+          },
+          {
+            "event": "workflow_transition",
+            "at": "2026-12-11T22:51:28.729839+00:00",
+            "details": {}
+          },
+          {
+            "event": "mail_event",
+            "at": "2026-12-11T22:51:29.329491+00:00",
+            "details": {
+              "event_id": "v2-demo-mail-c3682dec52db431cb1689fec8064ba74"
+            }
+          }
+        ]
+      }
+    },
+    "duplicate_mail": {
+      "result": "passed",
+      "workflow_id": "cf-v2-c3682dec52db431cb1689fec8064ba74",
+      "input_copies": 2,
+      "history_events": 1,
+      "followup_status": "CANCELLED"
+    }
+  },
+  "completed": true,
+  "budget_before": {
+    "attempt_count": 1,
+    "accounted_spend_usd": 0.000834,
+    "unresolved_count": 0,
+    "requests": [
+      {
+        "id": "1512d46043d14186871e6930699a1fbc",
+        "operation": "fit",
+        "state": "SETTLED",
+        "input_tokens": 469,
+        "output_tokens": 107,
+        "cost_usd": 0.000834
+      }
+    ]
+  },
+  "discovery": {
+    "workflow_id": "cf-v2-f44ef8b6b41240c2b01cb9e251b3787d",
+    "job_count": 3,
+    "jobs": [
+      {
+        "id": "job-859efbd1c50a45b4aa79b09707c6b616",
+        "verification_status": "OPEN_VERIFIED",
+        "description_chars": 5325
+      },
+      {
+        "id": "job-3b15defd37b84a5bac384f458ef5219f",
+        "verification_status": "OPEN_VERIFIED",
+        "description_chars": 5846
+      },
+      {
+        "id": "job-14755d74dd2f4c24a8eb80e949772bb5",
+        "verification_status": "OPEN_VERIFIED",
+        "description_chars": 5899
+      }
+    ]
+  },
+  "prior_failures": [
+    {
+      "type": "RuntimeError",
+      "at": "2026-12-11T22:29:19.737372+00:00"
+    },
+    {
+      "type": "RuntimeError",
+      "at": "2026-12-11T22:36:11.806456+00:00"
+    },
+    {
+      "type": "RuntimeError",
+      "at": "2026-12-11T22:40:42.348450+00:00"
+    },
+    {
+      "type": "TimeoutError",
+      "at": "2026-12-11T22:47:55.259163+00:00"
+    }
+  ],
+  "resumed_at": [
+    "2026-12-11T22:33:05.252640+00:00",
+    "2026-12-11T22:36:07.658096+00:00",
+    "2026-12-11T22:40:10.083520+00:00",
+    "2026-12-11T22:43:50.969221+00:00",
+    "2026-12-11T22:50:20.293738+00:00"
+  ],
+  "baseline": {
+    "run_id": "c3a90c9b8d4d42eb9e6a629dc095f83d",
+    "workflow_id": "cf-v2-c3a90c9b8d4d42eb9e6a629dc095f83d",
+    "status": "MATERIALS_READY",
+    "strategy": "NEEDS_REVIEW",
+    "followup_status": "NOT_SCHEDULED",
+    "referral_status": "NOT_SENT",
+    "completed_stages": [
+      "analyze_fit",
+      "outreach",
+      "research_policy",
+      "retrieve_evidence",
+      "retrieve_jd",
+      "strategy",
+      "tailor_resume"
+    ],
+    "stage_refs": {
+      "analyze_fit": "v2-ed72b91c955f4e60849c2a8b3d0702a4",
+      "outreach": "v2-5e7b1a94535049c79373646f09942dcf",
+      "research_policy": "v2-ee880b98dcc840f7ac62947d40506146",
+      "retrieve_evidence": "v2-14c408d6f11341b8b40454607ad308b7",
+      "retrieve_jd": "v2-354ca119f0124cc686ade9039ce8fcb1",
+      "strategy": "v2-d1297950f51145879ee919ea3f38f5dc",
+      "tailor_resume": "v2-5b3fbcd6288e47a889fb3504ca9d25c3"
+    },
+    "model": {
+      "analyze_fit": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini",
+        "mode": "LIVE",
+        "request_id": "73da47bae65b41309e951414092b8bb9",
+        "cache_hit": false,
+        "cost_usd": 0.00348,
+        "usage": {
+          "input_tokens": 2101,
+          "output_tokens": 423,
+          "total_tokens": 2524
+        }
+      },
+      "outreach": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini",
+        "mode": "LIVE",
+        "request_id": "1e8b72f819f24c0d97dfe7796814eb84",
+        "cache_hit": false,
+        "cost_usd": 0.001594,
+        "usage": {
+          "input_tokens": 1897,
+          "output_tokens": 38,
+          "total_tokens": 1935
+        }
+      },
+      "strategy": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini",
+        "mode": "LIVE",
+        "request_id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+        "cache_hit": false,
+        "cost_usd": 0.002405,
+        "usage": {
+          "input_tokens": 2348,
+          "output_tokens": 143,
+          "total_tokens": 2491
+        }
+      },
+      "tailor_resume": {
+        "provider": "openai",
+        "model": "gpt-5.4-mini",
+        "mode": "LIVE",
+        "request_id": "229336ade87441019c9b7fed160ed00e",
+        "cache_hit": false,
+        "cost_usd": 0.002282,
+        "usage": {
+          "input_tokens": 1902,
+          "output_tokens": 190,
+          "total_tokens": 2092
+        }
+      }
+    },
+    "workflow": {
+      "run_id": "c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "workflow_id": "cf-v2-c3a90c9b8d4d42eb9e6a629dc095f83d",
+      "kind": "opportunity",
+      "mode": "LIVE",
+      "phase": "AWAITING_RESUME",
+      "deadline": null,
+      "error_code": null,
+      "attempts": [
+        {
+          "operation": "stage",
+          "stage": "retrieve_jd",
+          "pid": 11904,
+          "started_at": "2026-12-11T22:29:08.246993+00:00",
+          "duration_ms": 439.69,
+          "status": "JD_RETRIEVED",
+          "error_code": null,
+          "result_ref": "v2-354ca119f0124cc686ade9039ce8fcb1",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "research_policy",
+          "pid": 11904,
+          "started_at": "2026-12-11T22:29:09.013875+00:00",
+          "duration_ms": 138.22,
+          "status": "POLICY_RESEARCHED",
+          "error_code": null,
+          "result_ref": "v2-ee880b98dcc840f7ac62947d40506146",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "retrieve_evidence",
+          "pid": 11904,
+          "started_at": "2026-12-11T22:29:09.473373+00:00",
+          "duration_ms": 190.58,
+          "status": "EVIDENCE_RETRIEVED",
+          "error_code": null,
+          "result_ref": "v2-14c408d6f11341b8b40454607ad308b7",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "analyze_fit",
+          "pid": 11904,
+          "started_at": "2026-12-11T22:29:09.995574+00:00",
+          "duration_ms": 8884.92,
+          "status": "BLOCKED",
+          "error_code": "MODEL_VALIDATION_FAILED",
+          "result_ref": null,
+          "artifact_reused": 0
+        },
+        {
+          "operation": "event",
+          "stage": "resume",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:21.146146+00:00",
+          "duration_ms": 42.57,
+          "status": "REASSESS",
+          "error_code": null,
+          "result_ref": "v2-1ea02a4e4b454b69803fcce9db7474c6",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "retrieve_jd",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:21.500650+00:00",
+          "duration_ms": 53.11,
+          "status": "JD_RETRIEVED",
+          "error_code": null,
+          "result_ref": "v2-354ca119f0124cc686ade9039ce8fcb1",
+          "artifact_reused": 1
+        },
+        {
+          "operation": "stage",
+          "stage": "research_policy",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:21.859075+00:00",
+          "duration_ms": 80.93,
+          "status": "POLICY_RESEARCHED",
+          "error_code": null,
+          "result_ref": "v2-ee880b98dcc840f7ac62947d40506146",
+          "artifact_reused": 1
+        },
+        {
+          "operation": "stage",
+          "stage": "retrieve_evidence",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:22.253613+00:00",
+          "duration_ms": 67.57,
+          "status": "EVIDENCE_RETRIEVED",
+          "error_code": null,
+          "result_ref": "v2-14c408d6f11341b8b40454607ad308b7",
+          "artifact_reused": 1
+        },
+        {
+          "operation": "stage",
+          "stage": "analyze_fit",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:22.637971+00:00",
+          "duration_ms": 8248.53,
+          "status": "FIT_ANALYZED",
+          "error_code": null,
+          "result_ref": "v2-ed72b91c955f4e60849c2a8b3d0702a4",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "strategy",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:31.215653+00:00",
+          "duration_ms": 2167.33,
+          "status": "NEEDS_REVIEW",
+          "error_code": null,
+          "result_ref": "v2-d1297950f51145879ee919ea3f38f5dc",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "tailor_resume",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:33.721906+00:00",
+          "duration_ms": 13256.58,
+          "status": "MATERIALS_READY",
+          "error_code": null,
+          "result_ref": "v2-5b3fbcd6288e47a889fb3504ca9d25c3",
+          "artifact_reused": 0
+        },
+        {
+          "operation": "stage",
+          "stage": "outreach",
+          "pid": 17520,
+          "started_at": "2026-12-11T22:33:47.293603+00:00",
+          "duration_ms": 1535.38,
+          "status": "MATERIALS_READY",
+          "error_code": null,
+          "result_ref": "v2-5e7b1a94535049c79373646f09942dcf",
+          "artifact_reused": 0
+        }
+      ],
+      "runtime_status": "RUNNING"
+    },
+    "timeline": [
+      {
+        "event": "created",
+        "at": "2026-12-11T22:29:07.736536+00:00",
+        "details": {}
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:29:08.292018+00:00",
+        "details": {
+          "stage": "retrieve_jd"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:29:08.669270+00:00",
+        "details": {
+          "stage": "retrieve_jd",
+          "result_ref": "v2-354ca119f0124cc686ade9039ce8fcb1",
+          "cache_hit": false
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:29:09.049238+00:00",
+        "details": {
+          "stage": "research_policy"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:29:09.136808+00:00",
+        "details": {
+          "stage": "research_policy",
+          "result_ref": "v2-ee880b98dcc840f7ac62947d40506146",
+          "cache_hit": false
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:29:09.507714+00:00",
+        "details": {
+          "stage": "retrieve_evidence"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:29:09.636999+00:00",
+        "details": {
+          "stage": "retrieve_evidence",
+          "result_ref": "v2-14c408d6f11341b8b40454607ad308b7",
+          "cache_hit": false
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:29:10.025930+00:00",
+        "details": {
+          "stage": "analyze_fit"
+        }
+      },
+      {
+        "event": "activity_blocked",
+        "at": "2026-12-11T22:29:18.866140+00:00",
+        "details": {
+          "stage": "analyze_fit",
+          "error_code": "MODEL_VALIDATION_FAILED"
+        }
+      },
+      {
+        "event": "activity_reused",
+        "at": "2026-12-11T22:33:21.536003+00:00",
+        "details": {
+          "stage": "retrieve_jd",
+          "result_ref": "v2-354ca119f0124cc686ade9039ce8fcb1"
+        }
+      },
+      {
+        "event": "activity_reused",
+        "at": "2026-12-11T22:33:21.916908+00:00",
+        "details": {
+          "stage": "research_policy",
+          "result_ref": "v2-ee880b98dcc840f7ac62947d40506146"
+        }
+      },
+      {
+        "event": "activity_reused",
+        "at": "2026-12-11T22:33:22.302027+00:00",
+        "details": {
+          "stage": "retrieve_evidence",
+          "result_ref": "v2-14c408d6f11341b8b40454607ad308b7"
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:33:22.687592+00:00",
+        "details": {
+          "stage": "analyze_fit"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:33:30.849914+00:00",
+        "details": {
+          "stage": "analyze_fit",
+          "result_ref": "v2-ed72b91c955f4e60849c2a8b3d0702a4",
+          "cache_hit": false
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:33:31.274896+00:00",
+        "details": {
+          "stage": "strategy"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:33:33.364812+00:00",
+        "details": {
+          "stage": "strategy",
+          "result_ref": "v2-d1297950f51145879ee919ea3f38f5dc",
+          "cache_hit": false
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:33:33.778374+00:00",
+        "details": {
+          "stage": "tailor_resume"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:33:46.958780+00:00",
+        "details": {
+          "stage": "tailor_resume",
+          "result_ref": "v2-5b3fbcd6288e47a889fb3504ca9d25c3",
+          "cache_hit": false
+        }
+      },
+      {
+        "event": "activity_started",
+        "at": "2026-12-11T22:33:47.350202+00:00",
+        "details": {
+          "stage": "outreach"
+        }
+      },
+      {
+        "event": "activity_completed",
+        "at": "2026-12-11T22:33:48.809502+00:00",
+        "details": {
+          "stage": "outreach",
+          "result_ref": "v2-5e7b1a94535049c79373646f09942dcf",
+          "cache_hit": false
+        }
+      }
+    ]
+  },
+  "milestone_a_completed_at": "2026-12-11T22:33:49.381668+00:00",
+  "budget_after": {
+    "attempt_count": 21,
+    "accounted_spend_usd": 0.048032,
+    "unresolved_count": 0,
+    "requests": [
+      {
+        "id": "1512d46043d14186871e6930699a1fbc",
+        "operation": "fit",
+        "state": "SETTLED",
+        "input_tokens": 469,
+        "output_tokens": 107,
+        "cost_usd": 0.000834
+      },
+      {
+        "id": "419fe9306d0647ad98e7a54e29470931",
+        "operation": "fit_v2",
+        "state": "INVALID",
+        "input_tokens": 2015,
+        "output_tokens": 900,
+        "cost_usd": 0.005562
+      },
+      {
+        "id": "73da47bae65b41309e951414092b8bb9",
+        "operation": "fit_v2",
+        "state": "SETTLED",
+        "input_tokens": 2101,
+        "output_tokens": 423,
+        "cost_usd": 0.00348
+      },
+      {
+        "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+        "operation": "strategy",
+        "state": "SETTLED",
+        "input_tokens": 2348,
+        "output_tokens": 143,
+        "cost_usd": 0.002405
+      },
+      {
+        "id": "229336ade87441019c9b7fed160ed00e",
+        "operation": "materials",
+        "state": "SETTLED",
+        "input_tokens": 1902,
+        "output_tokens": 190,
+        "cost_usd": 0.002282
+      },
+      {
+        "id": "1e8b72f819f24c0d97dfe7796814eb84",
+        "operation": "outreach",
+        "state": "SETTLED",
+        "input_tokens": 1897,
+        "output_tokens": 38,
+        "cost_usd": 0.001594
+      },
+      {
+        "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+        "operation": "fit_v2",
+        "state": "SETTLED",
+        "input_tokens": 2160,
+        "output_tokens": 414,
+        "cost_usd": 0.003483
+      },
+      {
+        "id": "e863253c34a34106a020e068365b7e33",
+        "operation": "strategy",
+        "state": "INVALID",
+        "input_tokens": 2400,
+        "output_tokens": 147,
+        "cost_usd": 0.002462
+      },
+      {
+        "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+        "operation": "strategy",
+        "state": "SETTLED",
+        "input_tokens": 2406,
+        "output_tokens": 199,
+        "cost_usd": 0.0027
+      },
+      {
+        "id": "2b5944392d884aeb9627e0a5a144085d",
+        "operation": "materials",
+        "state": "SETTLED",
+        "input_tokens": 1961,
+        "output_tokens": 195,
+        "cost_usd": 0.002349
+      },
+      {
+        "id": "25d0b485f03f4d71a2eceed13567dde4",
+        "operation": "outreach",
+        "state": "SETTLED",
+        "input_tokens": 1956,
+        "output_tokens": 117,
+        "cost_usd": 0.001994
+      },
+      {
+        "id": "0a8fe28debd14ac2859c2b3bcf7dd5d2",
+        "operation": "fit_v2",
+        "state": "SETTLED",
+        "input_tokens": 2212,
+        "output_tokens": 421,
+        "cost_usd": 0.003554
+      },
+      {
+        "id": "761ee802ad8941fcbb369cd29ebbc5ae",
+        "operation": "strategy",
+        "state": "SETTLED",
+        "input_tokens": 2466,
+        "output_tokens": 170,
+        "cost_usd": 0.002615
+      },
+      {
+        "id": "62c2f755cdde4c1fa7ca7031d0fe47e5",
+        "operation": "materials",
+        "state": "SETTLED",
+        "input_tokens": 2013,
+        "output_tokens": 212,
+        "cost_usd": 0.002464
+      },
+      {
+        "id": "2c92d8377cef46f2b18899604786fe3c",
+        "operation": "outreach",
+        "state": "SETTLED",
+        "input_tokens": 2008,
+        "output_tokens": 58,
+        "cost_usd": 0.001767
+      },
+      {
+        "id": "1ccc93a6ebfb4133b696b25298307850",
+        "operation": "fit_v2",
+        "state": "SETTLED",
+        "input_tokens": 976,
+        "output_tokens": 242,
+        "cost_usd": 0.001821
+      },
+      {
+        "id": "8de33fd319094273ab99efd74ba88e6c",
+        "operation": "strategy",
+        "state": "SETTLED",
+        "input_tokens": 1070,
+        "output_tokens": 99,
+        "cost_usd": 0.001248
+      },
+      {
+        "id": "db5d12522eb84e98810f712aaee81a98",
+        "operation": "materials",
+        "state": "SETTLED",
+        "input_tokens": 776,
+        "output_tokens": 197,
+        "cost_usd": 0.001469
+      },
+      {
+        "id": "20cbe5de1d3e4dfe93bcbbd20218eea3",
+        "operation": "outreach",
+        "state": "SETTLED",
+        "input_tokens": 772,
+        "output_tokens": 75,
+        "cost_usd": 0.000917
+      },
+      {
+        "id": "58ea88a993434bc1a1bd6b09ea194375",
+        "operation": "strategy",
+        "state": "SETTLED",
+        "input_tokens": 1057,
+        "output_tokens": 152,
+        "cost_usd": 0.001477
+      },
+      {
+        "id": "0c305d8e625d4b4c944ed8fe0529dbbd",
+        "operation": "materials",
+        "state": "SETTLED",
+        "input_tokens": 777,
+        "output_tokens": 216,
+        "cost_usd": 0.001555
+      }
+    ]
+  },
+  "milestone_a_complete": true,
+  "pending_scenarios": {
+    "interrupted_research": {
+      "run_id": "6a41872333254d76b8f455bd078416d2",
+      "workflow_id": "cf-v2-6a41872333254d76b8f455bd078416d2",
+      "before_pid": 18688,
+      "before_budget": {
+        "attempt_count": 6,
+        "accounted_spend_usd": 0.016157,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          }
+        ]
+      },
+      "committed_budget": {
+        "attempt_count": 6,
+        "accounted_spend_usd": 0.016157,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          }
+        ]
+      }
+    },
+    "interrupted_ai": {
+      "run_id": "7e66e82cb7ce4222ad9d75a62129344f",
+      "workflow_id": "cf-v2-7e66e82cb7ce4222ad9d75a62129344f",
+      "before_pid": 12708,
+      "before_budget": {
+        "attempt_count": 11,
+        "accounted_spend_usd": 0.029145,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          },
+          {
+            "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2160,
+            "output_tokens": 414,
+            "cost_usd": 0.003483
+          },
+          {
+            "id": "e863253c34a34106a020e068365b7e33",
+            "operation": "strategy",
+            "state": "INVALID",
+            "input_tokens": 2400,
+            "output_tokens": 147,
+            "cost_usd": 0.002462
+          },
+          {
+            "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2406,
+            "output_tokens": 199,
+            "cost_usd": 0.0027
+          },
+          {
+            "id": "2b5944392d884aeb9627e0a5a144085d",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1961,
+            "output_tokens": 195,
+            "cost_usd": 0.002349
+          },
+          {
+            "id": "25d0b485f03f4d71a2eceed13567dde4",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1956,
+            "output_tokens": 117,
+            "cost_usd": 0.001994
+          }
+        ]
+      },
+      "committed_budget": {
+        "attempt_count": 12,
+        "accounted_spend_usd": 0.032699,
+        "unresolved_count": 0,
+        "requests": [
+          {
+            "id": "1512d46043d14186871e6930699a1fbc",
+            "operation": "fit",
+            "state": "SETTLED",
+            "input_tokens": 469,
+            "output_tokens": 107,
+            "cost_usd": 0.000834
+          },
+          {
+            "id": "419fe9306d0647ad98e7a54e29470931",
+            "operation": "fit_v2",
+            "state": "INVALID",
+            "input_tokens": 2015,
+            "output_tokens": 900,
+            "cost_usd": 0.005562
+          },
+          {
+            "id": "73da47bae65b41309e951414092b8bb9",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2101,
+            "output_tokens": 423,
+            "cost_usd": 0.00348
+          },
+          {
+            "id": "3adb29bd4c774b50b66fd88ffd4bfedd",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2348,
+            "output_tokens": 143,
+            "cost_usd": 0.002405
+          },
+          {
+            "id": "229336ade87441019c9b7fed160ed00e",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1902,
+            "output_tokens": 190,
+            "cost_usd": 0.002282
+          },
+          {
+            "id": "1e8b72f819f24c0d97dfe7796814eb84",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1897,
+            "output_tokens": 38,
+            "cost_usd": 0.001594
+          },
+          {
+            "id": "91ba17d0c39348f3af0fca4d2e1bd911",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2160,
+            "output_tokens": 414,
+            "cost_usd": 0.003483
+          },
+          {
+            "id": "e863253c34a34106a020e068365b7e33",
+            "operation": "strategy",
+            "state": "INVALID",
+            "input_tokens": 2400,
+            "output_tokens": 147,
+            "cost_usd": 0.002462
+          },
+          {
+            "id": "2800fbf3fa0e4e16b1b949edcca405ce",
+            "operation": "strategy",
+            "state": "SETTLED",
+            "input_tokens": 2406,
+            "output_tokens": 199,
+            "cost_usd": 0.0027
+          },
+          {
+            "id": "2b5944392d884aeb9627e0a5a144085d",
+            "operation": "materials",
+            "state": "SETTLED",
+            "input_tokens": 1961,
+            "output_tokens": 195,
+            "cost_usd": 0.002349
+          },
+          {
+            "id": "25d0b485f03f4d71a2eceed13567dde4",
+            "operation": "outreach",
+            "state": "SETTLED",
+            "input_tokens": 1956,
+            "output_tokens": 117,
+            "cost_usd": 0.001994
+          },
+          {
+            "id": "0a8fe28debd14ac2859c2b3bcf7dd5d2",
+            "operation": "fit_v2",
+            "state": "SETTLED",
+            "input_tokens": 2212,
+            "output_tokens": 421,
+            "cost_usd": 0.003554
+          }
+        ]
+      }
+    }
+  },
+  "finished_at": "2026-12-11T22:51:30.991271+00:00",
+  "incremental_cost_usd": 0.047198,
+  "new_paid_requests": 20
+}

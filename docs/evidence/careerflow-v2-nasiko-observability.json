@@ -1,0 +1,225 @@
+{
+  "checked_at": "2026-12-11T23:15:52.241552+00:00",
+  "agent_id": "839b3b98-c489-4596-885b-90cf4e66226f",
+  "agent_version_reported_by_deployment": "0.2.14",
+  "scope": "Read-only documented authenticated CLI observability; no hosted tools, deployments, permission changes, model calls or raw content retention.",
+  "supported_commands": [
+    "observe trace-detail <TRACE_ID> --json",
+    "observe session <SESSION_ID> --json"
+  ],
+  "cli_help_note": "observe --help documents trace-detail and session; top-level mention of trace/traces is stale.",
+  "initial_sandbox_check": {
+    "status": "NETWORK_UNAVAILABLE",
+    "os_error": 11001,
+    "resolved": "Read-only CLI command outside network-restricted sandbox."
+  },
+  "native_workflow_id": "cf-v2-9e4e946e6018435c8f46400568858823",
+  "checks": [
+    {
+      "case": "public_search",
+      "command": "trace-detail",
+      "target": "28b81271b6af48a99d26e9714d0f61d0",
+      "returncode": 0,
+      "elapsed_seconds": 0.375,
+      "json_parsed": true,
+      "expected_session_present": true,
+      "expected_trace_present": true,
+      "response_keys": [
+        "data"
+      ],
+      "data_keys": [
+        "trace"
+      ],
+      "trace_object_present": true,
+      "span_lookup_count": 9,
+      "num_spans": 9,
+      "latency_ms": 1515.0,
+      "session_link_matches": true,
+      "reported_total_cost": 0.0,
+      "status_codes": [
+        "UNSET"
+      ],
+      "recorded_input_tokens": 0,
+      "recorded_output_tokens": 0,
+      "earliest_span_start": "2026-12-11T23:09:23.653Z",
+      "verified": true
+    },
+    {
+      "case": "public_search",
+      "command": "session",
+      "target": "ses_f56cc71d278c4b159f7031fada16a187",
+      "returncode": 0,
+      "elapsed_seconds": 0.734,
+      "json_parsed": true,
+      "expected_session_present": true,
+      "expected_trace_present": true,
+      "response_keys": [
+        "data"
+      ],
+      "data_keys": [
+        "session"
+      ],
+      "verified": true,
+      "session_object_keys": [
+        "agent_name",
+        "cache_creation_tokens",
+        "cache_read_tokens",
+        "cost_summary",
+        "id",
+        "latency_avg",
+        "latency_p50",
+        "latency_p99",
+        "metrics_complete",
+        "num_traces",
+        "pagination",
+        "parent_session_id",
+        "session_id",
+        "spawn_tool_call_id",
+        "subagent_type",
+        "subagents",
+        "title",
+        "token_usage",
+        "traces"
+      ]
+    },
+    {
+      "case": "public_scrape",
+      "command": "trace-detail",
+      "target": "d4ab3d9c2ae54d08be6da5eaae29d41f",
+      "returncode": 0,
+      "elapsed_seconds": 0.359,
+      "json_parsed": true,
+      "expected_session_present": true,
+      "expected_trace_present": true,
+      "response_keys": [
+        "data"
+      ],
+      "data_keys": [
+        "trace"
+      ],
+      "trace_object_present": true,
+      "span_lookup_count": 9,
+      "num_spans": 9,
+      "latency_ms": 639.0,
+      "session_link_matches": true,
+      "reported_total_cost": 0.0,
+      "status_codes": [
+        "UNSET"
+      ],
+      "recorded_input_tokens": 0,
+      "recorded_output_tokens": 0,
+      "earliest_span_start": "2026-12-11T23:09:25.704Z",
+      "verified": true
+    },
+    {
+      "case": "public_scrape",
+      "command": "session",
+      "target": "ses_423f2c33b9e1451aa2f06689d269067c",
+      "returncode": 0,
+      "elapsed_seconds": 0.625,
+      "json_parsed": true,
+      "expected_session_present": true,
+      "expected_trace_present": true,
+      "response_keys": [
+        "data"
+      ],
+      "data_keys": [
+        "session"
+      ],
+      "verified": true,
+      "session_object_keys": [
+        "agent_name",
+        "cache_creation_tokens",
+        "cache_read_tokens",
+        "cost_summary",
+        "id",
+        "latency_avg",
+        "latency_p50",
+        "latency_p99",
+        "metrics_complete",
+        "num_traces",
+        "pagination",
+        "parent_session_id",
+        "session_id",
+        "spawn_tool_call_id",
+        "subagent_type",
+        "subagents",
+        "title",
+        "token_usage",
+        "traces"
+      ]
+    },
+    {
+      "case": "native_product",
+      "command": "trace-detail",
+      "target": "39d9be2dac2048139414cdf9b469e566",
+      "returncode": 0,
+      "elapsed_seconds": 0.391,
+      "json_parsed": true,
+      "expected_session_present": true,
+      "expected_trace_present": true,
+      "response_keys": [
+        "data"
+      ],
+      "data_keys": [
+        "trace"
+      ],
+      "trace_object_present": true,
+      "span_lookup_count": 9,
+      "num_spans": 9,
+      "latency_ms": 1578.0,
+      "session_link_matches": true,
+      "reported_total_cost": 0.0,
+      "status_codes": [
+        "UNSET"
+      ],
+      "recorded_input_tokens": 0,
+      "recorded_output_tokens": 0,
+      "earliest_span_start": "2026-12-11T23:10:43.426Z",
+      "verified": true
+    },
+    {
+      "case": "native_product",
+      "command": "session",
+      "target": "ses_036b0a44c0db4d799dbc712d3c51d4ee",
+      "returncode": 0,
+      "elapsed_seconds": 0.563,
+      "json_parsed": true,
+      "expected_session_present": true,
+      "expected_trace_present": true,
+      "response_keys": [
+        "data"
+      ],
+      "data_keys": [
+        "session"
+      ],
+      "verified": true,
+      "session_object_keys": [
+        "agent_name",
+        "cache_creation_tokens",
+        "cache_read_tokens",
+        "cost_summary",
+        "id",
+        "latency_avg",
+        "latency_p50",
+        "latency_p99",
+        "metrics_complete",
+        "num_traces",
+        "pagination",
+        "parent_session_id",
+        "session_id",
+        "spawn_tool_call_id",
+        "subagent_type",
+        "subagents",
+        "title",
+        "token_usage",
+        "traces"
+      ]
+    }
+  ],
+  "traces_verified": true,
+  "sessions_verified": true,
+  "redaction": "Only supplied opaque IDs, fixed status categories, schema keys, numeric counters and timestamps retained. No session messages, inputs, outputs, prompt/completion content, auth configuration or credentials retained.",
+  "cost_scope_note": "Zero recorded token/cost counters describe Nasiko trace telemetry only. They do not establish Firecrawl credit usage or service billing cost.",
+  "verification_scope_note": "Authenticated observability confirms existence, session-to-trace linkage and span/timing metadata. Hosted tool success and product workflow completion are evidenced separately in nasiko-live.json."
+}

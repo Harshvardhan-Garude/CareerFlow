@@ -11,6 +11,9 @@ from careerflow.llm import LLMService, ProviderOutcomeUnknown
 from careerflow.llm_budget import BudgetLedger
 from careerflow.memory import GraphMemory
 from careerflow.v2 import V2Service, STAGES, minimized_candidate
+from careerflow.v2_discovery import DiscoveryError
+from careerflow.retrieval import RetrievalError
+from careerflow.gmail_readonly import OAuthSetupError
 
 
 NOW = datetime(2026, 12, 11, tzinfo=timezone.utc)
@@ -435,3 +438,68 @@ def test_verified_required_referral_narrows_schema_but_heuristic_remains_advisor
     service.save_policy("relay", policy)
     assert service.run_activity(run["id"], "strategy")["ok"]
     assert "const" not in seen[-1]["properties"]["strategy"]
+
+
+def test_changed_policy_reassesses_before_invalid_approval_version(service):
+    run = execute(service, setup_run(service, 3))
+    policy = service.policy("relay")
+    policy["referral_before_apply"] = True
+    service.save_policy("relay", policy)
+    event = service.persist_event(run["id"], "approval", {"version": -1, "approved": True})
+    assert service.apply_event(run["id"], "approval", event["event_ref"])["status"] == "REASSESS"
+    assert service.run(run["id"])["approved_version"] is None
+
+
+def test_empty_model_outreach_plan_uses_explicit_local_known_contact_fallback(service):
+    original = service.llm.structured
+    def empty_plan(operation, payload, **kwargs):
+        result = original(operation, payload, **kwargs)
+        if operation == "outreach":
+            result["data"] = {"drafts": [], "notes": ["No addressed model draft"]}
+        return result
+    service.llm.structured = empty_plan
+    run = execute(service, setup_run(service, 3))
+    outreach = service.run_detail(run["id"])["artifacts"]["outreach"]["data"]
+    assert outreach["data"]["drafts"] == []
+    assert outreach["composition_source"] == "LOCAL_VERIFIED_EVIDENCE_FALLBACK"
+    assert outreach["drafts"][0]["contact_id"] == "contact-relay"
+    assert len(service.llm.calls) == 4
+
+
+def test_mail_alert_without_public_jd_never_reaches_model(service):
+    job = service.import_job({"company": "Mail extracted company", "title": "Mail extracted title", "provider": "linkedin_alert", "mode": "LIVE",
+                              "description": "", "url": "https://www.linkedin.com/jobs/view/123456", "verification_status": "UNVERIFIED"})
+    run = service.create_run(job["id"])
+    assert service.run_activity(run["id"], "retrieve_jd")["error_code"] == "FULL_JD_REQUIRED"
+    assert not service.run_activity(run["id"], "analyze_fit")["ok"]
+    assert not service.llm.calls
+
+
+@pytest.mark.parametrize("exception,expected", [
+    (RetrievalError("connector_authorization_required"), "CONNECTOR_AUTHORIZATION_REQUIRED"),
+    (DiscoveryError("CREDITS_EXHAUSTED"), "CREDITS_EXHAUSTED"),
+    (OAuthSetupError("TOKEN_MISSING"), "TOKEN_MISSING"),
+    (DiscoveryError("private context must not escape"), "PROVIDER_FAILED"),
+])
+def test_known_provider_fixed_codes_are_safe_actionable_blocks(service, exception, expected):
+    class Unavailable:
+        async def discover_company(self, *args, **kwargs):
+            raise exception
+    service.discovery = Unavailable()
+    run = service.create_batch_run("discovery", {"company_id": "public-company"})
+    result = service.run_activity(run["id"], "discovery_search")
+    assert result["error_code"] == expected
+    assert "private context" not in json.dumps(result)
+
+
+def test_unrecognized_exception_code_is_not_propagated(service):
+    class UntrustedError(RuntimeError):
+        code = "PRIVATE_VALUE_MUST_NOT_ESCAPE"
+    class Unavailable:
+        async def discover_company(self, *args, **kwargs):
+            raise UntrustedError("private error payload")
+    service.discovery = Unavailable()
+    run = service.create_batch_run("discovery", {"company_id": "public-company"})
+    result = service.run_activity(run["id"], "discovery_search")
+    assert result["error_code"] == "ACTIVITY_FAILED"
+    assert "PRIVATE_VALUE" not in json.dumps(result)

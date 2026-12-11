@@ -1,0 +1,31 @@
+{
+  "startups": {
+    "run_id": "ce353bf494ae48628c5d93eb8305f9d6",
+    "workflow_id": "cf-v2-ce353bf494ae48628c5d93eb8305f9d6",
+    "status": "DISCOVERY_COMPLETE",
+    "workflow_status": "COMPLETED",
+    "error": null,
+    "job_count": 3,
+    "verification_statuses": [
+      "UNVERIFIED"
+    ],
+    "sources": [
+      "startup_search"
+    ]
+  },
+  "manual": {
+    "run_id": "651e6b63ea6b43898bf347b1861e9a56",
+    "workflow_id": "cf-v2-651e6b63ea6b43898bf347b1861e9a56",
+    "status": "DISCOVERY_COMPLETE",
+    "workflow_status": "COMPLETED",
+    "error": null,
+    "job_count": 1,
+    "verification_statuses": [
+      "OPEN_VERIFIED"
+    ],
+    "sources": [
+      "ashby",
+      "manual_url"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "run_id": "9e4e946e6018435c8f46400568858823",
+  "workflow_id": "cf-v2-9e4e946e6018435c8f46400568858823",
+  "source": "nasiko",
+  "candidate_data_sent": false,
+  "mailbox_data_sent": false,
+  "model_calls": 0,
+  "checked_at": "2026-12-11T23:11:26.671295+00:00",
+  "status": "DISCOVERY_COMPLETE",
+  "workflow_status": "COMPLETED",
+  "error_code": null,
+  "job_count": 1,
+  "jobs": [
+    {
+      "id": "job-859efbd1c50a45b4aa79b09707c6b616",
+      "verification_status": "UNVERIFIED",
+      "source": "nasiko",
+      "nasiko": [
+        {
+          "agent": "careerflow-research",
+          "model_calls": 0,
+          "request_key": "4a3c437bba9dbf62a3f7c5d4d8961dd0d7e0066b8c410f156753cb9bd94b92ff",
+          "session_id": "ses_036b0a44c0db4d799dbc712d3c51d4ee",
+          "state": "completed",
+          "trace_id": "39d9be2dac2048139414cdf9b469e566",
+          "version": "0.2.14"
+        }
+      ]
+    }
+  ],
+  "completed_result_replay": {
+    "cache_hit": true,
+    "new_cli_calls": 0,
+    "same_session": true
+  }
+}

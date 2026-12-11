@@ -1,0 +1,82 @@
+[
+  {
+    "company_id": "airbnb",
+    "count": 3,
+    "open_verified": true,
+    "description_lengths": [
+      5982,
+      6694,
+      7907
+    ],
+    "source_urls": [
+      "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs/7716341",
+      "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs/7826337",
+      "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs/7955579"
+    ],
+    "job_ids": [
+      "v2-job-b187c14cd63e822ae710d33a",
+      "v2-job-88311bbe02546de468ee0fd3",
+      "v2-job-b41a1e8edf8f054fedda1208"
+    ]
+  },
+  {
+    "company_id": "anthropic",
+    "count": 3,
+    "open_verified": true,
+    "description_lengths": [
+      7845,
+      7844,
+      8354
+    ],
+    "source_urls": [
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5436293008",
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5364804008",
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5115935008"
+    ],
+    "job_ids": [
+      "v2-job-e99eafa440a2aa5f963faeb8",
+      "v2-job-b4772a2c26d568f96b54cb89",
+      "v2-job-992e2d72a77eca1728bbe32a"
+    ]
+  },
+  {
+    "company_id": "ramp",
+    "count": 3,
+    "open_verified": true,
+    "description_lengths": [
+      5325,
+      5846,
+      5899
+    ],
+    "source_urls": [
+      "https://api.ashbyhq.com/posting-api/job-board/ramp",
+      "https://api.ashbyhq.com/posting-api/job-board/ramp",
+      "https://api.ashbyhq.com/posting-api/job-board/ramp"
+    ],
+    "job_ids": [
+      "v2-job-8ed8a314740e888afe445eb0",
+      "v2-job-a66e83e2517b3f6fbad72c34",
+      "v2-job-1ce6db4b08d1acb4b63539b9"
+    ]
+  },
+  {
+    "company_id": "palantir",
+    "count": 3,
+    "open_verified": true,
+    "description_lengths": [
+      8395,
+      10395,
+      7573
+    ],
+    "source_urls": [
+      "https://api.lever.co/v0/postings/palantir",
+      "https://api.lever.co/v0/postings/palantir",
+      "https://api.lever.co/v0/postings/palantir"
+    ],
+    "job_ids": [
+      "v2-job-a75226dc4ebd3fe34fc71c06",
+      "v2-job-e63e6af3e21cbdcb4dd269fd",
+      "v2-job-d5710ddd2502b88d1aa66e03"
+    ]
+  }
+]

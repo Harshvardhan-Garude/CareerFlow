@@ -10,7 +10,10 @@ def client_for(path):
     return TestClient(create_app(Settings(path, "local", "local", True, 20, 60)))
 
 
-def test_dashboard_and_explicit_modes(tmp_path):
+def test_dashboard_and_explicit_modes(tmp_path, monkeypatch):
+    from careerflow import integration_status
+    # Offline modes must not depend on this developer machine's live reports.
+    monkeypatch.setattr(integration_status, 'CHECKS', tmp_path / 'checks')
     with client_for(tmp_path) as client:
         assert client.get('/').status_code == 200
         modes = client.get('/api/integrations').json()

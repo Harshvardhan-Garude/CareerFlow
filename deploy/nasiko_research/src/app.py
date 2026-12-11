@@ -87,7 +87,7 @@ async def research(value, traceparent):
     client = client_factory()
     operation = value["operation"]
     if operation == "capabilities":
-        return await client.health_check()
+        return await client.health_check(traceparent=traceparent)
     if operation == "search":
         query, limit = value.get("query"), value.get("limit", 1)
         if not isinstance(query, str) or len(query) > 500 or type(limit) is not int or not 1 <= limit <= 3:

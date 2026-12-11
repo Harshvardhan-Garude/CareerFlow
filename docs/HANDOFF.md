@@ -1,156 +1,193 @@
 # CareerFlow handoff
 
-Updated December 11, 2026. **The durable sandbox MVP and guarded provider layer are implemented. CareerFlow's own Gmail OAuth connection is now verified for profile access.** Its normal application workflow remains deterministic; the expanded nine-step provider workflow is still future work.
+Updated December 11, 2026. **V2 is implemented and published, its first live opportunity completed preparation, all four real V2 recovery scenarios passed, and the complete regression run passed 311 tests.** Additional native startup/manual discovery checks and the published core's CI also passed. Hosted Nasiko search, scrape and native product consumption passed; observability evidence is detailed below.
 
-This is the current handoff for another chat. The latest action verified Gmail connectivity only: it did not rerun the full test suite, process mailbox content, generate a private resume, or make another paid model request.
+This is the continuation guide for another chat. Preserve existing workflows, local databases, private assets, the shared budget and V1 evidence. Do not recreate infrastructure or start the project over.
 
-## Repository and verified milestone
+## Repository and work in progress
 
-| Item | Current state |
+| Item | State |
 | --- | --- |
 | Repository | [Harshvardhan-Garude/CareerFlow](https://github.com/Harshvardhan-Garude/CareerFlow) |
 | Origin | `https://github.com/Harshvardhan-Garude/CareerFlow.git` |
-| Branch and GitHub default branch | `codex/careerflow-mvp` |
-| Current code milestone | [`8ac2b9f`](https://github.com/Harshvardhan-Garude/CareerFlow/commit/8ac2b9f), budgeted model providers and private integrations |
-| Earlier implementation/evidence milestones | `1293161` / `e5f3e1d` |
-| Last complete local suite | **168 passed in 41.73 seconds, no skips** |
-| Published validation | GitHub Actions passed for the code milestone |
+| Current working branch | `codex/careerflow-v2` |
+| Earlier published milestone | [`8ac2b9f`](https://github.com/Harshvardhan-Garude/CareerFlow/commit/8ac2b9f), guarded providers/private integrations on the earlier MVP branch |
+| Earlier implementation/evidence milestones | `1293161` and `e5f3e1d` |
+| Published V2 milestone | [`99aea55`](https://github.com/Harshvardhan-Garude/CareerFlow/commit/99aea55), pushed to `origin/codex/careerflow-v2` |
+| Complete V2 regression | **311 passed in 102.69 seconds, no skips**; later focused policy/outreach/mail guard checks also passed |
+| V2 CI | [GitHub Actions run 48893332824](https://github.com/Harshvardhan-Garude/CareerFlow/actions/runs/48893332824) succeeded for full commit `99aea55d86475fd79c81e79ab29cd92e9e95030e` |
 
-CareerFlow has an independent Git root. No unrelated repository history or remote was reused. Documentation/evidence commits may follow the code milestone; use `git log -1` and `git status` to inspect the current checkout. Private environment files, credentials, resumes, databases and logs remain excluded from Git.
+Use `git branch --show-current`, `git status --short` and `git log -1` before editing. CareerFlow has an independent Git root; unrelated project history/remotes were not reused. The earlier 168-test provider milestone and passing GitHub Actions result remain historical evidence, not the current V2 count.
 
-## Implemented product
+## Product and workflow structure
 
-Python/FastAPI serves a static dashboard for candidate facts, fixture/live-feed discovery, ranked opportunities, source-backed company policies, materials, approvals, application tracking and workflow timelines. It needs no frontend build. Synthetic candidate evidence and contacts make the public demo reproducible.
+The original dashboard remains at `/`; V2 is at `/v2`, with routes under `/api/v2`. Both share one FastAPI process and the existing Dapr worker. There is no frontend build step.
 
-LangGraph performs deterministic evidence matching and strategy assessment. The domain layer implements APPLY_FIRST, REFERRAL_FIRST, HOLD, SKIP and NEEDS_REVIEW; rolling application limits, reapplication cooldowns, incomplete-history uncertainty, role ranking, transactional slot reservations and version-bound approval. Unknown policy is not treated as unlimited permission. Profile/job/draft changes invalidate approval. Generated resume claims must match verified candidate evidence; manual edits require renewed review.
+V2 has separate `careerflow.discovery.v2`, `careerflow.opportunity.v2` and `careerflow.mailbox.v2` workflows. Opportunity activities are `retrieve_jd`, `research_policy`, `retrieve_evidence`, `analyze_fit`, `strategy`, `tailor_resume` and `outreach`. Discovery uses `discovery_search`; mailbox processing uses `process_mail`. Activities persist input hashes and opaque result references. Corrected inputs can reassess within the same V2 workflow; unchanged results are reused. A paid failure blocks until explicit correction, and the global guard prevents repeating unresolved requests.
 
-Diagrid/Dapr runs real activities, durable referral/follow-up timers, external events and retries. The independent sandbox portal persists receipts before workflow completion. A stable idempotency key lets recovery reconcile an accepted submission without duplicating it. Recruiter responses are persisted before event delivery, preventing a timer race from restoring a cancelled follow-up. Reconsideration explicitly creates a new `-review-N` deliberation; crash recovery preserves the original workflow ID. Uncertain-submission reconciliation only looks up receipts and never resubmits.
+Cloud inputs/results/events contain opaque run/artifact/event IDs, statuses and fixed error codes. Full descriptions, candidate evidence, provider results, documents and mail stay local. Cloud durability does not back up local artifacts: recovery requires the same identity, workflow ID and V2 directory.
 
-SQLite is the transactional source of truth. Actual embedded Neo4j Relate provides candidate evidence, contacts, policies and application relationships through a rebuildable graph projection. An explicitly labeled LOCAL workflow simulator and optional JSON memory adapter support offline use.
+Implemented discovery includes:
 
-Applications and recruiter/referral events remain **SANDBOX**. The app drafts outreach and handles one follow-up cycle; it has no real ATS, email/LinkedIn send, or production multi-user capability.
+- A recovered 30-company watchlist. The original 25 were supplemented by Stripe, Databricks, Snowflake, Workday and Qualcomm from the existing tracker. Historical tracker timestamps are not new verification.
+- Public Greenhouse, Ashby and Lever adapters; full descriptions, canonical URLs, company/requisition deduplication, provenance and verification labels.
+- Bounded startup research, pasted URLs/full descriptions, and LinkedIn alerts parsed locally from scoped Gmail reads.
+- An optional hosted Nasiko public-research source, with bounded queries/results, verified gateway search/scrape and consumed session/trace provenance.
 
-## Real Diagrid evidence
+Alerts and search hits remain UNVERIFIED until employer-source confirmation. Full descriptions are retained. Oversized model requests block rather than silently dropping unseen content. An obvious unsuitable senior leadership title can be skipped without a model call. A missing startup-history file was not fabricated.
 
-The verified identity is `durable-agent`, project `default`, organization `puma-poggle-the-lesser`. Reuse the existing identity and private connection settings.
+Additional native checks completed: startup workflow `cf-v2-ce353bf494ae48628c5d93eb8305f9d6` returned three UNVERIFIED public results through direct Firecrawl; manual-URL workflow `cf-v2-651e6b63ea6b43898bf347b1861e9a56` returned one OPEN_VERIFIED employer result and reused the same Ramp job identity, retaining Ashby/manual-URL provenance. Safe metadata is `.local/integration-checks/v2-additional-discovery.json`. These checks added no model spending.
 
-| Scenario | Exact workflow instance | Observed result |
-| --- | --- | --- |
-| A: scarce application slot | `cf-ed322ca9f4f6450f90f83e9a385ad62f` | Two prior fixture applications; three competing starts; two roles held and one new sandbox submission |
-| B: restart during referral waiting | `cf-a72c1f013c314d1c802c664b07abc999` | PID `10520` → `10972`; same workflow resumed; assessment executed once |
-| C: crash after portal acceptance | `cf-0b3f3a0747124d358a5b0eb52b865018` | PID `10972` → `23124`; two submission activity executions, exactly one portal receipt, receipt reconciled |
-| Native timer expiry | `cf-97dfed97b77842f7ac10f84946d2bf08` | 20-second referral wait → TIMED_OUT; after approval, 20-second follow-up wait → DUE; one receipt and no sends |
+V1 uses a LangGraph assessment graph. V2 reuses deterministic matching/policy helpers and guarded structured model stages. SQLite remains authoritative. Separate actual embedded Relate files provide evidence, contacts, policies, application relationships and material/interaction projections; the graph is rebuildable and does not replace transactional checks.
 
-All displayed runs completed. Interrupted instances resumed without another start request. The Diagrid control plane independently confirmed named activities, timers and external events. Browser QA covered discovery, approval, receipt inspection, simulated interview response and follow-up cancellation.
+## Private evidence and materials
 
-Evidence: [A/B/C](evidence/careerflow-live.json), [cloud histories](evidence/careerflow-cloud-history.json), [timer expiry](evidence/careerflow-timers.json), [verification report](VERIFICATION.md). Earlier generic quickstart runs `crash-mxjfb7lcllew` and `crash-mxjfb7lcz6tn` are historical setup evidence, distinct from these CareerFlow runs.
+The private master is `.local/private/resume/master.tex`. It was ingested locally into fourteen source evidence records; the original bytes remain unchanged. **The private profile has not been authorized for external model transmission.** All live model/recovery verification uses synthetic evidence.
 
-## Providers, Gmail and cost
+Import is not transmission consent. Each private opportunity has an exact minimized packet preview. Authorization binds the packet hash, profile version, public job version and official OpenAI destination. Names, contact details, raw TeX, source spans/paths and mail are excluded. Private evidence cannot use the Nasiko model route; public research never receives candidate evidence.
 
-| Integration | Verified scope | What is not established |
-| --- | --- | --- |
-| Direct OpenAI | `gpt-5.4-mini` model metadata and one synthetic schema-validated generation; fresh-process cache reuse | No private resume sent; normal app workflow still defaults to offline model mode |
-| Direct Firecrawl | Credential endpoint, one public `example.com` scrape and one one-result search | These direct calls do not verify Nasiko gateway access |
-| Greenhouse | Public read-only job discovery with full descriptions | No ATS submission |
-| Google policy source | Official three-per-rolling-30-day and same-job-90-day rules verified | Referral ordering and other companies' policies remain unknown without reviewed evidence |
-| CareerFlow Gmail OAuth | User consent completed; exact `https://www.googleapis.com/auth/gmail.readonly` scope; valid token/client and live profile endpoint verified at `2026-12-11T21:56:21.716948Z` | Message read/search remain **NOT_TESTED**; no mailbox processing, send or draft methods |
-| Connected Codex Gmail plugin | Separate read-only profile check succeeded | Its authorization is separate from CareerFlow's now-verified local OAuth token |
-| Nasiko MCP/router/hosting/OTel | Guarded configuration paths and mocked provider tests | Gateway URL/token, router settings and OTel configuration are absent; no hosted deployment, gateway execution or hosted trace verified |
+The current packet includes all verified evidence facts with an allowlist of fields and redaction; it does not yet select a job-specific evidence subset. A local size-only check of the fourteen-fact profile and an existing public JD produced a conservative request bound of 14,260/16,000, without a model call or transmission. Longer descriptions/context may intentionally block. A relevant-fact subset is a future improvement; do not weaken the budget/privacy guard to force a large request through.
 
-Use `careerflow.llm.LLMService` and `careerflow.retrieval.RetrievalClient`; the old telemetry router/gateway classes were retired. Model routes are explicit: offline, direct OpenAI or separately configured Nasiko. Retrieval can prefer a configured gateway and otherwise use a direct Firecrawl key, but never changes providers after an authorization or execution failure. Keys and endpoint destinations remain separate.
+Tailoring selects exact verified claims and source spans; it does not invent achievements or freely rewrite accomplishments. The derived document preserves the master design. Tectonic compilation uses fixed untrusted/no-shell-escape behavior and a restricted child environment. Failure keeps the source and a private diagnostic log. A one-page synthetic PDF from the live opportunity was inspected; this is not proof of a private tailored PDF.
 
-The single paid synthetic generation used **469 input and 107 output tokens**, conservatively accounted at **$0.000834**. Repeating the identical request in a fresh process used the persistent cache and added **$0**. At the recorded checkpoint, the ledger held one paid attempt, no outstanding reservations and **$2.499166** remaining under its **$2.50 operational limit**; the hard ceiling is **$3.00**, with a **$0.05 per-request cap**. Provider billing remains authoritative. Firecrawl credits are separate from model-token costs.
+Edits invalidate approval. Local screening answers use verified claims and stated preferences. Citizenship, work authorization, sponsorship and salary are not inferred: they remain `NEEDS_USER_INPUT` unless explicitly confirmed facts exist.
 
-The shared ledger is `.local/private/llm-budget.sqlite3`. **Do not delete/reset it or substitute per-run ledgers for live calls.** It survives application data resets, reserves a conservative ceiling before network access, and blocks further paid calls after unknown outcomes or missing usage until billing evidence is reconciled. SDK retries and automatic model escalation are disabled. The default application model provider remains `offline`.
+Outreach is unsent. The model selects evidence/intents; local rendering adds a verified recipient or leaves it unnamed. If a model plan is empty but a verified contact exists, one referral draft can be composed locally from exact evidence and is labeled `LOCAL_VERIFIED_EVIDENCE_FALLBACK`. This creates no new paid call or private transmission. The first live Ramp result had no addressed drafts because no verified contact was supplied.
 
-Safe results and source/pricing details are in [integration checks](evidence/integration-checks.json) and [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md). The latest Gmail verification adds profile connectivity evidence; it does not change the recorded paid-attempt count or imply new full-suite execution.
+## Manual applications, policies and uncertainty
 
-## Private assets
+Real submission is manual: review materials, approve their version, submit outside CareerFlow, then explicitly confirm **Mark as applied**. Opening a link is not an application. No ATS submission, email send, LinkedIn send or mailbox write is implemented.
 
-| Ignored local location | Purpose |
+Policy stays UNKNOWN unless reviewed evidence supports it. A model suggestion cannot promote a restriction to VERIFIED. Known rolling limits, cooldowns, duplicates, expired/closed jobs, scarce-slot ranking and verified referral prerequisites remain outside model control. V2 strategy schemas constrain hard HOLD/SKIP/NEEDS_REVIEW decisions and supplied evidence IDs. A verified referral-before-apply requirement constrains REFERRAL_FIRST while outstanding; a heuristic preference for referral is advisory.
+
+Manual uncertainty review permits acknowledgment of UNKNOWN_POLICY/INCOMPLETE_HISTORY only. The preview hash binds profile, job, current materials/version, policy and known history. Records stay unknown/incomplete; acknowledgment neither verifies policy nor erases restrictions. Known quota/cooldown/duplicate checks and invalid/future-history checks still apply at confirmation. Changed facts or materials invalidate the acknowledgment. The resulting manual decision is LOCAL and makes no extra model call.
+
+Fixture confirmations are labeled FIXTURE with a MANUAL confirmation method. Real manual confirmations use MANUAL. V1 submissions remain a separate SANDBOX portal lifecycle.
+
+Responses cancel follow-ups before event delivery. An opaque-reference outbox makes delivery durable. Normalized mailbox events are deduplicated, ambiguous matches require explicit assignment, and older decisive messages cannot overwrite newer application state. An unknown message type requires classification rather than an invented response.
+
+## Verified V2 evidence and remaining proof
+
+The approved safe report is `.local/live-v2/milestone-a/verification.json`. It records `milestone_a_complete: true` and overall `completed: true`, finished at **2:51 PM Pacific on December 11, 2026** (`2026-12-11T22:51:30.991271Z`).
+
+| Check | Exact workflow and observed result |
 | --- | --- |
-| `.env` | Private settings and separate provider credentials |
-| `.local/private/gmail/client_secret.json` | Local Google OAuth client configuration |
-| `.local/private/gmail/token.json` | Authorized read-only Gmail token |
-| `.local/private/resume/master.tex` | Private master LaTeX resume |
-| `.local/private/llm-budget.sqlite3` | Global development budget and result cache |
-| `.local/integration-checks/` | Metadata-only verification reports |
+| Live preparation | `cf-v2-c3a90c9b8d4d42eb9e6a629dc095f83d`: real Ramp Machine Learning Engineer posting, synthetic candidate, seven completed provider stages, actual Relate and compiled PDF; policy UNKNOWN, strategy NEEDS_REVIEW |
+| Interrupted research | `cf-v2-6a41872333254d76b8f455bd078416d2`: committed `research_policy` reused after PID `18688` → `13084`, completed on `12708`; three checkpoint executions/two artifact reuses; original JD reference retained |
+| Interrupted model result | `cf-v2-7e66e82cb7ce4222ad9d75a62129344f`: committed `analyze_fit` reused after PID `12708` → `10992`; two executions/one artifact reuse; no repeated paid fit |
+| Referral waiting restart | `cf-v2-c3682dec52db431cb1689fec8064ba74`: PID `6872` → `1972`, same workflow resumed, referral RECEIVED, final INTERVIEWING |
+| Duplicate mailbox event | Same referral workflow: two copies of one synthetic event produced exactly one history event and CANCELLED follow-up |
 
-The OAuth client and TeX source were moved from their original download locations with hashes preserved; the original copies were removed. Private paths were updated in `.env`. The private directory and authorized token have restricted Windows ACLs for the current user and SYSTEM; token Git-ignore status was verified. Tokens, client contents, account addresses and candidate facts must not appear in public evidence or reports. No private candidate content was submitted in the provider smoke tests.
+The initial fit reached its 900-token output cap and was fully accounted INVALID. The workflow blocked. An explicit revised V2 instruction and bounded 1,200-token cap let the same workflow complete a 423-output-token fit, reusing prior research/evidence. A later strategy validation failure was also accounted; its revised schema pins hard decisions and supplied evidence IDs. These were explicit corrected requests, not automatic retries. V1 prompts/cache entries were preserved.
 
-For the next chat, verification must remain metadata-only: do not send emails/applications or transmit private resume/mail contents to an external model. OAuth capability is not a standing request to inspect the mailbox. Actual message search/read processing needs a scoped user task before using that access.
+The referral proof exposed a distinction between advisory referral preference and a real prerequisite. The completed synthetic scenario used an explicitly FIXTURE required-referral policy. The domain rechecks changed policy/history hashes before accepting approval and can reassess the same workflow. Do not retrofit this fixture rule onto a real employer or confuse it with an official live policy.
 
-## Run, test and inspect
+Reports record zero real ATS submissions and zero outbound messages. Keep real providers/runtime recovery distinct from synthetic lifecycle events. The full regression and core publication are complete. Sanitized public proof is in [V2 recovery](evidence/careerflow-v2-live.json), [V2 cloud metadata](evidence/careerflow-v2-cloud-metadata.json), [Gmail](evidence/careerflow-v2-gmail.json) and [discovery](evidence/careerflow-v2-discovery.json).
 
-From the repository root, use the existing environment rather than recreating credentials:
+## Gmail: actual bounded reads
+
+CareerFlow's local OAuth token has exactly `https://www.googleapis.com/auth/gmail.readonly`, separate from the Codex Gmail plugin. Profile access was verified earlier; the V2 request subsequently authorized bounded alert/response processing.
+
+| Workflow | Observation |
+| --- | --- |
+| `cf-v2-9c32784d7ad542e8a363efcd4c9b97f3` | Ten relevant LinkedIn alert messages from seven days; 69 extracted opportunities; zero mailbox mutations/model calls |
+| `cf-v2-2ca00c95a8ef4e74a9517ea48329d78f` | At most five response messages/seven days; four found/read, zero automatic matches, four review items; zero mailbox mutations/model calls |
+
+Metadata is in `.local/integration-checks/gmail-v2-live.json`. Raw messages and match records remain private. Never publish subjects, sender addresses, bodies, tokens or candidate contact details. No message is marked read, modified, drafted or sent.
+
+## Spending and provider isolation
+
+**Never reset, delete, replace or relocate `.local/private/llm-budget.sqlite3` to obtain a new live budget.** It is repository-wide and independent of application data directories. Temporary ledgers are for offline/mocked tests only.
+
+The completed V2 proof records **21 total attempts, $0.048032 accounted spend and zero unresolved reservations**, including two accounted invalid outputs. V2 added 20 attempts and $0.047198 over the earlier $0.000834 smoke. Milestone A's intermediate snapshot was six attempts/$0.016157; model recovery's intermediate snapshot was fifteen/$0.039545. This is the final core-harness checkpoint, not authorization for unrelated spending. Refresh metadata if later calls occur. Provider billing is authoritative; Firecrawl credits are separate.
+
+The operational ceiling is $2.50, hard ceiling $3, per-request ceiling $0.05. `gpt-5.4-mini` uses reviewed rates, bounded input/output and no paid tools. SDK retries are disabled. Each call reserves a conservative ceiling before network access. Unknown outcomes/missing usage retain the reservation and block new paid calls until explicit billing reconciliation. Known-usage invalid output is charged and not automatically repeated. Safe diagnostics distinguish output length, schema, unknown evidence and deterministic constraint failures. Valid exact requests use the persistent cache.
+
+Direct OpenAI uses `CAREERFLOW_OPENAI_API_KEY` and the official fixed endpoint. Nasiko router settings/prices are separate; direct Firecrawl has its own key. The hosted Nasiko researcher is model-free. Its deployment/traces do not verify Nasiko paid model routing.
+
+## Verified hosted Nasiko research
+
+Sanitized model-free agent `careerflow-research`, ID `839b3b98-c489-4596-885b-90cf4e66226f`, is deployed as `0.2.14`. Actual gateway search and scrape both returned one public result. Only those two Firecrawl operations are allowed; 41 other tools were blocked. The upload has exactly seven allowlisted files and no private resume, Gmail token, `.env`, runtime database or OpenAI credentials.
+
+Native workflow `cf-v2-9e4e946e6018435c8f46400568858823` COMPLETED and consumed one UNVERIFIED Nasiko opportunity, retaining session `ses_036b0a44c0db4d799dbc712d3c51d4ee` and trace `39d9be2dac2048139414cdf9b469e566`. Diagrid independently confirmed its completed activity. The completed client result replayed from its persisted journal with zero CLI calls. Unknown requests block fresh invocation; reconciliation reads only the recorded session. Large CLI artifacts are recovered from full history without repeating research. This does not promise exactly-once provider billing. See [Nasiko setup and recovery](NASIKO.md), [product evidence](evidence/careerflow-v2-nasiko-product.json), [cloud metadata](evidence/careerflow-v2-nasiko-cloud.json), and the final observability status in [integration status](INTEGRATION_STATUS.md). Do not substitute direct Firecrawl success or manufacture an inbound `traceparent`.
+
+Independent authenticated `nasiko observe session <id> --json` and `nasiko observe trace-detail <id> --json` reads verified all three search, scrape and product session/trace pairs. Each trace contains nine spans and matches its session. Recorded token/cost counters are zero because this agent is model-free; this does not mean Firecrawl credits are free. No dashboard permission or manual action is required. See [observability evidence](evidence/careerflow-v2-nasiko-observability.json) and [hosted verification](evidence/careerflow-v2-nasiko.json).
+
+## Paths and restarting the existing workspace
+
+| Ignored path | Purpose |
+| --- | --- |
+| `.env` | Existing private Dapr/provider settings; do not print |
+| `.local/private/gmail/client_secret.json`, `token.json` | Authorized read-only Gmail configuration/token |
+| `.local/private/resume/master.tex` | Unchanged private template |
+| `.local/private/llm-budget.sqlite3` | Global ledger and model cache |
+| `.local/private/v2/` | Default V2 directory without override |
+| `.local/live-v2/milestone-a/` | Current owned live harness data and safe report |
+| `.local/live-v2/milestone-a/v2-private/` | Current V2 store, graph, artifacts and outputs |
+| `.local/integration-checks/gmail-v2-live.json` | Safe Gmail verification metadata |
+
+The private directory uses restricted local permissions. Generated resumes, mailbox caches, databases and logs remain ignored by Git. Publish only an explicit metadata allowlist.
+
+Reuse identity **`durable-agent`**, project **`default`**, organization **`puma-poggle-the-lesser`**. Do not create another identity or change `DAPR_APP_ID`. Only one live worker may use it, even on different ports. The final loaded worker is PID `14540`, launcher `18252`, on port `8010`, with crash injection disabled and the same data directories. The recovery proof ended under historical PID `1972`; inspect current state before relying on any PID. Stop only an owned CareerFlow/sample worker and preserve both data-directory settings. Do not use Uvicorn reload or multiple workers.
+
+From the repository root:
 
 ```powershell
 .\scripts\Setup.ps1
 .\scripts\Test.ps1
-# Offline workflow simulator; model provider remains the configured default:
+# Explicit LOCAL orchestration; model mode is a separate setting:
+$env:CAREERFLOW_LLM_PROVIDER = 'offline'
 .\scripts\Start.ps1 -Local -Demo
-# Real Diagrid, after stopping any previous worker under this identity:
-.\scripts\Start.ps1 -Demo
 ```
 
-The dashboard is at `http://127.0.0.1:8010`, API docs at `/docs`. Setup uses locked dependencies and the project `.venv`; Python 3.12.14 was verified. Local mode uses `.local/local-data`. `-Demo` accelerates waits; `-DataDir <path>` selects an existing run. Without `-Local`, the start script explicitly selects Diagrid and restores its process environment changes on exit.
-
-The current dashboard health check confirmed PID `6852`, real Diagrid on port 8010, and Gmail `LIVE_VERIFIED` with the profile timestamp above. The selected model provider remains `offline`; the budget still records one paid attempt and no outstanding reservation. Check the current listener before starting another process. **Only one live worker may use `durable-agent` at a time**, even when HTTP ports differ. Stop only the previous worker you own; preserve identity and data directory for recovery. Do not use Uvicorn reload or multiple workers.
+To reopen the existing live V2 workspace after its previous owned worker stops:
 
 ```powershell
-# Local configuration metadata only; no external request:
-.\.venv\Scripts\python.exe scripts/verify_integrations.py
-.\.venv\Scripts\python.exe scripts/setup_gmail.py inspect
-# Recheck the authorized Gmail profile; does not read/search messages:
-.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider gmail --live
-# Equivalent dedicated profile probe:
-.\.venv\Scripts\python.exe scripts/setup_gmail.py probe
-# Fixed synthetic OpenAI smoke; identical request reuses the shared cache:
-.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider openai --live
-# Public retrieval smoke; may consume Firecrawl credits:
-.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider firecrawl --live
+.\.venv\Scripts\python.exe scripts/resume_v2.py --check
+.\.venv\Scripts\python.exe scripts/resume_v2.py
 ```
 
-Gmail consent has already completed; `scripts/setup_gmail.py authorize` is only needed if authorization must later be renewed. Do not repeat consent merely to inspect the existing token. The standalone gateway probe can only verify initialization/catalog access after configuration; real tool execution additionally requires a live authorized inbound Nasiko flow.
+This requires existing nonempty state and the sole paid ledger, loads private connection settings without displaying them, rejects an occupied port, preserves the harness's 90-second demo timers and disables crash injection. It starts no demo or new workflow; native pending work resumes, subject to the existing budget and approvals. `-Local` on the separate Start script controls orchestration and does not itself disable a configured paid model. Normal referral waiting is 48 hours outside the demonstration configuration. The dashboard is `http://127.0.0.1:8010/v2`; API documentation is `/docs`.
 
-To reproduce the recovery scenarios, first stop the dashboard/other live worker under the same identity:
+The existing proof is complete; its resume command is retained for an explicitly needed continuation, not an instruction to rerun a successful paid demonstration. Once no competing worker exists:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/live_demo.py
-.\.venv\Scripts\python.exe scripts/live_timers.py
+.\.venv\Scripts\python.exe scripts/live_v2_demo.py `
+  --resume --data-dir .local/live-v2/milestone-a `
+  --output .local/live-v2/milestone-a/verification.json `
+  --port 8010 --max-output-tokens 1200 --keep-running
 ```
 
-Run the harnesses sequentially. Each owns its worker on port 8011 and creates ignored isolated data; it stops only its own processes. `--keep-running` leaves its last worker for inspection and therefore requires stopping that worker before another harness or dashboard starts. See [DEMO.md](DEMO.md).
+Do not run another harness while the current owner is still executing one. It records once-only crash markers after committed results; never retrofit/rearm a completed checkpoint to manufacture evidence. `--keep-running` leaves the final worker alive. Controlled exits require explicit demo/crash configuration and affect only that owned process.
 
-## Next implementation boundary
+## Preserved V1 proof and behavior
 
-The requested expanded flow has these exact future activity boundaries:
+| Scenario | Workflow | Observed result |
+| --- | --- | --- |
+| A: scarce slot | `cf-ed322ca9f4f6450f90f83e9a385ad62f` | Two prior applications, three competing starts, two held roles, one new sandbox receipt |
+| B: referral waiting restart | `cf-a72c1f013c314d1c802c664b07abc999` | PID `10520` → `10972`; same workflow resumed; assessment once |
+| C: crash after acceptance | `cf-0b3f3a0747124d358a5b0eb52b865018` | PID `10972` → `23124`; two submission executions, one independent receipt, reconciled |
+| Native timer expiry | `cf-97dfed97b77842f7ac10f84946d2bf08` | 20-second referral and follow-up timers expired; one receipt, no sends |
 
-1. Search opportunities.
-2. Retrieve individual job descriptions.
-3. Research company policies.
-4. Retrieve candidate evidence from Relate.
-5. OpenAI fit analysis.
-6. Generate strategy.
-7. Tailor LaTeX resume.
-8. Outreach generation.
-9. Gmail response processing.
+These completed checks remain separate from V2. Preserve [A/B/C](evidence/careerflow-live.json), [cloud histories](evidence/careerflow-cloud-history.json), [timer expiry](evidence/careerflow-timers.json), [verification](VERIFICATION.md) and existing screenshots. Browser QA covered discovery, approval, receipts, simulated interview response and cancelled follow-up. Generic quickstart IDs `crash-mxjfb7lcllew` and `crash-mxjfb7lcz6tn` are historical setup evidence, not CareerFlow runs.
 
-Provider calls, the model budget/cache and local Gmail authorization are prerequisites now available; the complete sequence is **not yet wired into the existing application workflow**. The current registered activities are `evaluate`, `prepare`, `waiting`, `referral_sent`, `referral_result`, `approval`, `submit`, `response` and `follow_up`. Keep their v1 history intact; introduce a new workflow version when adding the expanded sequence.
+V1 retains stable submission keys, independent receipts, transactional slot reservations, lookup-only uncertain-submission reconciliation, and explicit new `-review-N` IDs for reconsideration. Crash recovery retains its original ID. Do not rename/remove V1 definitions or history when extending V2.
 
-Remaining work includes evidence-preserving ingestion/tailoring of the private TeX resume, deliberate read-only Gmail search/message processing and normalized events, provider-backed durable activities with reusable results, and real Nasiko A2A hosting/routing/OTel verification if desired. A gateway call must preserve the current inbound authorized `traceparent`; do not fabricate one. Deterministic policy/approval guards must remain authoritative over model suggestions. Real ATS submission, outbound messages, repeated campaigns and production multi-user security remain outside the implemented scope.
-
-## Source map
+## Code map and remaining work
 
 | Files | Responsibility |
 | --- | --- |
-| `careerflow/core.py`, `storage.py` | Domain invariants, SQLite and independent sandbox portal |
-| `careerflow/workflows.py` | Real Dapr orchestration, external events and explicit local simulator |
-| `careerflow/memory.py`, `providers.py` | Relate projection, Greenhouse and reviewed policy research |
-| `careerflow/llm.py`, `llm_budget.py` | Structured model suggestions and persistent paid-request gate/cache |
-| `careerflow/retrieval.py` | Explicit Nasiko/direct Firecrawl retrieval |
-| `careerflow/gmail_readonly.py`, `integration_status.py` | Local OAuth/profile verification and safe capability status |
-| `careerflow/api.py`, `static/` | Dashboard and API |
-| `scripts/` | Setup, tests, recovery harnesses and integration probes |
+| `core.py`, `storage.py`, `workflows.py` | Preserved V1 domain, portal and Dapr/local orchestration |
+| `v2.py`, `v2_storage.py` | Profiles/jobs/artifacts, consent, constraints, approvals, manual history, mail dedupe/outbox |
+| `v2_workflows.py` | Reference-only versioned workflows and local replay runner |
+| `v2_discovery.py`, `v2_mail.py`, `gmail_readonly.py` | Public sources and bounded local mail parsing |
+| `llm.py`, `llm_budget.py` | Guarded providers, structured schemas, global budget/cache |
+| `memory.py`, `providers.py`, `retrieval.py` | Actual Relate and explicit read-only research |
+| `resume.py` | Local evidence ingestion, preserved template and rendering |
+| `nasiko_research.py`, `deploy/` | Sanitized hosted public-research boundary/package |
+| `v2_api.py`, `static/v2.*`, `api.py` | Product controls and local API |
+| `scripts/live_v2_demo.py` | Real owned-process recovery harness and safe report |
 
-Further context: [architecture](ARCHITECTURE.md), [integration status](INTEGRATION_STATUS.md), [sponsor details](SPONSORS.md), [verification](VERIFICATION.md), [source/license research](RESEARCH.md). Application code is original against documented SDKs; unlicensed starter implementation was not copied.
+Python modules above are under `careerflow/`. For continuation: inspect the published branch and current worker before making changes. The final code, evidence and handoff are on `codex/careerflow-v2`; the latest Git commit identifies the published increment. The complete regression, core publication/CI and additional public-source checks are finished. All four V2 recovery proofs should be preserved rather than rerun without need. Private model use still requires per-opportunity authorization. Real ATS automation, outbound communication and production multi-user security remain outside implemented scope.
+
+Further context: [V2 status](V2_STATUS.md), [integration status](INTEGRATION_STATUS.md), [architecture](ARCHITECTURE.md), [verification](VERIFICATION.md), [demo](DEMO.md), [sponsors](SPONSORS.md), [source/license research](RESEARCH.md). Retain historical public evidence files when adding reports.

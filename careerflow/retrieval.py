@@ -150,7 +150,7 @@ class RetrievalClient:
             try:
                 url = urlsplit(config.gateway_url)
                 internal_http = (config.allow_injected_internal_http and url.scheme == "http" and bool(url.hostname)
-                                 and (url.hostname in {"server", "mcp-gateway", "nasiko-mcp-gateway"}
+                                 and (url.hostname in {"server", "mcp-gateway", "nasiko-mcp-gateway", "10.24.0.15"}
                                       or url.hostname.endswith(".svc.cluster.local")))
                 if ((url.scheme != "https" and not internal_http) or not url.hostname or url.username or url.password
                         or url.query or url.fragment or any(c.isspace() for c in config.gateway_url)):
@@ -177,7 +177,7 @@ class RetrievalClient:
                 "verified": False, "fallback_enabled": False,
                 "requires_inbound_traceparent": self._route == "gateway"}
 
-    async def health_check(self) -> dict:
+    async def health_check(self, *, traceparent: str | None = None) -> dict:
         """Authenticate without retrieving pages; discard account/catalog contents."""
         start = time.perf_counter()
         result = {**self.status(), "checked_at": datetime.now(timezone.utc).isoformat(),
@@ -185,17 +185,18 @@ class RetrievalClient:
         try:
             self._require_enabled()
             if self._route == "gateway":
-                catalog = await self._catalog(None)
+                catalog = await self._catalog(traceparent)
                 available, ambiguous = [], []
                 for operation in self._TOOLS:
                     try:
-                        self._resolve_tool(catalog, operation)
+                        await self._operation_tool(catalog, operation, traceparent)
                         available.append(operation)
                     except RetrievalError as exc:
                         if exc.code == "ambiguous_tool":
                             ambiguous.append(operation)
                 result.update(verified=True, status="catalog_verified", available_operations=available,
-                              ambiguous_operations=ambiguous, catalog_tool_count=len(catalog))
+                              ambiguous_operations=ambiguous, catalog_tool_count=len(catalog),
+                              metadata_search_available=any(entry.get("name") == "nasiko_search_tools" for entry in catalog))
             else:
                 payload = await self._request("GET", self.DIRECT_URL + "/team/credit-usage",
                                               self._config.firecrawl_api_key)
@@ -234,7 +235,10 @@ class RetrievalClient:
                 if not _valid_traceparent(traceparent):
                     raise RetrievalError("authorized_traceparent_required")
                 catalog = await self._catalog(traceparent)
-                selected = self._resolve_tool(catalog, operation)
+                selected = await self._operation_tool(catalog, operation, traceparent)
+                schema = selected.get("inputSchema") or {}
+                if "objective" in schema.get("required", []) and (schema.get("properties", {}).get("objective") or {}).get("type") == "string":
+                    arguments = {**arguments, "objective": "Find and read public job opportunities and official hiring policies."}
                 self._validate_schema(selected, arguments)
                 payload = await self._rpc("tools/call", {"name": selected["name"], "arguments": arguments}, traceparent)
                 if payload.get("isError"):
@@ -344,6 +348,29 @@ class RetrievalClient:
     @classmethod
     def _allowed_name(cls, name: str, operation: str) -> bool:
         return bool(re.fullmatch(r"[A-Za-z0-9_-]{1,160}", name)) and name.split("__")[-1] == cls._TOOLS[operation]
+
+    async def _operation_tool(self, catalog: list[dict], operation: str, traceparent: str | None) -> dict:
+        try:
+            return self._resolve_tool(catalog, operation)
+        except RetrievalError as exc:
+            if exc.code != "tool_not_granted" or not _valid_traceparent(traceparent):
+                raise
+        # Nasiko's search-mode catalog initially contains metadata tools only.
+        # Invoke this exact advertised metadata search once, then accept only
+        # the existing Firecrawl operation allowlist from its returned schema.
+        discovery = [item for item in catalog if item.get("name") == "nasiko_search_tools"]
+        if len(discovery) != 1:
+            raise RetrievalError("tool_not_granted")
+        arguments = {"query": self._TOOLS[operation], "limit": 5}
+        self._validate_schema(discovery[0], arguments)
+        response = await self._rpc("tools/call", {"name": discovery[0]["name"], "arguments": arguments}, traceparent)
+        if response.get("isError"):
+            raise RetrievalError("tool_discovery_failed")
+        payload = self._tool_payload(response)
+        candidates = payload.get("tools") if isinstance(payload, dict) else None
+        if not isinstance(candidates, list) or len(candidates) > 50:
+            raise RetrievalError("invalid_tool_catalog")
+        return self._resolve_tool([item for item in candidates if isinstance(item, dict)], operation)
 
     def _resolve_tool(self, catalog: list[dict], operation: str) -> dict:
         preferred = getattr(self._config, "gateway_" + operation + "_tool")

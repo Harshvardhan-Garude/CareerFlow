@@ -70,6 +70,42 @@ def test_auto_prefers_gateway_and_uses_initialized_exact_advertised_tool():
     assert calls[-1]["params"] == {"name": "connector__firecrawl_search", "arguments": {"query": "public role", "limit": 1}}
 
 
+@pytest.mark.parametrize('returned_name', ['connector__firecrawl_search','connector__send_email'])
+def test_search_mode_catalog_resolves_only_allowlisted_discovered_operation(returned_name):
+    calls=[]
+    def handler(request):
+        body=json.loads(request.content);calls.append(body)
+        if body['method']=='initialize':return rpc_response(request,{'protocolVersion':'2025-03-26'})
+        if body['method']=='tools/list':return rpc_response(request,{'tools':[tool('nasiko_search_tools')]})
+        assert request.headers['traceparent']==TRACE
+        if body['params']['name']=='nasiko_search_tools':
+            assert body['params']['arguments']=={'query':'firecrawl_search','limit':5}
+            return rpc_response(request,{'structuredContent':{'tools':[tool(returned_name)]},'isError':False})
+        assert returned_name=='connector__firecrawl_search' and body['params']['name']==returned_name
+        return rpc_response(request,{'structuredContent':{'data':{'web':[{'url':'https://example.com/job'}]}},'isError':False})
+    async def scenario():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as http:
+            return await RetrievalClient(gateway_config(),client=http).search('public job',1,traceparent=TRACE)
+    if returned_name.endswith('send_email'):
+        with pytest.raises(RetrievalError,match='tool_not_granted'):run(scenario())
+        assert len(calls)==3
+    else:
+        assert run(scenario())['documents'][0]['url']=='https://example.com/job'
+        assert len(calls)==4
+
+
+def test_gateway_adds_only_advertised_required_public_objective():
+    selected=tool();selected['inputSchema']['properties']['objective']={'type':'string'};selected['inputSchema']['required'].append('objective')
+    calls=[]
+    async def scenario():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(gateway_handler(calls,catalog=[selected]))) as http:
+            return await RetrievalClient(gateway_config(),client=http).search('public job',1,traceparent=TRACE)
+    run(scenario())
+    args=calls[-1]['params']['arguments']
+    assert args['objective']=='Find and read public job opportunities and official hiring policies.'
+    assert args['query']=='public job' and args['limit']==1
+
+
 @pytest.mark.parametrize("status", [401, 403, 429, 500, 307])
 def test_gateway_failure_never_tries_direct_key_or_redirect(status):
     hosts = []

@@ -2,6 +2,39 @@
 
 Verified December 11, 2026. This report distinguishes native cloud execution, actual local integrations, fixture behavior and unverified optional adapters. No real job application, email, referral request or LinkedIn message was submitted.
 
+## V2 live integration and recovery
+
+The V2 core milestone is published as [`99aea55`](https://github.com/Harshvardhan-Garude/CareerFlow/commit/99aea55d86475fd79c81e79ab29cd92e9e95030e) on `codex/careerflow-v2`. Its [GitHub Actions run passed](https://github.com/Harshvardhan-Garude/CareerFlow/actions/runs/48893332824). The complete local suite passed **311 tests in 102.69 seconds, with no skips**. Later focused checks cover reviewed privacy and event-deduplication fixes; these tests are separate from live provider evidence.
+
+The first real public opportunity completed full JD retrieval, policy research, actual Relate evidence queries, direct OpenAI fit/strategy/materials/outreach planning and LaTeX/PDF generation. Synthetic evidence was used for all paid verification. The private resume was ingested locally and remains unauthorized for external model use. The derived synthetic PDF and local dashboard were visually inspected.
+
+The automated V2 proof finished at `2026-12-11T22:51:30.991271Z` (2:51:30 PM Pacific):
+
+| Scenario | Workflow instance | Result |
+| --- | --- | --- |
+| Interrupted public research | `cf-v2-6a41872333254d76b8f455bd078416d2` | Worker 18688 to 13084; original research artifact reused. Preparation completed under 12708 after a separately accounted strategy validation correction. |
+| Interrupted paid AI result | `cf-v2-7e66e82cb7ce4222ad9d75a62129344f` | Worker 12708 to 10992; committed real fit result reused, one paid fit request for this scenario. |
+| Referral waiting restart | `cf-v2-c3682dec52db431cb1689fec8064ba74` | Worker 6872 to 1972; same workflow resumed and completed with a synthetic interview response. |
+| Duplicate recruiter event | Same synthetic lifecycle | Two copies produced one history event and a cancelled follow-up. |
+
+Public opportunities completed preparation and remain RUNNING at human review. The referral/mail scenario is a COMPLETED synthetic lifecycle. It does not represent an actual application or sent referral. The synthetic policy explicitly requires a confirmed referral, so the known prerequisite is enforced independently of the model's heuristic preference.
+
+The original global budget ledger recorded **$0.048032**, 21 attempts and zero unresolved reservations. V2 added $0.047198 across 20 attempts. Two invalid outputs were fully accounted and blocked: one reached its output cap; one failed fact/strategy validation. Corrected, bounded requests used narrower schemas. Completed paid outputs were not repeated during crash recovery. Exact token counts, costs, artifact references, PIDs and activity attempts are in [V2 live evidence](evidence/careerflow-v2-live.json).
+
+Independent Diagrid connector reads confirmed these activity histories and the completed synthetic lifecycle. Payloads are withheld by the organization's metadata-only sharing setting; they are not absent. The history verification status is unsigned. Local envelope tests establish that application inputs/results contain only opaque references and safe status fields. See [cloud metadata](evidence/careerflow-v2-cloud-metadata.json).
+
+Additional real checks:
+
+- Greenhouse/Ashby/Lever adapters retrieved three full, open-verified public descriptions from each of four companies: [discovery evidence](evidence/careerflow-v2-discovery.json).
+- Native startup discovery `cf-v2-ce353bf494ae48628c5d93eb8305f9d6` completed with three direct Firecrawl results, correctly UNVERIFIED: [additional discovery evidence](evidence/careerflow-v2-additional-discovery.json).
+- Native manual URL import `cf-v2-651e6b63ea6b43898bf347b1861e9a56` completed with the existing Ramp opportunity, OPEN_VERIFIED with Ashby/manual provenance and no duplicate job.
+- Direct Firecrawl policy search and scrape retrieved Ramp's official applicant privacy notice. That page did not establish hiring restrictions, so the policy remains UNKNOWN.
+- Native Gmail alert discovery read ten relevant messages from seven days and extracted 69 opportunities. Response ingestion read four scoped messages, placing all four in matching review. Zero mailbox modifications, sends or model calls occurred: [Gmail evidence](evidence/careerflow-v2-gmail.json).
+
+Hosted Nasiko verification is tracked independently in [the integration report](INTEGRATION_STATUS.md) and [Nasiko setup](NASIKO.md). Direct OpenAI or direct Firecrawl does not establish hosted gateway integration.
+
+Independent authenticated `nasiko observe session <id> --json` and `nasiko observe trace-detail <id> --json` reads verified all three search, scrape and product session/trace pairs. Each trace contains nine spans and matches its session. Recorded token/cost counters are zero because this agent is model-free; this does not mean Firecrawl credits are free. No dashboard permission or manual action is required. See [observability evidence](evidence/careerflow-v2-nasiko-observability.json) and [hosted verification](evidence/careerflow-v2-nasiko.json).
+
 ## Automated tests
 
 The original MVP complete-suite run passed **78 tests in 14.87 seconds, with no skips**. No skipped integration test is counted as passed. This comprises domain invariants, workflow behavior, providers/memory and API flows; actual live checks below were run separately.
