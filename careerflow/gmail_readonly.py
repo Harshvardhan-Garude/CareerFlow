@@ -1,6 +1,6 @@
-"""Private desktop OAuth setup and a read-only Gmail connectivity probe.
+"""Private desktop OAuth setup, profile probe and explicitly scoped read access.
 
-No method lists or reads messages, creates drafts, changes labels, or sends mail.
+V2 can list/read bounded job-related messages; it never writes or sends mail.
 An OAuth client JSON identifies the app; only a separate authenticated user token
 can authorize its Gmail requests. A connected Codex Gmail plugin is independent.
 
@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -20,6 +21,7 @@ from urllib.parse import urlparse
 READONLY_SCOPE = "https://www.googleapis.com/auth/gmail.readonly"
 SCOPES = (READONLY_SCOPE,)
 PROFILE_URL = "https://gmail.googleapis.com/gmail/v1/users/me/profile"
+MESSAGES_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages"
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 AUTH_URIS = {"https://accounts.google.com/o/oauth2/auth", "https://accounts.google.com/o/oauth2/v2/auth"}
 
@@ -100,6 +102,7 @@ class GmailReadOnly:
             raise OAuthSetupError("TOKEN_MUST_STAY_IN_PRIVATE_DIRECTORY")
         if self.token_file.resolve() == self.client_file.resolve():
             raise OAuthSetupError("TOKEN_AND_CLIENT_FILES_MUST_DIFFER")
+        self._scoped_message_ids = {}
 
     def _token_document(self, client):
         token = _read_json(self.token_file)
@@ -239,3 +242,84 @@ class GmailReadOnly:
                 except Exception:
                     pass
         return result
+
+    def _message_session(self):
+        """Reuse the same validated OAuth token; never starts interactive consent."""
+        client = _client_configuration(self.client_file)
+        token = self._token_document(client)
+        sdk = _sdk()
+        credentials = sdk.Credentials.from_authorized_user_info(token, scopes=list(SCOPES))
+        if not credentials.valid:
+            if not credentials.refresh_token:
+                raise OAuthSetupError("USER_AUTHORIZATION_REQUIRED")
+            request = sdk.Request()
+            def bounded_request(*args, **kwargs):
+                kwargs.setdefault("timeout", 15)
+                return request(*args, **kwargs)
+            credentials.refresh(bounded_request)
+            self._save_token(credentials)
+        if _scope_set(getattr(credentials, "granted_scopes", None) or credentials.scopes) != set(SCOPES):
+            raise OAuthSetupError("EXACT_READONLY_SCOPE_REQUIRED")
+        return sdk.AuthorizedSession(credentials, max_refresh_attempts=0)
+
+    def _message_get(self, url, params):
+        session = None
+        try:
+            session = self._message_session()
+            response = session.get(url, params=params, timeout=20, allow_redirects=False)
+            if response.status_code != 200:
+                raise OAuthSetupError({401: "AUTHENTICATION_REJECTED", 403: "GMAIL_ACCESS_DENIED",
+                                       429: "GMAIL_RATE_LIMITED"}.get(response.status_code, "MAIL_READ_FAILED"))
+            document = response.json()
+            if not isinstance(document, dict):
+                raise OAuthSetupError("INVALID_MAIL_RESPONSE")
+            return document
+        except OAuthSetupError:
+            raise
+        except Exception:
+            raise OAuthSetupError("MAIL_READ_FAILED") from None
+        finally:
+            if session is not None:
+                try:
+                    session.close()
+                except Exception:
+                    pass
+
+    def search_messages(self, *, purpose, max_messages=10, days=7):
+        """One bounded page, fixed job-related query, no raw caller-supplied query.
+
+        Returned IDs authorize get_message only for this client/purpose. Callers
+        must keep message data local and supply the user-authorized purpose.
+        No pagination is followed automatically, so initial sampling stays bounded.
+        """
+        limits = {"linkedin_alerts": 10, "application_responses": 5}
+        if purpose not in limits:
+            raise OAuthSetupError("SCOPED_MAIL_PURPOSE_REQUIRED")
+        if (type(max_messages) is not int or not 1 <= max_messages <= limits[purpose]
+                or type(days) is not int or not 1 <= days <= 7):
+            raise OAuthSetupError("MAIL_SAMPLE_LIMIT_EXCEEDED")
+        criteria = ('from:(linkedin.com) {subject:"job alert" subject:"new jobs" subject:"jobs for you" '
+                    'subject:"hiring" subject:"recommended jobs"}' if purpose == "linkedin_alerts" else
+                    '{subject:"application" subject:"interview" subject:"referral" subject:"recruiter" '
+                    'subject:"offer of employment" subject:"thank you for applying"} -from:(linkedin.com)')
+        query = f"newer_than:{days}d -in:spam -in:trash {criteria}"
+        result = self._message_get(MESSAGES_URL, {"q": query, "maxResults": max_messages,
+                                   "includeSpamTrash": "false", "fields": "messages(id,threadId),nextPageToken,resultSizeEstimate"})
+        rows = result.get("messages", [])
+        if not isinstance(rows, list):
+            raise OAuthSetupError("INVALID_MAIL_RESPONSE")
+        messages = []
+        for row in rows[:max_messages]:
+            if not isinstance(row, dict) or not re.fullmatch(r"[A-Za-z0-9_-]{1,160}", str(row.get("id", ""))):
+                raise OAuthSetupError("INVALID_MAIL_RESPONSE")
+            messages.append({"id": row["id"], "threadId": row.get("threadId")})
+        self._scoped_message_ids[purpose] = {row["id"] for row in messages}
+        return {"messages": messages, "has_more": bool(result.get("nextPageToken")),
+                "purpose": purpose, "lookback_days": days, "limit": max_messages}
+
+    def get_message(self, message_id, *, purpose):
+        """Fetch a message from the immediately preceding scoped result; GET only."""
+        if message_id not in self._scoped_message_ids.get(purpose, set()):
+            raise OAuthSetupError("MESSAGE_NOT_IN_SCOPED_SEARCH")
+        return self._message_get(MESSAGES_URL + "/" + message_id,
+                                 {"format": "full", "fields": "id,threadId,internalDate,payload,historyId"})

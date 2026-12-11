@@ -31,7 +31,7 @@ PRICING_VERIFIED_AT = "2026-12-11"
 MAX_INPUT_BOUND = 16_000
 MAX_OUTPUT_CAP = 1_200
 DEFAULT_OUTPUT_CAP = 900
-OPERATIONS = frozenset({"fit", "strategy", "materials"})
+OPERATIONS = frozenset({"fit", "fit_v2", "strategy", "materials", "policy_extract", "outreach"})
 
 
 class ModelUnavailable(RuntimeError):
@@ -39,7 +39,9 @@ class ModelUnavailable(RuntimeError):
 
 
 class StructuredOutputError(RuntimeError):
-    pass
+    def __init__(self, message, *, code="EvidenceValidation"):
+        self.code = code
+        super().__init__(message)
 
 
 class ProviderOutcomeUnknown(RuntimeError):
@@ -85,7 +87,40 @@ class MaterialsResult(StrictModel):
     notes: list[str]
 
 
-SCHEMAS = {"fit": FitResult, "strategy": StrategyResult, "materials": MaterialsResult}
+class Qualification(StrictModel):
+    qualification: str
+    source_excerpt: str
+
+
+class CompleteFitResult(FitResult):
+    required_qualifications: list[Qualification]
+    preferred_qualifications: list[Qualification]
+
+
+class PolicyRule(StrictModel):
+    rule: Literal["application_limit", "window_days", "reapply_days"]
+    value: int = Field(ge=1, le=3650)
+    source_excerpt: str
+
+
+class PolicyExtraction(StrictModel):
+    rules: list[PolicyRule]
+    uncertainty: list[str]
+
+
+class OutreachPlan(StrictModel):
+    kind: Literal["referral", "recruiter", "hiring_manager", "founder", "followup", "reply"]
+    evidence_ids: list[str]
+    contact_id: str | None
+
+
+class OutreachResult(StrictModel):
+    drafts: list[OutreachPlan]
+    notes: list[str]
+
+
+SCHEMAS = {"fit": FitResult, "fit_v2": CompleteFitResult, "strategy": StrategyResult, "materials": MaterialsResult,
+           "policy_extract": PolicyExtraction, "outreach": OutreachResult}
 
 
 @dataclass(frozen=True)
@@ -248,7 +283,7 @@ class LLMService:
 
     def structured(self,operation,payload,schema=None,*,context_id=None):
         if operation not in OPERATIONS:
-            raise ValueError("Only fit, strategy and materials operations are permitted")
+            raise ValueError("Unknown structured CareerFlow operation")
         schema=schema or SCHEMAS[operation]
         if not isinstance(schema,type) or not issubclass(schema,BaseModel):
             raise ValueError("A Pydantic output model is required")
@@ -264,6 +299,16 @@ class LLMService:
                 "For strategy, never override deterministic ineligibility, unknown policy, incomplete history, quotas or approval. "
                 "For materials, select/reorder exact claim text from verified evidence without rewriting it. Generate unsent outreach only for a supplied verified contact; otherwise all outreach fields and contact_id must be null. "
                 "Keep explanations concise and return only the requested schema.")
+        if operation=="fit_v2":
+            system += (" Read and assess the COMPLETE job description, including qualifications not selected for display. "
+                       "Return at most 3 consequential required qualifications and 2 preferred qualifications, each exact source excerpt at most 120 characters. "
+                       "Return at most 2 required_matches and 1 preferred_match, each explanation at most 15 words; at most 3 missing_qualifications. "
+                       "Keep summary under 40 words. These are selected qualifications, not an exhaustive extraction; do not claim exhaustive coverage. "
+                       "Keep the entire JSON compact and comfortably under 900 tokens.")
+        elif operation=="policy_extract":
+            system += " Copy exact source excerpts for explicit numeric rules; uncertainty or silence is not a rule or unlimited permission."
+        elif operation=="outreach":
+            system += " Select evidence IDs and an optional verified contact ID for draft intents; the app renders factual text locally. Use null for unnamed recipients."
         request={"model":self.model,"messages":[{"role":"system","content":system},{"role":"user","content":_canonical_json(payload)}],
                  "response_format":{"type":"json_schema","json_schema":{"name":"careerflow_"+operation,"strict":True,"schema":schema.model_json_schema()}},
                  "max_completion_tokens":self.max_output_tokens,"reasoning_effort":"none","stream":False,"store":False,"service_tier":"default"}
@@ -312,17 +357,28 @@ class LLMService:
         if input_tokens>input_bound or output_tokens>self.max_output_tokens or microdollars(cost)>microdollars(reservation["reserved_usd"]):
             self.ledger.unknown(identity,"UsageExceededReservation",provider_request_id)
             raise ProviderOutcomeUnknown("Provider usage exceeded reviewed bounds; paid calls are blocked for reconciliation")
+        validation_error="IncompleteOutput"
         try:
             choices=_field(response,"choices",[])
             choice=choices[0] if choices else None
             message=_field(choice,"message")
-            if _field(choice,"finish_reason")!="stop" or _field(message,"refusal"):
+            if _field(choice,"finish_reason")=="length":
+                validation_error="OutputLength"
+                raise StructuredOutputError("Output length cap reached")
+            if _field(message,"refusal"):
+                validation_error="Refusal"
+                raise StructuredOutputError("Provider refusal")
+            if _field(choice,"finish_reason")!="stop":
                 raise StructuredOutputError("Incomplete or refused output")
+            validation_error="SchemaValidation"
             data=schema.model_validate_json(_field(message,"content",""),strict=True).model_dump(mode="json")
+            validation_error="EvidenceValidation"
             self._validate_facts(operation,data,payload)
-        except Exception:
+        except Exception as exc:
+            if isinstance(exc, StructuredOutputError) and exc.code in {"UnknownEvidence", "DeterministicConstraint"}:
+                validation_error = exc.code
             self.ledger.settle(identity,cost_usd=cost,input_tokens=input_tokens,output_tokens=output_tokens,
-                               provider_request_id=provider_request_id,invalid=True)
+                               provider_request_id=provider_request_id,invalid=True,error_type=validation_error)
             raise StructuredOutputError("Model output failed schema or evidence validation; its usage was accounted and the exact request will not be repeated") from None
         result={"data":data,"provider":self.provider,"model":self.model,"mode":"LIVE","cache_hit":False,
                 "request_id":identity,"provider_request_id":provider_request_id,
@@ -344,17 +400,35 @@ class LLMService:
     @staticmethod
     def _validate_facts(operation,data,payload):
         evidence={e["id"]:e for e in (payload.get("candidate") or {}).get("evidence",[]) if e.get("verified")}
-        if operation=="fit":
+        if operation in {"fit", "fit_v2"}:
             matches=data.get("required_matches",[])+data.get("preferred_matches",[])
             if any(item.get("evidence_id") not in evidence for item in matches):
-                raise StructuredOutputError("Fit references unknown evidence")
+                raise StructuredOutputError("Fit references unknown evidence", code="UnknownEvidence")
+            if operation=="fit_v2":
+                description=(payload.get("job") or {}).get("description", "")
+                for qualification in data["required_qualifications"]+data["preferred_qualifications"]:
+                    if not qualification["source_excerpt"].strip() or qualification["source_excerpt"] not in description:
+                        raise StructuredOutputError("Qualification excerpt is not in the complete job description")
+        if operation=="policy_extract":
+            source=payload.get("source_text", "")
+            for rule in data["rules"]:
+                excerpt=rule["source_excerpt"]
+                if not excerpt.strip() or excerpt not in source or str(rule["value"]) not in excerpt:
+                    raise StructuredOutputError("Policy extraction requires an exact numeric source excerpt")
+        if operation=="outreach":
+            contacts={c["id"] for c in payload.get("contacts",[]) if c.get("verified")}
+            for draft in data["drafts"]:
+                if any(identity not in evidence for identity in draft["evidence_ids"]):
+                    raise StructuredOutputError("Outreach references unknown evidence")
+                if draft["contact_id"] is not None and draft["contact_id"] not in contacts:
+                    raise StructuredOutputError("Outreach contact was not supplied and verified")
         if operation=="strategy":
             if any(identity not in evidence for identity in data.get("evidence_ids",[])):
-                raise StructuredOutputError("Strategy references unknown evidence")
+                raise StructuredOutputError("Strategy references unknown evidence", code="UnknownEvidence")
             evaluation=payload.get("deterministic_evaluation") or {}
             enforced=evaluation.get("strategy")
             if enforced in {"HOLD","SKIP","NEEDS_REVIEW"} and data.get("strategy")!=enforced:
-                raise StructuredOutputError("Model cannot override a deterministic hold, skip or review requirement")
+                raise StructuredOutputError("Model cannot override a deterministic hold, skip or review requirement", code="DeterministicConstraint")
         if operation=="materials":
             for claim in data.get("resume_claims",[]):
                 source=evidence.get(claim.get("evidence_id"))
@@ -372,14 +446,26 @@ class LLMService:
         from .core import match_candidate,canonical
         candidate,job=payload.get("candidate") or {},payload.get("job") or {}
         facts=[e for e in candidate.get("evidence",[]) if e.get("verified")]
-        if operation=="fit":
+        if operation=="policy_extract":
+            return {"rules":[],"uncertainty":["No model extraction performed in local mode; official source review is required."]}
+        if operation=="outreach":
+            contacts=[c for c in payload.get("contacts",[]) if c.get("verified")]
+            return {"drafts":[{"kind":kind,"evidence_ids":[e["id"] for e in facts[:2]],
+                              "contact_id":contacts[0]["id"] if contacts else None}
+                              for kind in ("referral","recruiter","hiring_manager","founder","followup","reply")],
+                    "notes":["Unsent drafts rendered from exact verified claims."]}
+        if operation in {"fit", "fit_v2"}:
             matching=match_candidate(candidate,job)
             def matches(skills):
                 return [{"requirement":skill,"evidence_id":next(e["id"] for e in facts if canonical(skill) in {canonical(s) for s in e.get("skills",[])}),
                          "explanation":"Supported by verified candidate evidence."} for skill in skills]
-            return {"score":matching["score"],"required_matches":matches(matching["required_matches"]),
+            result={"score":matching["score"],"required_matches":matches(matching["required_matches"]),
                     "preferred_matches":matches(matching["preferred_matches"]),"missing_qualifications":matching["missing_requirements"],
                     "seniority_alignment":matching["seniority_alignment"],"summary":" ".join(matching["reasons"])}
+            if operation=="fit_v2":
+                result.update(required_qualifications=[{"qualification":q,"source_excerpt":q} for q in job.get("requirements",[]) if q in job.get("description", "")],
+                              preferred_qualifications=[{"qualification":q,"source_excerpt":q} for q in job.get("preferred",[]) if q in job.get("description", "")])
+            return result
         evaluation=payload.get("deterministic_evaluation") or {}
         if operation=="strategy":
             return {"strategy":evaluation.get("strategy","NEEDS_REVIEW"),"explanation":" ".join(evaluation.get("reasons",["No verified deterministic decision was supplied."])),

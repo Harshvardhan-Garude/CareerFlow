@@ -48,7 +48,7 @@ class WorkflowEngine:
     allowed_events = ALLOWED_EVENTS
 
     def __init__(self, service, mode="diagrid", referral_seconds=172800,
-                 followup_seconds=604800, demo=False, data_dir=None):
+                 followup_seconds=604800, demo=False, data_dir=None, registration_callback=None):
         if mode not in {"diagrid", "local"}:
             raise ValueError("Workflow mode must be diagrid or local")
         if referral_seconds <= 0 or followup_seconds <= 0:
@@ -63,6 +63,7 @@ class WorkflowEngine:
         self.runtime = None
         self.client = None
         self.started = False
+        self.registration_callback = registration_callback
         self._lock = threading.RLock()
         root = Path(data_dir or getattr(service, "data_dir", ".local/data"))
         root.mkdir(parents=True, exist_ok=True)
@@ -115,6 +116,8 @@ class WorkflowEngine:
             if missing:
                 raise RuntimeError("DIAGRID mode requires: " + ", ".join(missing))
             self._configure_dapr()
+            if self.registration_callback:
+                self.registration_callback(self.runtime, self.client)
             self.runtime.start()
         self.started = True
         # Existing Diagrid instances resume from the engine without scheduling.

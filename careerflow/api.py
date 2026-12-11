@@ -1,4 +1,4 @@
-"""Loopback-only demonstration API. Application effects always target the sandbox."""
+"""Loopback dashboard for the V1 sandbox and private V2 manual application flow."""
 from contextlib import asynccontextmanager
 import asyncio
 import os
@@ -43,12 +43,35 @@ def create_app(settings: Settings | None = None):
         engine = WorkflowEngine(service, mode=cfg.workflow_mode,
                                 referral_seconds=cfg.referral_seconds,
                                 followup_seconds=cfg.followup_seconds, demo=cfg.demo)
+        from .v2 import V2Service
+        from .v2_storage import DEFAULT_DIRECTORY
+        from .v2_discovery import V2Discovery
+        from .v2_mail import V2Mail
+        from .nasiko_research import NasikoResearchClient
+        from .v2_workflows import V2WorkflowEngine
+        from .resume import ResumeManager
+        from .retrieval import RetrievalClient, RetrievalConfig
+        from dataclasses import replace
+        v2_dir = cfg.data_dir / "v2" if settings else Path(os.getenv("CAREERFLOW_V2_DATA_DIR", DEFAULT_DIRECTORY))
+        # Scheduled/local discovery has its own direct Firecrawl route. Gateway
+        # credentials belong to the hosted research agent's authorized session.
+        retrieval_cfg = RetrievalConfig.from_env()
+        retrieval_cfg = replace(retrieval_cfg, mode="direct" if retrieval_cfg.firecrawl_api_key else "disabled")
+        resume_manager = ResumeManager(private_root=v2_dir / "outputs")
+        v2 = V2Service(v2_dir, discovery=V2Discovery(v2_dir / "discovery", retrieval=RetrievalClient(retrieval_cfg), hosted_research=NasikoResearchClient()),
+                       mail=V2Mail(v2_dir / "mail"), memory_factory=lambda path: GraphMemory(path, mode=cfg.memory_mode),
+                       resume_renderer=resume_manager.render)
+        v2_engine = V2WorkflowEngine(v2, host_engine=engine, referral_seconds=cfg.referral_seconds,
+                                     followup_seconds=cfg.followup_seconds, demo=cfg.demo)
+        app.state.v2, app.state.v2_engine, app.state.resume_manager = v2, v2_engine, resume_manager
         app.state.cfg, app.state.service, app.state.engine, app.state.memory = cfg, service, engine, memory
         await asyncio.to_thread(engine.start_worker)
+        await asyncio.to_thread(v2_engine.start_worker)
         async def local_clock():
             while True:
                 try:
                     await asyncio.to_thread(engine.tick)
+                    await asyncio.to_thread(v2_engine.tick)
                 except Exception:
                     import logging
                     logging.getLogger("careerflow").exception("Local simulator tick failed")
@@ -64,9 +87,12 @@ def create_app(settings: Settings | None = None):
                 except asyncio.CancelledError:
                     pass
             await asyncio.to_thread(engine.stop_worker)
+            v2.close()
             memory.close()
 
-    app = FastAPI(title="CareerFlow sandbox", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="CareerFlow", version="0.2.0", lifespan=lifespan)
+    from .v2_api import router as v2_router
+    app.include_router(v2_router)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 
     @app.middleware("http")
@@ -216,6 +242,10 @@ def create_app(settings: Settings | None = None):
     @app.get("/", include_in_schema=False)
     def dashboard():
         return FileResponse(static / "index.html")
+
+    @app.get("/v2", include_in_schema=False)
+    def v2_dashboard():
+        return FileResponse(static / "v2.html")
 
     return app
 

@@ -1,0 +1,41 @@
+{
+  "name": "careerflow-research",
+  "description": "Model-free public job and hiring-policy research. Read-only Firecrawl search and scrape through the authorized Nasiko gateway. No candidate, resume, Gmail or application state.",
+  "version": "0.2.10",
+  "protocolVersion": "1.0",
+  "preferredTransport": "JSONRPC",
+  "url": "http://localhost:8000/jsonrpc",
+  "supportedInterfaces": [
+    {
+      "url": "http://localhost:8000/jsonrpc",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "public-career-research",
+      "name": "Public career research",
+      "description": "Send JSON with operation search/query/limit, scrape/url, or capabilities. Only public inputs; no private resume or mailbox content.",
+      "tags": [
+        "jobs",
+        "company-policy",
+        "research"
+      ],
+      "examples": [
+        "{\"operation\":\"search\",\"query\":\"site:example.com Example Domain\",\"limit\":1}"
+      ]
+    }
+  ]
+}

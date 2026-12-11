@@ -4,11 +4,21 @@
 
 CareerFlow is a durable job-search strategy agent built for Durable Agents Hack Day. It ranks opportunities against verified candidate evidence, checks company application rules and prior submissions, prepares grounded materials, waits for referrals and approval, and tracks the application through follow-up.
 
-The demonstrator uses **real Diagrid/Dapr workflows**, a LangGraph assessment graph and **real embedded Neo4j Relate**. Applications and messages are sandbox-only. A credential-free local simulator is available and visibly labeled.
+CareerFlow uses **real Diagrid/Dapr workflows**, a LangGraph assessment graph and **real embedded Neo4j Relate**. V2 connects public research, guarded OpenAI reasoning, local resume generation and read-only Gmail to durable activities. You review and submit real applications manually. The original sandbox demo and its recovery history remain available separately. A credential-free local simulator is visibly labeled.
+
+## Live V2 workspace
+
+Open [the V2 dashboard](http://127.0.0.1:8010/v2) after starting the app. It supports a recovered 30-company watchlist, Greenhouse/Ashby/Lever boards, bounded startup search, LinkedIn alerts through Gmail and manually supplied jobs. Employer confirmation is distinct from unverified alerts and search results.
+
+Each opportunity has separate durable activities for full-description retrieval, company policy research, Relate evidence, OpenAI fit/strategy, LaTeX/PDF preparation and outreach. Cloud workflow records contain opaque local artifact references, not candidate evidence or email contents. Human approval, manual submission confirmation, referral waiting and follow-ups remain durable.
+
+Private resume import stays local. Before using private evidence with OpenAI, review and authorize its exact minimized packet in the opportunity view. Public/synthetic verification needs no private-evidence authorization. No email sending, LinkedIn login automation or ATS submission is implemented.
+
+The first real V2 opportunity completed all seven preparation activities with `gpt-5.4-mini`, actual Relate reads and a compiled PDF. Unknown company policy correctly requires review. See [V2 status and live evidence](docs/V2_STATUS.md), [integration status](docs/INTEGRATION_STATUS.md) and [the handoff](docs/HANDOFF.md) for exact verification and remaining limits.
 
 ![Live dashboard with verified sandbox application history](docs/screenshots/tracker.jpg)
 
-## What works
+## Preserved V1 sandbox demonstration
 
 - Synthetic candidate onboarding with editable structured facts, stable evidence IDs and a master resume.
 - Reproducible fixture discovery and read-only live Greenhouse job-board discovery with full descriptions.
@@ -106,13 +116,13 @@ flowchart LR
 
 SQLite is the source of truth for transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).
 
-Optional OpenAI, Nasiko and offline model providers now use validated JSON, a persistent $2.50 operational/$3 hard spending limit and restart-safe result caching. Direct OpenAI and Firecrawl were verified independently with synthetic/public inputs; the OpenAI check cost an estimated $0.000834. CareerFlow's own Gmail OAuth connection passed a profile-only check with exactly `gmail.readonly` access. Mailbox processing remains future work. The normal application lifecycle remains deterministic. Nasiko hosting/gateway configuration remains pending. See the [integration status report](docs/INTEGRATION_STATUS.md). No hosted Nasiko tracing is claimed.
+OpenAI, Nasiko-router and offline provider configurations remain separate. Model calls use validated JSON, a persistent $2.50 operational/$3 hard ceiling and result caching. V2 uses direct OpenAI for reasoning and direct Firecrawl for independent discovery. CareerFlow's own `gmail.readonly` authorization supports bounded local alert/response ingestion. Hosted Nasiko research has its own sanitized model-free package and independent verification; direct OpenAI never counts as Nasiko integration. See the [integration status report](docs/INTEGRATION_STATUS.md).
 
 ## Data, attribution and limits
 
 Only synthetic candidate facts, contacts and job fixtures are public. `.env`, `.local`, private resumes, credentials, databases and logs are excluded from Git. This is a loopback, single-candidate hackathon app, not a production multi-user deployment. A future real ATS or outbound messaging integration would require explicit approval and authorized APIs; none is implemented here.
 
-Resume tailoring selects and reorders exact verified evidence; it does not generate new accomplishments. Manual edits are labeled user-provided and require renewed approval. Company policy research supports one reviewed live source today; other companies remain unknown unless explicitly supplied as fixture policy. A live opening is not proof that its company policy has been verified.
+Resume tailoring selects exact verified evidence; it does not generate new accomplishments. Review edits invalidate approval. V2 preserves the private master template and compiles derived files with Tectonic's untrusted mode when available. Google has a reviewed policy source; bounded research for other companies remains UNKNOWN unless its evidence establishes a rule. Model suggestions cannot create verified restrictions. A live opening is not proof of a verified company policy.
 
 The preferred [Nasiko/LangGraph starter](https://github.com/nasiko-ankit/brief-graph-diagrid) and [official Diagrid quickstart](https://github.com/diagridio/catalyst-quickstarts) were inspected and run unchanged before product work. CareerFlow’s application code is newly implemented against the documented SDKs; no unlicensed starter implementation was copied. Dependency licensing, source revisions and attribution are recorded in [RESEARCH.md](docs/RESEARCH.md). The Diagrid package has its own BUSL-based terms; Relate is Apache-2.0.
 

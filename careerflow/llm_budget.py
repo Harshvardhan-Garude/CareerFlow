@@ -178,7 +178,9 @@ class BudgetLedger:
             db.execute("UPDATE requests SET state='UNKNOWN',error_type=?,provider_request_id=COALESCE(?,provider_request_id) WHERE id=? AND state IN ('RESERVED','UNKNOWN')",
                        (safe_type,provider_request_id,request_id))
 
-    def settle(self, request_id, *, cost_usd, input_tokens, output_tokens, provider_request_id=None, result=None, invalid=False):
+    def settle(self, request_id, *, cost_usd, input_tokens, output_tokens, provider_request_id=None, result=None, invalid=False, error_type=None):
+        if error_type not in {None, "OutputLength", "Refusal", "IncompleteOutput", "SchemaValidation", "EvidenceValidation", "UnknownEvidence", "DeterministicConstraint"}:
+            raise ValueError("Validation diagnostics must use a fixed content-free error code")
         cost = microdollars(cost_usd)
         with self._db() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -192,8 +194,8 @@ class BudgetLedger:
             if min(input_tokens,output_tokens) < 0:
                 raise ValueError("Token usage cannot be negative")
             state = "INVALID" if invalid else "SETTLED"
-            db.execute("""UPDATE requests SET state=?,accounted=?,input_tokens=?,output_tokens=?,provider_request_id=?,settled_at=? WHERE id=?""",
-                       (state,cost,input_tokens,output_tokens,provider_request_id,stamp(),request_id))
+            db.execute("""UPDATE requests SET state=?,accounted=?,input_tokens=?,output_tokens=?,provider_request_id=?,settled_at=?,error_type=? WHERE id=?""",
+                       (state,cost,input_tokens,output_tokens,provider_request_id,stamp(),error_type if invalid else None,request_id))
             if result is not None and not invalid:
                 db.execute("INSERT INTO result_cache VALUES(?,?,?)", (row["cache_key"],request_id,json.dumps(result,sort_keys=True,separators=(",",":"))))
 

@@ -19,7 +19,7 @@ import math
 import os
 import re
 import time
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 from uuid import uuid4
 
 import httpx
@@ -46,6 +46,9 @@ class RetrievalConfig:
     # An exact, advertised namespaced tool can resolve duplicate connectors.
     gateway_search_tool: str = ""
     gateway_scrape_tool: str = ""
+    # Nasiko injects a private service endpoint inside its own cluster. This
+    # opt-in is never loaded from local environment configuration.
+    allow_injected_internal_http: bool = False
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> "RetrievalConfig":
@@ -63,6 +66,9 @@ class RetrievalConfig:
             gateway_search_tool=values.get("CAREERFLOW_MCP_SEARCH_TOOL", "").strip(),
             gateway_scrape_tool=values.get("CAREERFLOW_MCP_SCRAPE_TOOL", "").strip(),
         )
+
+
+PUBLIC_JOB_QUERY_KEYS = frozenset({"gh_jid", "jobid", "job_id", "job", "jid", "id", "requisitionid", "requisition_id", "reqid", "req_id", "positionid", "position_id", "vacancyid", "vacancy_id", "currentjobid", "lang", "hl", "locale"})
 
 
 def _public_url(value: str) -> str:
@@ -83,7 +89,9 @@ def _public_url(value: str) -> str:
         _ = parsed.port
     except (TypeError, ValueError):
         raise RetrievalError("invalid_public_url") from None
-    return value
+    query = [(key, item) for key, item in parse_qsl(parsed.query, keep_blank_values=False)
+             if key.casefold() in PUBLIC_JOB_QUERY_KEYS and re.fullmatch(r"[A-Za-z0-9_.-]{1,160}", item)]
+    return urlunsplit((parsed.scheme, parsed.netloc, parsed.path, urlencode(query), ""))
 
 
 def _valid_traceparent(value: str | None) -> bool:
@@ -141,7 +149,10 @@ class RetrievalClient:
                 raise RetrievalError("incomplete_gateway_configuration")
             try:
                 url = urlsplit(config.gateway_url)
-                if (url.scheme != "https" or not url.hostname or url.username or url.password
+                internal_http = (config.allow_injected_internal_http and url.scheme == "http" and bool(url.hostname)
+                                 and (url.hostname in {"server", "mcp-gateway", "nasiko-mcp-gateway"}
+                                      or url.hostname.endswith(".svc.cluster.local")))
+                if ((url.scheme != "https" and not internal_http) or not url.hostname or url.username or url.password
                         or url.query or url.fragment or any(c.isspace() for c in config.gateway_url)):
                     raise ValueError
                 _ = url.port
@@ -395,7 +406,7 @@ class RetrievalClient:
             source = row.get("url") or metadata.get("sourceURL") or (arguments.get("url") if operation == "scrape" else None)
             if not isinstance(source, str):
                 raise RetrievalError("missing_source_url")
-            _public_url(source)
+            source = _public_url(source)
             documents.append({"url": source, "title": row.get("title") or metadata.get("title"),
                               "description": row.get("description") or metadata.get("description"),
                               "markdown": row.get("markdown") if isinstance(row.get("markdown"), str) else None})
