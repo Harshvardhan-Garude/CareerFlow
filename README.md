@@ -1,0 +1,119 @@
+# CareerFlow
+
+**Choose the right job, the right order, and the right moment—and keep the search moving after a worker crashes.**
+
+CareerFlow is a durable job-search strategy agent built for Durable Agents Hack Day. It ranks opportunities against verified candidate evidence, checks company application rules and prior submissions, prepares grounded materials, waits for referrals and approval, and tracks the application through follow-up.
+
+The demonstrator uses **real Diagrid/Dapr workflows**, a LangGraph assessment graph and **real embedded Neo4j Relate**. Applications and messages are sandbox-only. A credential-free local simulator is available and visibly labeled.
+
+![Live dashboard with verified sandbox application history](docs/screenshots/tracker.jpg)
+
+## What works
+
+- Synthetic candidate onboarding with editable structured facts, stable evidence IDs and a master resume.
+- Reproducible fixture discovery and read-only live Greenhouse job-board discovery with full descriptions.
+- Explainable required/preferred skill matches, evidence references, seniority gaps and ranked opportunities. Scores are heuristics, not hiring probabilities.
+- Company-policy evidence with source, checked date, verification status and explicit unknowns. Google’s official policy can be verified on demand.
+- APPLY_FIRST, REFERRAL_FIRST, HOLD, SKIP and NEEDS_REVIEW decisions. Competing roles are ranked before allocating scarce application slots.
+- Transactional rolling-window limits, reapplication cooldowns, complete-history checks and concurrent slot reservations.
+- Evidence-grounded Markdown resumes, known-contact outreach drafts and version-bound human approval. Editing the profile or draft invalidates approval.
+- Real durable referral waits, approval events, activity retries, submission reconciliation and follow-up scheduling.
+- Persistent tracker, normalized sandbox/manual recruiter responses, interview/rejection/offer updates and follow-up cancellation.
+- Dashboard showing policies, drafts, next actions, activity attempts, worker PIDs, workflow IDs and sandbox receipts.
+- Material regeneration, explicit reconsideration after corrected facts, and lookup-only uncertain-submission reconciliation.
+
+## Run locally
+
+Prerequisites: Python **3.11–3.13**. Verified on Windows with Python 3.12.14. The setup script installs the locked dependencies into a project-local `.venv`; no Node build is needed.
+
+```powershell
+git clone https://github.com/Harshvardhan-Garude/CareerFlow.git
+cd CareerFlow
+.\scripts\Setup.ps1
+.\scripts\Start.ps1 -Local -Demo
+```
+
+Open [CareerFlow](http://127.0.0.1:8010). API reference: [interactive docs](http://127.0.0.1:8010/docs).
+
+This command selects the persisted **LOCAL simulator** and real local Relate memory. The UI shows accelerated referral and follow-up timers. Click **Discover fixture jobs**, open an opportunity, and **Start workflow**. For Seedling AI, review the materials and approve the sandbox application. For Relay Labs, first confirm the referral request was sent, then simulate a referral or let the timer expire. No message is actually sent.
+
+On other platforms with `uv` installed:
+
+```bash
+uv sync --locked
+CAREERFLOW_WORKFLOW_MODE=local CAREERFLOW_DEMO=true \
+CAREERFLOW_REFERRAL_SECONDS=20 CAREERFLOW_FOLLOWUP_SECONDS=60 \
+uv run uvicorn careerflow.api:app --host 127.0.0.1 --port 8010
+```
+
+## Use real Diagrid durability
+
+Copy `.env.example` to a private `.env` if one does not already exist. Supply the existing Diagrid identity’s connection values: `DAPR_API_TOKEN`, `DAPR_HTTP_ENDPOINT`, `DAPR_GRPC_ENDPOINT`, and `DAPR_APP_ID`. The verified setup used project `default` and identity `durable-agent`.
+
+```powershell
+$env:CAREERFLOW_WORKFLOW_MODE = 'diagrid'
+.\scripts\Start.ps1 -Demo
+```
+
+Only one worker may run under this identity at a time. Stop a previous sample or CareerFlow worker that you own before switching. Keep the same identity and data directory across a recovery restart. Do not use Uvicorn `--reload` or multiple workers for the demo.
+
+Normal defaults are a 48-hour referral wait and a seven-day follow-up wait. `-Demo` uses 20 seconds and 60 seconds unless explicitly configured. Missing selected Diagrid credentials cause an error; they never silently select the simulator.
+
+## Verified recovery demonstration
+
+The CareerFlow-specific live run completed on December 11, 2026:
+
+| Scenario | Observed result |
+| --- | --- |
+| A — Two of three company slots already used | Three workflows started concurrently; the strongest role used one remaining slot, the other roles were held, and repeat actions produced one new receipt |
+| B — Restart during referral waiting | Worker PID changed from `10520` to `10972`; the same workflow resumed and assessment executed once |
+| C — Crash after portal acceptance | Worker killed itself after acceptance; replacement PID `23124` retried submission, recovered the existing receipt and left exactly **one** sandbox submission |
+
+The native workflow histories, IDs, activity attempts and receipts are summarized in [verification](docs/VERIFICATION.md). These are CareerFlow runs, separate from the earlier generic quickstart proof.
+
+To reproduce, stop any other worker using the same Diagrid identity, then run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/live_demo.py
+```
+
+The script creates isolated synthetic data, owns its worker processes on port 8011, restarts them for the two failure scenarios, and writes evidence under ignored `.local/live-demo/`. It stops its own worker on completion. It does not stop unrelated applications. Use `--keep-running` only if you want its final worker left running. See the [three-minute demo script](docs/DEMO.md).
+
+## Tests
+
+```powershell
+.\scripts\Test.ps1
+# Or:
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+**78 tests passed with no skips.** Tests cover policy boundaries, cooldowns, unknowns, job deduplication, concurrent reservations, evidence validation, approval invalidation, duplicate submission, receipt reconciliation, referral timing, persistent state and recruiter-response cancellation. Native Relate tests use the actual embedded engine. Mocked provider tests and the LOCAL workflow simulator are distinguished from the separately executed real Diagrid runs, including native timer expiry. Exact results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+## Architecture and sponsor roles
+
+```mermaid
+flowchart LR
+    UI[Dashboard / FastAPI] --> D[Domain guards and SQLite]
+    UI --> WF[Diagrid / Dapr workflow]
+    WF --> A[Activities]
+    A --> LG[LangGraph assessment]
+    A --> D
+    D --> G[Neo4j Relate projection]
+    A --> P[Independent sandbox portal]
+    UI --> R[Greenhouse / official policy sources]
+    WF --> T[Durable timers and approval events]
+```
+
+SQLite is the source of truth for money-free transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).
+
+Nasiko-compatible router and read-only MCP gateway adapters are included, but they are **not wired into the normal assessment flow or verified against a hosted Nasiko deployment**. Current reasoning is local and deterministic; model calls are zero and token usage is unavailable. No hosted Nasiko tracing is claimed.
+
+## Data, attribution and limits
+
+Only synthetic candidate facts, contacts and job fixtures are public. `.env`, `.local`, private resumes, credentials, databases and logs are excluded from Git. This is a loopback, single-candidate hackathon app, not a production multi-user deployment. A future real ATS or outbound messaging integration would require explicit approval and authorized APIs; none is implemented here.
+
+Resume tailoring selects and reorders exact verified evidence; it does not generate new accomplishments. Manual edits are labeled user-provided and require renewed approval. Company policy research supports one reviewed live source today; other companies remain unknown unless explicitly supplied as fixture policy. A live opening is not proof that its company policy has been verified.
+
+The preferred [Nasiko/LangGraph starter](https://github.com/nasiko-ankit/brief-graph-diagrid) and [official Diagrid quickstart](https://github.com/diagridio/catalyst-quickstarts) were inspected and run unchanged before product work. CareerFlow’s application code is newly implemented against the documented SDKs; no unlicensed starter implementation was copied. Dependency licensing, source revisions and attribution are recorded in [RESEARCH.md](docs/RESEARCH.md). The Diagrid package has its own BUSL-based terms; Relate is Apache-2.0.
+
+See [the current handoff](docs/HANDOFF.md) for implemented scope and remaining work.

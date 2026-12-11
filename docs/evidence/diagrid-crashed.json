@@ -1,0 +1,194 @@
+{
+  "consoleUrl": "https://catalyst.diagrid.io/workflows/durable-agent/crash-mxjfb7lcz6tn?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+  "getWorkflowExecution": {
+    "details": {
+      "execution": {
+        "appId": "durable-agent",
+        "conditions": {
+          "waitingExternalEvent": false
+        },
+        "createdAt": "2026-12-11T20:24:35.093465755Z",
+        "executionTimeMs": 18339,
+        "input": {
+          "reason": "data_sharing_level_metadata",
+          "withheld": true
+        },
+        "name": "dapr.langgraph.SchedulePlanner.workflow",
+        "previousStatus": "",
+        "startAt": "2026-12-11T20:24:35.099639157Z",
+        "status": "running",
+        "workflowId": "crash-mxjfb7lcz6tn"
+      },
+      "history": [
+        {
+          "date": "2026-12-11T20:24:35.584842734Z",
+          "eventId": "2",
+          "eventType": "TaskScheduled",
+          "input": {
+            "reason": "data_sharing_level_metadata",
+            "withheld": true
+          },
+          "metadata": {
+            "name": "execute_node_activity",
+            "task_execution_id": "d6e0835e-10db-58ad-97e7-8e7d64f157d8",
+            "task_scheduled_id": "2"
+          }
+        },
+        {
+          "date": "2026-12-11T20:24:35.424191782Z",
+          "eventId": "",
+          "eventType": "TaskCompleted",
+          "metadata": {
+            "name": "execute_node_activity",
+            "task_execution_id": "b5a19ac7-b7f4-5b0b-8ba8-99801f684b6b",
+            "task_scheduled_id": "1"
+          },
+          "output": {
+            "reason": "data_sharing_level_metadata",
+            "withheld": true
+          }
+        },
+        {
+          "date": "2026-12-11T20:24:35.259599178Z",
+          "eventId": "1",
+          "eventType": "TaskScheduled",
+          "input": {
+            "reason": "data_sharing_level_metadata",
+            "withheld": true
+          },
+          "metadata": {
+            "name": "execute_node_activity",
+            "task_execution_id": "b5a19ac7-b7f4-5b0b-8ba8-99801f684b6b",
+            "task_scheduled_id": "1"
+          }
+        },
+        {
+          "date": "2026-12-11T20:24:35.093465755Z",
+          "eventId": "",
+          "eventType": "ExecutionStarted",
+          "metadata": {
+            "name": "dapr.langgraph.SchedulePlanner.workflow",
+            "workflow_instance_id": "crash-mxjfb7lcz6tn"
+          }
+        }
+      ],
+      "verification": {
+        "eventCount": 6,
+        "status": "unsigned"
+      }
+    }
+  },
+  "getWorkflowExecutionGraph": {
+    "app_id": "durable-agent",
+    "edges": [
+      {
+        "id": "start:start-event:activity_execute_node_activity_1",
+        "metadata": {
+          "navigated": true
+        },
+        "source": "start:start",
+        "target": "event:activity_execute_node_activity_1"
+      },
+      {
+        "id": "event:activity_execute_node_activity_1-event:activity_execute_node_activity_2",
+        "metadata": {
+          "navigated": true
+        },
+        "source": "event:activity_execute_node_activity_1",
+        "target": "event:activity_execute_node_activity_2"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "start:start",
+        "metadata": {
+          "kind": "start",
+          "name": "start",
+          "navigated": true,
+          "start_event": {
+            "date": {
+              "nanos": 93465755,
+              "seconds": 1797020675
+            },
+            "event_type": "ExecutionStarted",
+            "input": {
+              "reason": "data_sharing_level_metadata",
+              "withheld": true
+            },
+            "metadata": {
+              "name": "dapr.langgraph.SchedulePlanner.workflow",
+              "workflow_instance_id": "crash-mxjfb7lcz6tn"
+            }
+          }
+        }
+      },
+      {
+        "id": "event:activity_execute_node_activity_1",
+        "metadata": {
+          "complete_event": {
+            "date": {
+              "nanos": 424191782,
+              "seconds": 1797020675
+            },
+            "event_type": "TaskCompleted",
+            "metadata": {
+              "name": "execute_node_activity",
+              "task_execution_id": "b5a19ac7-b7f4-5b0b-8ba8-99801f684b6b",
+              "task_scheduled_id": "1"
+            },
+            "output": {
+              "reason": "data_sharing_level_metadata",
+              "withheld": true
+            }
+          },
+          "kind": "activity",
+          "name": "execute_node_activity",
+          "navigated": true,
+          "start_event": {
+            "date": {
+              "nanos": 259599178,
+              "seconds": 1797020675
+            },
+            "event_id": "1",
+            "event_type": "TaskScheduled",
+            "input": {
+              "reason": "data_sharing_level_metadata",
+              "withheld": true
+            },
+            "metadata": {
+              "name": "execute_node_activity",
+              "task_execution_id": "b5a19ac7-b7f4-5b0b-8ba8-99801f684b6b",
+              "task_scheduled_id": "1"
+            }
+          }
+        }
+      },
+      {
+        "id": "event:activity_execute_node_activity_2",
+        "metadata": {
+          "kind": "activity",
+          "name": "execute_node_activity",
+          "navigated": true,
+          "start_event": {
+            "date": {
+              "nanos": 584842734,
+              "seconds": 1797020675
+            },
+            "event_id": "2",
+            "event_type": "TaskScheduled",
+            "input": {
+              "reason": "data_sharing_level_metadata",
+              "withheld": true
+            },
+            "metadata": {
+              "name": "execute_node_activity",
+              "task_execution_id": "d6e0835e-10db-58ad-97e7-8e7d64f157d8",
+              "task_scheduled_id": "2"
+            }
+          }
+        }
+      }
+    ],
+    "workflow_name": "dapr.langgraph.SchedulePlanner.workflow"
+  }
+}

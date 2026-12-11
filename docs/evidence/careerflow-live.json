@@ -1,0 +1,1724 @@
+{
+  "started_at": "2026-12-11T20:46:56.890273+00:00",
+  "provider": "LIVE_DIAGRID",
+  "effects": "SANDBOX",
+  "candidate_and_jobs": "FIXTURE",
+  "model_calls": 0,
+  "model_tokens": null,
+  "requests": [
+    {
+      "at": "2026-12-11T20:47:03.355571+00:00",
+      "method": "POST",
+      "path": "/api/discover",
+      "status": 200,
+      "duration_ms": 108.39
+    },
+    {
+      "at": "2026-12-11T20:47:03.466114+00:00",
+      "method": "POST",
+      "path": "/api/jobs/google-ml/start",
+      "status": 200,
+      "duration_ms": 640.32
+    },
+    {
+      "at": "2026-12-11T20:47:03.466114+00:00",
+      "method": "POST",
+      "path": "/api/jobs/google-backend/start",
+      "status": 200,
+      "duration_ms": 3297.3
+    },
+    {
+      "at": "2026-12-11T20:47:03.467125+00:00",
+      "method": "POST",
+      "path": "/api/jobs/google-platform/start",
+      "status": 200,
+      "duration_ms": 3844.01
+    },
+    {
+      "at": "2026-12-11T20:47:07.310664+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f",
+      "status": 200,
+      "duration_ms": 45.07
+    },
+    {
+      "at": "2026-12-11T20:47:07.356171+00:00",
+      "method": "GET",
+      "path": "/api/applications/1cc0d8b73a614b1da1b4935f7fdefd87",
+      "status": 200,
+      "duration_ms": 51.72
+    },
+    {
+      "at": "2026-12-11T20:47:07.407832+00:00",
+      "method": "GET",
+      "path": "/api/applications/385e4f326a674a44a223c7dddb0132ab",
+      "status": 200,
+      "duration_ms": 37.94
+    },
+    {
+      "at": "2026-12-11T20:47:07.446009+00:00",
+      "method": "POST",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f/events",
+      "status": 200,
+      "duration_ms": 227.42
+    },
+    {
+      "at": "2026-12-11T20:47:07.672848+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f",
+      "status": 200,
+      "duration_ms": 37.39
+    },
+    {
+      "at": "2026-12-11T20:47:08.311856+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f",
+      "status": 200,
+      "duration_ms": 28.54
+    },
+    {
+      "at": "2026-12-11T20:47:08.941009+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f",
+      "status": 200,
+      "duration_ms": 55.3
+    },
+    {
+      "at": "2026-12-11T20:47:08.999853+00:00",
+      "method": "POST",
+      "path": "/api/jobs/google-backend/start",
+      "status": 200,
+      "duration_ms": 57.69
+    },
+    {
+      "at": "2026-12-11T20:47:09.056021+00:00",
+      "method": "POST",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f/events",
+      "status": 200,
+      "duration_ms": 328.19
+    },
+    {
+      "at": "2026-12-11T20:47:09.386760+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f",
+      "status": 200,
+      "duration_ms": 49.18
+    },
+    {
+      "at": "2026-12-11T20:47:09.435498+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f/timeline",
+      "status": 200,
+      "duration_ms": 225.89
+    },
+    {
+      "at": "2026-12-11T20:47:10.162113+00:00",
+      "method": "GET",
+      "path": "/api/applications/ed322ca9f4f6450f90f83e9a385ad62f/timeline",
+      "status": 200,
+      "duration_ms": 227.2
+    },
+    {
+      "at": "2026-12-11T20:47:10.390286+00:00",
+      "method": "POST",
+      "path": "/api/jobs/relay-backend/start",
+      "status": 200,
+      "duration_ms": 647.92
+    },
+    {
+      "at": "2026-12-11T20:47:11.038716+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 39.37
+    },
+    {
+      "at": "2026-12-11T20:47:11.678436+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 31.06
+    },
+    {
+      "at": "2026-12-11T20:47:11.708773+00:00",
+      "method": "POST",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999/events",
+      "status": 200,
+      "duration_ms": 224.03
+    },
+    {
+      "at": "2026-12-11T20:47:11.922151+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 22.44
+    },
+    {
+      "at": "2026-12-11T20:47:12.556267+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 27.76
+    },
+    {
+      "at": "2026-12-11T20:47:21.802172+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 30.61
+    },
+    {
+      "at": "2026-12-11T20:47:21.835444+00:00",
+      "method": "POST",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999/events",
+      "status": 200,
+      "duration_ms": 222.44
+    },
+    {
+      "at": "2026-12-11T20:47:22.052082+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 39.06
+    },
+    {
+      "at": "2026-12-11T20:47:22.704884+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 41.42
+    },
+    {
+      "at": "2026-12-11T20:47:22.746177+00:00",
+      "method": "POST",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999/events",
+      "status": 200,
+      "duration_ms": 310.67
+    },
+    {
+      "at": "2026-12-11T20:47:23.056607+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 46.0
+    },
+    {
+      "at": "2026-12-11T20:47:23.703566+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 58.6
+    },
+    {
+      "at": "2026-12-11T20:47:23.760534+00:00",
+      "method": "POST",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999/events",
+      "status": 200,
+      "duration_ms": 318.45
+    },
+    {
+      "at": "2026-12-11T20:47:24.080580+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999",
+      "status": 200,
+      "duration_ms": 42.17
+    },
+    {
+      "at": "2026-12-11T20:47:24.118115+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999/timeline",
+      "status": 200,
+      "duration_ms": 200.53
+    },
+    {
+      "at": "2026-12-11T20:47:24.823691+00:00",
+      "method": "GET",
+      "path": "/api/applications/a72c1f013c314d1c802c664b07abc999/timeline",
+      "status": 200,
+      "duration_ms": 198.56
+    },
+    {
+      "at": "2026-12-11T20:47:25.020962+00:00",
+      "method": "POST",
+      "path": "/api/jobs/seedling-api/start",
+      "status": 200,
+      "duration_ms": 641.61
+    },
+    {
+      "at": "2026-12-11T20:47:25.667035+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 35.91
+    },
+    {
+      "at": "2026-12-11T20:47:26.303963+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 68.9
+    },
+    {
+      "at": "2026-12-11T20:47:26.973326+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 47.65
+    },
+    {
+      "at": "2026-12-11T20:47:27.621389+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 108.34
+    },
+    {
+      "at": "2026-12-11T20:47:28.330364+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 31.87
+    },
+    {
+      "at": "2026-12-11T20:47:28.962686+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 39.5
+    },
+    {
+      "at": "2026-12-11T20:47:29.001563+00:00",
+      "method": "POST",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018/arm-crash",
+      "status": 200,
+      "duration_ms": 47.38
+    },
+    {
+      "at": "2026-12-11T20:47:29.049111+00:00",
+      "method": "POST",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018/events",
+      "status": 200,
+      "duration_ms": 239.57
+    },
+    {
+      "at": "2026-12-11T20:47:39.012771+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 48.26
+    },
+    {
+      "at": "2026-12-11T20:47:39.062790+00:00",
+      "method": "POST",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018/events",
+      "status": 200,
+      "duration_ms": 339.79
+    },
+    {
+      "at": "2026-12-11T20:47:39.401983+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018",
+      "status": 200,
+      "duration_ms": 47.52
+    },
+    {
+      "at": "2026-12-11T20:47:39.449357+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018/timeline",
+      "status": 200,
+      "duration_ms": 200.82
+    },
+    {
+      "at": "2026-12-11T20:47:40.151545+00:00",
+      "method": "GET",
+      "path": "/api/applications/0b3f3a0747124d358a5b0eb52b865018/timeline",
+      "status": 200,
+      "duration_ms": 211.12
+    }
+  ],
+  "workers": [
+    {
+      "generation": 1,
+      "pid": 10520,
+      "started_at": "2026-12-11T20:47:03.354576+00:00",
+      "stdout": "worker-1.stdout.log",
+      "stderr": "worker-1.stderr.log",
+      "stopped_at": "2026-12-11T20:47:12.605661+00:00",
+      "stop_reason": "controlled_restart_during_referral_wait"
+    },
+    {
+      "generation": 2,
+      "pid": 10972,
+      "started_at": "2026-12-11T20:47:21.802172+00:00",
+      "stdout": "worker-2.stdout.log",
+      "stderr": "worker-2.stderr.log",
+      "stopped_at": "2026-12-11T20:47:33.881064+00:00",
+      "stop_reason": "self_crash_after_portal_acceptance"
+    },
+    {
+      "generation": 3,
+      "pid": 23124,
+      "started_at": "2026-12-11T20:47:39.010226+00:00",
+      "stdout": "worker-3.stdout.log",
+      "stderr": "worker-3.stderr.log",
+      "stopped_at": "2026-12-11T20:47:40.397475+00:00",
+      "stop_reason": "demo_finished"
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "result": "passed",
+      "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f",
+      "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+      "held_job_ids": [
+        "google-ml",
+        "google-platform"
+      ],
+      "new_submission_count": 1,
+      "prior_fixture_applications": 2,
+      "limit": 3,
+      "receipt": {
+        "accepted_at": "2026-12-11T20:47:08.367042+00:00",
+        "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+        "candidate_id": "demo-candidate",
+        "id": "sandbox-0bb37ece5d471178b0cd",
+        "idempotency_key": "careerflow:sandbox:ed322ca9f4f6450f90f83e9a385ad62f",
+        "job_id": "google-backend",
+        "mode": "SANDBOX",
+        "payload_hash": "d812a3572b724c91f1be5bffcb7a1e4ff040e44cbe1c241ee8797900f5d82ce4"
+      },
+      "timeline": {
+        "events": [
+          {
+            "seq": 4,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:03.491015+00:00",
+            "event": "application_created",
+            "details": {
+              "job_id": "google-backend",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 9,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:06.640200+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 10,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:06.713505+00:00",
+            "event": "opportunity_evaluated",
+            "details": {
+              "fit_score": 100,
+              "framework": "LangGraph",
+              "model_calls": 0,
+              "pid": 10520,
+              "strategy": "APPLY_FIRST"
+            }
+          },
+          {
+            "seq": 12,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:06.738545+00:00",
+            "event": "workflow_scheduled",
+            "details": {
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 13,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:06.796243+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "duration_ms": 151.89,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 14,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.202789+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 15,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.206577+00:00",
+            "event": "materials_prepared",
+            "details": {
+              "evidence_ids": [
+                "exp-api",
+                "proj-agents",
+                "proj-rag",
+                "edu-cs"
+              ],
+              "model_calls": 0,
+              "pid": 10520,
+              "version": 2
+            }
+          },
+          {
+            "seq": 16,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.256560+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "duration_ms": 50.37,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 21,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.486280+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 1,
+              "mode": "DIAGRID",
+              "name": "approval",
+              "pid": 10520,
+              "source": "SANDBOX",
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 22,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.589613+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 23,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.589613+00:00",
+            "event": "state_changed",
+            "details": {
+              "next_action": "Review the current draft version and approve sandbox submission",
+              "pid": 10520,
+              "state": "AWAITING_APPROVAL"
+            }
+          },
+          {
+            "seq": 24,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.606347+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "duration_ms": 12.65,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 25,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:07.997867+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 26,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.011966+00:00",
+            "event": "approval_recorded",
+            "details": {
+              "approved": true,
+              "pid": 10520,
+              "version": 2
+            }
+          },
+          {
+            "seq": 27,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.019964+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "duration_ms": 10.18,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 28,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.350128+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 29,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.356129+00:00",
+            "event": "submission_reserved",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:ed322ca9f4f6450f90f83e9a385ad62f",
+              "pid": 10520,
+              "remaining_slots": 1,
+              "version": 2
+            }
+          },
+          {
+            "seq": 30,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.376451+00:00",
+            "event": "sandbox_submitted",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:ed322ca9f4f6450f90f83e9a385ad62f",
+              "mode": "SANDBOX",
+              "pid": 10520,
+              "receipt_id": "sandbox-0bb37ece5d471178b0cd"
+            }
+          },
+          {
+            "seq": 31,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.432284+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "duration_ms": 77.05,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 32,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.766651+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 33,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.772895+00:00",
+            "event": "state_changed",
+            "details": {
+              "followup_deadline": "2026-12-11T20:47:54.312231+00:00",
+              "followup_due_at": "2026-12-11T20:47:54.312231+00:00",
+              "followup_status": "PENDING",
+              "next_action": "Wait for recruiter response or follow-up deadline",
+              "pid": 10520,
+              "state": "APPLIED"
+            }
+          },
+          {
+            "seq": 34,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:08.789443+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "duration_ms": 11.81,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 35,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:09.097553+00:00",
+            "event": "recruiter_response_received",
+            "details": {
+              "followup_cancelled": true,
+              "pid": 10520,
+              "source": "SANDBOX",
+              "type": "interview"
+            }
+          },
+          {
+            "seq": 36,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:09.139117+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 2,
+              "mode": "DIAGRID",
+              "name": "response",
+              "pid": 10520,
+              "source": "SANDBOX",
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 37,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:09.513503+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "response",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          },
+          {
+            "seq": 38,
+            "application_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "at": "2026-12-11T20:47:09.526675+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "response",
+              "attempt": 1,
+              "duration_ms": 5.43,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f"
+            }
+          }
+        ],
+        "workflow": {
+          "workflow_id": "cf-ed322ca9f4f6450f90f83e9a385ad62f",
+          "mode": "DIAGRID",
+          "state": "INTERVIEWING",
+          "phase": {
+            "phase": "COMPLETED",
+            "app_id": "ed322ca9f4f6450f90f83e9a385ad62f",
+            "outcome": "INTERVIEWING"
+          },
+          "demo_timers": true,
+          "deadline": null,
+          "runtime_status": "COMPLETED"
+        }
+      },
+      "response_state": "INTERVIEWING",
+      "followup_status": "CANCELLED"
+    },
+    "B": {
+      "result": "passed",
+      "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999",
+      "before_pid": 10520,
+      "after_pid": 10972,
+      "deadline": "2026-12-11T20:47:57.981004+00:00",
+      "assessment_executions": 1,
+      "referral_status": "RECEIVED",
+      "timeline": {
+        "events": [
+          {
+            "seq": 39,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:10.429978+00:00",
+            "event": "application_created",
+            "details": {
+              "job_id": "relay-backend",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 40,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:10.988680+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 41,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.005654+00:00",
+            "event": "opportunity_evaluated",
+            "details": {
+              "fit_score": 100,
+              "framework": "LangGraph",
+              "model_calls": 0,
+              "pid": 10520,
+              "strategy": "REFERRAL_FIRST"
+            }
+          },
+          {
+            "seq": 42,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.020406+00:00",
+            "event": "workflow_scheduled",
+            "details": {
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 43,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.055350+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "duration_ms": 62.27,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 44,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.388539+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 45,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.411898+00:00",
+            "event": "materials_prepared",
+            "details": {
+              "evidence_ids": [
+                "proj-agents",
+                "exp-api",
+                "proj-rag",
+                "edu-cs"
+              ],
+              "model_calls": 0,
+              "pid": 10520,
+              "version": 2
+            }
+          },
+          {
+            "seq": 46,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.451853+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "duration_ms": 42.26,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 47,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:11.754299+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 3,
+              "mode": "DIAGRID",
+              "name": "referral_sent",
+              "pid": 10520,
+              "source": "SANDBOX",
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 48,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:12.085232+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "referral_sent",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 49,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:12.089231+00:00",
+            "event": "referral_marked_sent",
+            "details": {
+              "contact_id": "contact-relay",
+              "network_sends": 0,
+              "pid": 10520
+            }
+          },
+          {
+            "seq": 50,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:12.089231+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "referral_sent",
+              "attempt": 1,
+              "duration_ms": 8.58,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 51,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:12.430889+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 52,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:12.443895+00:00",
+            "event": "state_changed",
+            "details": {
+              "next_action": "Wait for referral response or durable timer",
+              "pid": 10520,
+              "referral_deadline": "2026-12-11T20:47:57.981004+00:00",
+              "state": "AWAITING_REFERRAL"
+            }
+          },
+          {
+            "seq": 53,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:12.452404+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "duration_ms": 13.06,
+              "mode": "LIVE",
+              "pid": 10520,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 58,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:21.352181+00:00",
+            "event": "worker_reconnected",
+            "details": {
+              "mode": "LIVE",
+              "pid": 10972,
+              "state": "AWAITING_REFERRAL",
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 59,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:21.884507+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 4,
+              "mode": "DIAGRID",
+              "name": "referral",
+              "pid": 10972,
+              "source": "SANDBOX",
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 60,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.202137+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "referral_result",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 61,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.218169+00:00",
+            "event": "referral_received",
+            "details": {
+              "pid": 10972,
+              "source": "SANDBOX"
+            }
+          },
+          {
+            "seq": 62,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.228169+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "referral_result",
+              "attempt": 1,
+              "duration_ms": 9.35,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 63,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.690584+00:00",
+            "event": "worker_recovery",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 64,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.701358+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 65,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.716760+00:00",
+            "event": "state_changed",
+            "details": {
+              "next_action": "Review the current draft version and approve sandbox submission",
+              "pid": 10972,
+              "state": "AWAITING_APPROVAL"
+            }
+          },
+          {
+            "seq": 66,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.726872+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "duration_ms": 15.61,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 67,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:22.804918+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 5,
+              "mode": "DIAGRID",
+              "name": "approval",
+              "pid": 10972,
+              "source": "SANDBOX",
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 68,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.199142+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 69,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.208142+00:00",
+            "event": "approval_recorded",
+            "details": {
+              "approved": true,
+              "pid": 10972,
+              "version": 2
+            }
+          },
+          {
+            "seq": 70,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.216144+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "duration_ms": 9.26,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 71,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.543845+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 72,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.551583+00:00",
+            "event": "submission_reserved",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:a72c1f013c314d1c802c664b07abc999",
+              "pid": 10972,
+              "remaining_slots": null,
+              "version": 2
+            }
+          },
+          {
+            "seq": 73,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.581831+00:00",
+            "event": "sandbox_submitted",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:a72c1f013c314d1c802c664b07abc999",
+              "mode": "SANDBOX",
+              "pid": 10972,
+              "receipt_id": "sandbox-f9c0abe289c2b1abbaa2"
+            }
+          },
+          {
+            "seq": 74,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.633114+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "duration_ms": 77.15,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 75,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.817987+00:00",
+            "event": "recruiter_response_received",
+            "details": {
+              "followup_cancelled": true,
+              "pid": 10972,
+              "source": "SANDBOX",
+              "type": "interview"
+            }
+          },
+          {
+            "seq": 76,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.901290+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 6,
+              "mode": "DIAGRID",
+              "name": "response",
+              "pid": 10972,
+              "source": "SANDBOX",
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 77,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.954170+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 3,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 78,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:23.965171+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 3,
+              "duration_ms": 4.12,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 79,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:24.399789+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "response",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          },
+          {
+            "seq": 80,
+            "application_id": "a72c1f013c314d1c802c664b07abc999",
+            "at": "2026-12-11T20:47:24.416676+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "response",
+              "attempt": 1,
+              "duration_ms": 7.93,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999"
+            }
+          }
+        ],
+        "workflow": {
+          "workflow_id": "cf-a72c1f013c314d1c802c664b07abc999",
+          "mode": "DIAGRID",
+          "state": "INTERVIEWING",
+          "phase": {
+            "phase": "COMPLETED",
+            "app_id": "a72c1f013c314d1c802c664b07abc999",
+            "outcome": "INTERVIEWING"
+          },
+          "demo_timers": true,
+          "deadline": null,
+          "runtime_status": "COMPLETED"
+        }
+      }
+    },
+    "C": {
+      "result": "passed",
+      "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018",
+      "before_pid": 10972,
+      "after_pid": 23124,
+      "submission_activity_attempts": 2,
+      "sandbox_submissions": 1,
+      "receipt": {
+        "accepted_at": "2026-12-11T20:47:29.783017+00:00",
+        "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+        "candidate_id": "demo-candidate",
+        "id": "sandbox-402093bbbdf300552bcb",
+        "idempotency_key": "careerflow:sandbox:0b3f3a0747124d358a5b0eb52b865018",
+        "job_id": "seedling-api",
+        "mode": "SANDBOX",
+        "payload_hash": "6a7a3f33a694b8648974b1f3368031dd4bd208c22a29bcf0d2f065221bc26f0d"
+      },
+      "reconciled": true,
+      "timeline": {
+        "events": [
+          {
+            "seq": 81,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:25.057076+00:00",
+            "event": "application_created",
+            "details": {
+              "job_id": "seedling-api",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 82,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:25.616425+00:00",
+            "event": "workflow_scheduled",
+            "details": {
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 83,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:25.630155+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 84,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.140792+00:00",
+            "event": "opportunity_evaluated",
+            "details": {
+              "fit_score": 100,
+              "framework": "LangGraph",
+              "model_calls": 0,
+              "pid": 10972,
+              "strategy": "APPLY_FIRST"
+            }
+          },
+          {
+            "seq": 85,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.183469+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "duration_ms": 2556.2,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 86,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.513736+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 87,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.525536+00:00",
+            "event": "materials_prepared",
+            "details": {
+              "evidence_ids": [
+                "proj-rag",
+                "exp-api",
+                "proj-agents",
+                "edu-cs"
+              ],
+              "model_calls": 0,
+              "pid": 10972,
+              "version": 2
+            }
+          },
+          {
+            "seq": 88,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.583278+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "duration_ms": 64.98,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 89,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.899779+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 90,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.913212+00:00",
+            "event": "state_changed",
+            "details": {
+              "next_action": "Review the current draft version and approve sandbox submission",
+              "pid": 10972,
+              "state": "AWAITING_APPROVAL"
+            }
+          },
+          {
+            "seq": 91,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:28.921137+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "duration_ms": 12.51,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 92,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.033369+00:00",
+            "event": "state_changed",
+            "details": {
+              "crash_after_submit": true,
+              "pid": 10972,
+              "state": "AWAITING_APPROVAL"
+            }
+          },
+          {
+            "seq": 93,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.107847+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 7,
+              "mode": "DIAGRID",
+              "name": "approval",
+              "pid": 10972,
+              "source": "SANDBOX",
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 94,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.437129+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 95,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.446124+00:00",
+            "event": "approval_recorded",
+            "details": {
+              "approved": true,
+              "pid": 10972,
+              "version": 2
+            }
+          },
+          {
+            "seq": 96,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.456294+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "duration_ms": 10.05,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 97,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.772879+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 10972,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 98,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.783017+00:00",
+            "event": "submission_reserved",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:0b3f3a0747124d358a5b0eb52b865018",
+              "pid": 10972,
+              "remaining_slots": null,
+              "version": 2
+            }
+          },
+          {
+            "seq": 99,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:29.801155+00:00",
+            "event": "controlled_crash_after_portal_acceptance",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:0b3f3a0747124d358a5b0eb52b865018",
+              "pid": 10972,
+              "receipt_id": "sandbox-402093bbbdf300552bcb"
+            }
+          },
+          {
+            "seq": 105,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:38.321841+00:00",
+            "event": "worker_reconnected",
+            "details": {
+              "mode": "LIVE",
+              "pid": 23124,
+              "state": "SUBMITTING",
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 106,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:38.430697+00:00",
+            "event": "worker_recovery",
+            "details": {
+              "activity": "submit",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 107,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:38.452044+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "submit",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 108,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:38.461042+00:00",
+            "event": "receipt_reconciled",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:0b3f3a0747124d358a5b0eb52b865018",
+              "mode": "SANDBOX",
+              "pid": 23124,
+              "receipt_id": "sandbox-402093bbbdf300552bcb"
+            }
+          },
+          {
+            "seq": 109,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:38.497052+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "submit",
+              "attempt": 2,
+              "duration_ms": 46.76,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 110,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.012226+00:00",
+            "event": "worker_recovery",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 111,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.016424+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 112,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.030111+00:00",
+            "event": "state_changed",
+            "details": {
+              "followup_deadline": "2026-12-11T20:48:24.391791+00:00",
+              "followup_due_at": "2026-12-11T20:48:24.391791+00:00",
+              "followup_status": "PENDING",
+              "next_action": "Wait for recruiter response or follow-up deadline",
+              "pid": 23124,
+              "state": "APPLIED"
+            }
+          },
+          {
+            "seq": 113,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.041124+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "duration_ms": 11.39,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 114,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.097488+00:00",
+            "event": "recruiter_response_received",
+            "details": {
+              "followup_cancelled": true,
+              "pid": 23124,
+              "source": "SANDBOX",
+              "type": "interview"
+            }
+          },
+          {
+            "seq": 115,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.161530+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 8,
+              "mode": "DIAGRID",
+              "name": "response",
+              "pid": 23124,
+              "source": "SANDBOX",
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 116,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.550272+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "response",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          },
+          {
+            "seq": 117,
+            "application_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "at": "2026-12-11T20:47:39.562576+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "response",
+              "attempt": 1,
+              "duration_ms": 3.09,
+              "mode": "LIVE",
+              "pid": 23124,
+              "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018"
+            }
+          }
+        ],
+        "workflow": {
+          "workflow_id": "cf-0b3f3a0747124d358a5b0eb52b865018",
+          "mode": "DIAGRID",
+          "state": "INTERVIEWING",
+          "phase": {
+            "phase": "COMPLETED",
+            "app_id": "0b3f3a0747124d358a5b0eb52b865018",
+            "outcome": "INTERVIEWING"
+          },
+          "demo_timers": true,
+          "deadline": null,
+          "runtime_status": "COMPLETED"
+        }
+      }
+    }
+  },
+  "completed": true,
+  "finished_at": "2026-12-11T20:47:40.363442+00:00"
+}

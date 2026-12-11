@@ -1,0 +1,38 @@
+{
+  "greenhouse": {
+    "board": "anthropic",
+    "count": 5,
+    "mode": "LIVE",
+    "full_description_characters": [
+      12136,
+      8030,
+      7347,
+      7648,
+      9998
+    ],
+    "source_urls": [
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5174755008",
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5445760008",
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5440821008",
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5437172008",
+      "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs/5483945008"
+    ]
+  },
+  "policy": {
+    "id": "policy-google",
+    "company_id": "google",
+    "status": "VERIFIED",
+    "mode": "LIVE",
+    "application_limit": 3,
+    "window_days": 30,
+    "reapply_days": 90,
+    "referral_before_apply": null,
+    "source_url": "https://support.google.com/googlecareers/answer/6095391?hl=en",
+    "excerpt": "three jobs within a rolling 30 day window; wait 90 days before re-applying for the same job",
+    "verified_at": "2026-12-11T20:41:03.718321+00:00",
+    "checked_at": "2026-12-11T20:41:03.718321+00:00",
+    "confidence": "high",
+    "reason": "Both numeric rules were found on the configured official source. Referral ordering remains unknown.",
+    "cached": false
+  }
+}

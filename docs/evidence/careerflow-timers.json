@@ -1,0 +1,1081 @@
+{
+  "started_at": "2026-12-11T20:50:43.190289+00:00",
+  "provider": "LIVE_DIAGRID",
+  "effects": "SANDBOX",
+  "candidate_and_jobs": "FIXTURE",
+  "model_calls": 0,
+  "model_tokens": null,
+  "requests": [
+    {
+      "at": "2026-12-11T20:50:48.414020+00:00",
+      "method": "POST",
+      "path": "/api/discover",
+      "status": 200,
+      "duration_ms": 83.5
+    },
+    {
+      "at": "2026-12-11T20:50:48.488758+00:00",
+      "method": "POST",
+      "path": "/api/jobs/relay-backend/start",
+      "status": 200,
+      "duration_ms": 629.09
+    },
+    {
+      "at": "2026-12-11T20:50:49.121594+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 48.51
+    },
+    {
+      "at": "2026-12-11T20:50:49.775827+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 45.77
+    },
+    {
+      "at": "2026-12-11T20:50:50.421709+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 39.36
+    },
+    {
+      "at": "2026-12-11T20:50:51.061302+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 29.54
+    },
+    {
+      "at": "2026-12-11T20:50:51.087856+00:00",
+      "method": "POST",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08/events",
+      "status": 200,
+      "duration_ms": 370.69
+    },
+    {
+      "at": "2026-12-11T20:50:51.454371+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.57
+    },
+    {
+      "at": "2026-12-11T20:50:52.093822+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.56
+    },
+    {
+      "at": "2026-12-11T20:50:52.120892+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 22.25
+    },
+    {
+      "at": "2026-12-11T20:50:52.750422+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.88
+    },
+    {
+      "at": "2026-12-11T20:50:53.383026+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 26.26
+    },
+    {
+      "at": "2026-12-11T20:50:54.009797+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 30.71
+    },
+    {
+      "at": "2026-12-11T20:50:54.641283+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.39
+    },
+    {
+      "at": "2026-12-11T20:50:55.274045+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 34.12
+    },
+    {
+      "at": "2026-12-11T20:50:55.908273+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 50.29
+    },
+    {
+      "at": "2026-12-11T20:50:56.559131+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 86.38
+    },
+    {
+      "at": "2026-12-11T20:50:57.246067+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 30.35
+    },
+    {
+      "at": "2026-12-11T20:50:57.876650+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.65
+    },
+    {
+      "at": "2026-12-11T20:50:58.508857+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.97
+    },
+    {
+      "at": "2026-12-11T20:50:59.142449+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 30.83
+    },
+    {
+      "at": "2026-12-11T20:50:59.773680+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 28.36
+    },
+    {
+      "at": "2026-12-11T20:51:00.402436+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.11
+    },
+    {
+      "at": "2026-12-11T20:51:01.036141+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 39.0
+    },
+    {
+      "at": "2026-12-11T20:51:01.675519+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.72
+    },
+    {
+      "at": "2026-12-11T20:51:02.307815+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 46.12
+    },
+    {
+      "at": "2026-12-11T20:51:02.954404+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 52.81
+    },
+    {
+      "at": "2026-12-11T20:51:03.607742+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.34
+    },
+    {
+      "at": "2026-12-11T20:51:04.239239+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.82
+    },
+    {
+      "at": "2026-12-11T20:51:04.871245+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 27.46
+    },
+    {
+      "at": "2026-12-11T20:51:05.499804+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 42.82
+    },
+    {
+      "at": "2026-12-11T20:51:06.143310+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 26.81
+    },
+    {
+      "at": "2026-12-11T20:51:06.770509+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 44.23
+    },
+    {
+      "at": "2026-12-11T20:51:07.415306+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 26.85
+    },
+    {
+      "at": "2026-12-11T20:51:08.042252+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 35.8
+    },
+    {
+      "at": "2026-12-11T20:51:08.678376+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 44.41
+    },
+    {
+      "at": "2026-12-11T20:51:09.322948+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.37
+    },
+    {
+      "at": "2026-12-11T20:51:09.956448+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 48.2
+    },
+    {
+      "at": "2026-12-11T20:51:10.604804+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.97
+    },
+    {
+      "at": "2026-12-11T20:51:11.236880+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 49.77
+    },
+    {
+      "at": "2026-12-11T20:51:11.887126+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 35.67
+    },
+    {
+      "at": "2026-12-11T20:51:12.523291+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 47.6
+    },
+    {
+      "at": "2026-12-11T20:51:12.570279+00:00",
+      "method": "POST",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08/events",
+      "status": 200,
+      "duration_ms": 242.04
+    },
+    {
+      "at": "2026-12-11T20:51:12.812724+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 29.95
+    },
+    {
+      "at": "2026-12-11T20:51:13.443295+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 26.35
+    },
+    {
+      "at": "2026-12-11T20:51:14.070142+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.6
+    },
+    {
+      "at": "2026-12-11T20:51:14.102117+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.23
+    },
+    {
+      "at": "2026-12-11T20:51:14.735927+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 42.2
+    },
+    {
+      "at": "2026-12-11T20:51:15.379127+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 22.44
+    },
+    {
+      "at": "2026-12-11T20:51:16.002022+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 20.85
+    },
+    {
+      "at": "2026-12-11T20:51:16.623774+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 38.6
+    },
+    {
+      "at": "2026-12-11T20:51:17.262603+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 22.18
+    },
+    {
+      "at": "2026-12-11T20:51:17.885213+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.2
+    },
+    {
+      "at": "2026-12-11T20:51:18.518590+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 22.56
+    },
+    {
+      "at": "2026-12-11T20:51:19.141374+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 45.33
+    },
+    {
+      "at": "2026-12-11T20:51:19.787117+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 28.22
+    },
+    {
+      "at": "2026-12-11T20:51:20.415839+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 34.04
+    },
+    {
+      "at": "2026-12-11T20:51:21.050045+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.88
+    },
+    {
+      "at": "2026-12-11T20:51:21.684243+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.85
+    },
+    {
+      "at": "2026-12-11T20:51:22.316669+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.6
+    },
+    {
+      "at": "2026-12-11T20:51:22.949602+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 52.09
+    },
+    {
+      "at": "2026-12-11T20:51:23.602146+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.2
+    },
+    {
+      "at": "2026-12-11T20:51:24.233554+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.32
+    },
+    {
+      "at": "2026-12-11T20:51:24.867726+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 48.08
+    },
+    {
+      "at": "2026-12-11T20:51:25.516392+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.37
+    },
+    {
+      "at": "2026-12-11T20:51:26.150204+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 31.8
+    },
+    {
+      "at": "2026-12-11T20:51:26.782282+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 25.85
+    },
+    {
+      "at": "2026-12-11T20:51:27.408613+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 39.09
+    },
+    {
+      "at": "2026-12-11T20:51:28.047967+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.98
+    },
+    {
+      "at": "2026-12-11T20:51:28.681520+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.09
+    },
+    {
+      "at": "2026-12-11T20:51:29.314982+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 32.98
+    },
+    {
+      "at": "2026-12-11T20:51:29.948147+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 51.74
+    },
+    {
+      "at": "2026-12-11T20:51:30.600467+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 47.22
+    },
+    {
+      "at": "2026-12-11T20:51:31.248002+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 43.72
+    },
+    {
+      "at": "2026-12-11T20:51:31.891833+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 24.03
+    },
+    {
+      "at": "2026-12-11T20:51:32.516821+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 30.22
+    },
+    {
+      "at": "2026-12-11T20:51:33.147894+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 50.38
+    },
+    {
+      "at": "2026-12-11T20:51:33.799165+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 33.57
+    },
+    {
+      "at": "2026-12-11T20:51:34.433086+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08",
+      "status": 200,
+      "duration_ms": 23.21
+    },
+    {
+      "at": "2026-12-11T20:51:34.455960+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08/timeline",
+      "status": 200,
+      "duration_ms": 195.41
+    },
+    {
+      "at": "2026-12-11T20:51:35.152207+00:00",
+      "method": "GET",
+      "path": "/api/applications/97dfed97b77842f7ac10f84946d2bf08/timeline",
+      "status": 200,
+      "duration_ms": 214.8
+    }
+  ],
+  "workers": [
+    {
+      "generation": 1,
+      "pid": 24712,
+      "started_at": "2026-12-11T20:50:48.413020+00:00",
+      "stdout": "worker-1.stdout.log",
+      "stderr": "worker-1.stderr.log",
+      "stopped_at": "2026-12-11T20:51:35.407434+00:00",
+      "stop_reason": "timer_verification_finished"
+    }
+  ],
+  "scenarios": {
+    "referral_timeout": {
+      "result": "passed",
+      "seconds": 20,
+      "deadline": "2026-12-11T20:51:12.528395+00:00",
+      "status": "TIMED_OUT"
+    },
+    "followup_due": {
+      "result": "passed",
+      "seconds": 20,
+      "status": "DUE",
+      "draft_available": true,
+      "network_message_sends": 0
+    },
+    "workflow": {
+      "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08",
+      "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+      "sandbox_submissions": 1,
+      "timeline": {
+        "events": [
+          {
+            "seq": 3,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:48.540417+00:00",
+            "event": "application_created",
+            "details": {
+              "job_id": "relay-backend",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 4,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:49.099613+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 5,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:49.103496+00:00",
+            "event": "workflow_scheduled",
+            "details": {
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 6,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:50.488302+00:00",
+            "event": "opportunity_evaluated",
+            "details": {
+              "fit_score": 100,
+              "framework": "LangGraph",
+              "model_calls": 0,
+              "pid": 24712,
+              "strategy": "REFERRAL_FIRST"
+            }
+          },
+          {
+            "seq": 7,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:50.525615+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "evaluate",
+              "attempt": 1,
+              "duration_ms": 1431.2,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 8,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:50.880887+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 9,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:50.887988+00:00",
+            "event": "materials_prepared",
+            "details": {
+              "evidence_ids": [
+                "proj-agents",
+                "exp-api",
+                "proj-rag",
+                "edu-cs"
+              ],
+              "model_calls": 0,
+              "pid": 24712,
+              "version": 2
+            }
+          },
+          {
+            "seq": 10,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:50.932505+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "prepare",
+              "attempt": 1,
+              "duration_ms": 40.9,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 11,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:51.149514+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 1,
+              "mode": "DIAGRID",
+              "name": "referral_sent",
+              "pid": 24712,
+              "source": "SANDBOX",
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 12,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:51.621044+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "referral_sent",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 13,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:51.621044+00:00",
+            "event": "referral_marked_sent",
+            "details": {
+              "contact_id": "contact-relay",
+              "network_sends": 0,
+              "pid": 24712
+            }
+          },
+          {
+            "seq": 14,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:51.640165+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "referral_sent",
+              "attempt": 1,
+              "duration_ms": 8.66,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 15,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:51.985739+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 16,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:51.987374+00:00",
+            "event": "state_changed",
+            "details": {
+              "next_action": "Wait for referral response or durable timer",
+              "pid": 24712,
+              "referral_deadline": "2026-12-11T20:51:12.528395+00:00",
+              "state": "AWAITING_REFERRAL"
+            }
+          },
+          {
+            "seq": 17,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:50:52.002675+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 1,
+              "duration_ms": 10.12,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 18,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.131624+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "referral_result",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 19,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.148170+00:00",
+            "event": "referral_timeout",
+            "details": {
+              "pid": 24712,
+              "source": "DURABLE_TIMER"
+            }
+          },
+          {
+            "seq": 20,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.163937+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "referral_result",
+              "attempt": 1,
+              "duration_ms": 8.75,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 21,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.616663+00:00",
+            "event": "external_event_received",
+            "details": {
+              "event_sequence": 2,
+              "mode": "DIAGRID",
+              "name": "approval",
+              "pid": 24712,
+              "source": "SANDBOX",
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 22,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.675682+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 23,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.690047+00:00",
+            "event": "state_changed",
+            "details": {
+              "next_action": "Review the current draft version and approve sandbox submission",
+              "pid": 24712,
+              "state": "AWAITING_APPROVAL"
+            }
+          },
+          {
+            "seq": 24,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:12.697974+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 2,
+              "duration_ms": 14.37,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 25,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.178982+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 26,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.185185+00:00",
+            "event": "approval_recorded",
+            "details": {
+              "approved": true,
+              "pid": 24712,
+              "version": 2
+            }
+          },
+          {
+            "seq": 27,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.189533+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "approval",
+              "attempt": 1,
+              "duration_ms": 7.76,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 28,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.539558+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 29,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.555712+00:00",
+            "event": "submission_reserved",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:97dfed97b77842f7ac10f84946d2bf08",
+              "pid": 24712,
+              "remaining_slots": null,
+              "version": 2
+            }
+          },
+          {
+            "seq": 30,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.570812+00:00",
+            "event": "sandbox_submitted",
+            "details": {
+              "idempotency_key": "careerflow:sandbox:97dfed97b77842f7ac10f84946d2bf08",
+              "mode": "SANDBOX",
+              "pid": 24712,
+              "receipt_id": "sandbox-ec5f74a2f1699d6aefa7"
+            }
+          },
+          {
+            "seq": 31,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.611921+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "submit",
+              "attempt": 1,
+              "duration_ms": 62.77,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 32,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.965871+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "waiting",
+              "attempt": 3,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 33,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.975872+00:00",
+            "event": "state_changed",
+            "details": {
+              "followup_deadline": "2026-12-11T20:51:34.501859+00:00",
+              "followup_due_at": "2026-12-11T20:51:34.501859+00:00",
+              "followup_status": "PENDING",
+              "next_action": "Wait for recruiter response or follow-up deadline",
+              "pid": 24712,
+              "state": "APPLIED"
+            }
+          },
+          {
+            "seq": 34,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:13.980936+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "waiting",
+              "attempt": 3,
+              "duration_ms": 10.26,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 35,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:34.288542+00:00",
+            "event": "activity_started",
+            "details": {
+              "activity": "follow_up",
+              "attempt": 1,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          },
+          {
+            "seq": 36,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:34.293679+00:00",
+            "event": "followup_due",
+            "details": {
+              "draft_available": true,
+              "network_sends": 0,
+              "pid": 24712
+            }
+          },
+          {
+            "seq": 37,
+            "application_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "at": "2026-12-11T20:51:34.309502+00:00",
+            "event": "activity_completed",
+            "details": {
+              "activity": "follow_up",
+              "attempt": 1,
+              "duration_ms": 7.95,
+              "mode": "LIVE",
+              "pid": 24712,
+              "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08"
+            }
+          }
+        ],
+        "workflow": {
+          "workflow_id": "cf-97dfed97b77842f7ac10f84946d2bf08",
+          "mode": "DIAGRID",
+          "state": "APPLIED",
+          "phase": {
+            "phase": "COMPLETED",
+            "app_id": "97dfed97b77842f7ac10f84946d2bf08",
+            "outcome": "APPLIED"
+          },
+          "demo_timers": true,
+          "deadline": null,
+          "runtime_status": "COMPLETED"
+        }
+      }
+    }
+  },
+  "completed": true,
+  "finished_at": "2026-12-11T20:51:35.357964+00:00"
+}

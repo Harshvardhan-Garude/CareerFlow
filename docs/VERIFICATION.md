@@ -1,0 +1,80 @@
+# Verification report
+
+Verified December 11, 2026. This report distinguishes native cloud execution, actual local integrations, fixture behavior and unverified optional adapters. No real job application, email, referral request or LinkedIn message was submitted.
+
+## Automated tests
+
+The final complete-suite run passed **78 tests in 14.87 seconds, with no skips**. No skipped integration test is counted as passed. This comprises domain invariants, workflow behavior, providers/memory and API flows; actual live checks below were run separately.
+
+Coverage includes:
+
+- Rolling 30-day boundaries, cooldown equality, mixed-case company identity, rejected applications and incomplete/future history.
+- Deduplication, competing-role ranking and concurrent reservations for a last available slot.
+- Evidence validation, known-contact drafts, approval enforcement and profile/job/draft changes.
+- Concurrent repeated submissions, portal payload-key conflicts, crash receipt recovery, uncertain outcomes and persistent state.
+- Referral event/timeout branches, repeat events, worker restarts, response cancellation and the timer/response race.
+- Actual Relate relationship queries, persistence across reopen, concurrent callers and stale projection replacement.
+- Provider parsing, explicit unavailable modes, policy cache/failure behavior and metadata-only optional model telemetry.
+- HTTP flow, repeated starts, draft/profile review and local browser controls.
+
+The provider/memory subset passed **14 tests** against the actual local Relate engine and mocked HTTP providers. The unchanged preferred starter passed **34 tests** before product implementation; the original official quickstart passed **10 tests**. Those historical counts are separate from CareerFlow’s suite.
+
+## Real CareerFlow Diagrid run: A/B/C passed
+
+The automated live run started at `2026-12-11T20:46:56.890273Z` and finished at `2026-12-11T20:47:40.363442Z` (approximately 12:47 PM Pacific). It used real Diagrid workflow execution, synthetic candidate/jobs and the independent sandbox portal. Model calls: **0**. Model token usage: **unavailable**, not estimated.
+
+| Scenario | Workflow instance | Observed result |
+| --- | --- | --- |
+| A — strategic application limit | `cf-ed322ca9f4f6450f90f83e9a385ad62f` | Three jobs started concurrently; two held; one new submission; two prior fixture submissions; total respects limit three |
+| B — referral waiting restart | `cf-a72c1f013c314d1c802c664b07abc999` | PID `10520` → `10972`; same instance; assessment executed once; referral event received; workflow completed |
+| C — crash after sandbox acceptance | `cf-0b3f3a0747124d358a5b0eb52b865018` | PID `10972` → `23124`; submit activity attempts **2**; portal submissions **1**; receipt reconciled; workflow completed |
+
+For C, the first worker recorded `controlled_crash_after_portal_acceptance` at `20:47:29.801155Z`. The replacement worker recorded `receipt_reconciled` at `20:47:38.461042Z`. It used the original receipt `sandbox-402093bbbdf300552bcb` and the original stable request key. No replacement workflow was started for recovery.
+
+Completed evaluation/preparation activity results survived the restarts. A and C also processed simulated interview responses, ending INTERVIEWING with follow-up CANCELLED. The workflow runtime reported COMPLETED for all three displayed instances.
+
+The runner output includes HTTP timings, worker generations, workflow IDs, activity timelines and receipts. Public evidence is in [evidence/careerflow-live.json](evidence/careerflow-live.json). The Diagrid control plane independently confirmed all three runs completed with actual named Dapr activities, TimerCreated events and external events; compact metadata is in [evidence/careerflow-cloud-history.json](evidence/careerflow-cloud-history.json). No connection token, private environment file or generated database is included.
+
+## Timer-specific live verification
+
+Native persisted timers were separately exercised against Diagrid. Workflow `cf-97dfed97b77842f7ac10f84946d2bf08` used a 20-second referral timer, reached TIMED_OUT without a referral event, then proceeded after approval. Its native 20-second follow-up timer reached DUE and produced a draft, with exactly one sandbox receipt and no outbound messages. This run completed at `2026-12-11T12:51:35.357964-08:00`. Evidence: [evidence/careerflow-timers.json](evidence/careerflow-timers.json). Offline timer tests remain a separate test category.
+
+## Browser and API verification
+
+The local dashboard was exercised through discovery, opening a job, starting its workflow, reviewing materials, approving a sandbox application, inspecting the receipt, submitting a simulated interview response and observing follow-up cancellation. This browser pass used the explicitly labeled LOCAL runner; the separate A/B/C run above establishes real Diagrid behavior.
+
+The dashboard was then switched to LIVE Diagrid with the verified A/B/C data. The browser showed three interviewing applications, two held roles, canceled follow-ups and the reconciled receipt. No browser console errors were observed. Screenshots: [overview](screenshots/overview.jpg), [job detail](screenshots/job-detail.jpg), [tracker](screenshots/tracker.jpg).
+
+Profile editing invalidates approval, and the API/UI includes material regeneration for the next review. The application exposes source URLs, policy status, mode labels and workflow audit detail. Explicit reconsideration and lookup-only reconciliation controls are implemented and covered by the final tests. Reconsideration starts a new `-review-N` deliberation after corrected information; recovery preserves the original ID. Reconciliation never creates a new submission and keeps missing/mismatched receipts uncertain.
+
+## Live read-only providers
+
+- Greenhouse: a read-only Anthropic board request returned five full descriptions of 7,347–12,136 characters. Stable source URLs and content lengths are recorded in `.local/provider-live-check.json`.
+- Google official policy: fetched and verified at `2026-12-11T20:41:03.718321Z`. The source supported three applications in a rolling 30-day window and 90 days before applying to the same job again. Referral-before-application ordering remains unknown. [Official source](https://support.google.com/googlecareers/answer/6095391).
+- These checks retrieved public data only. No ATS submission endpoint was called.
+
+## What is real, simulated or unfinished
+
+| Capability | Status |
+| --- | --- |
+| Diagrid activity persistence, restart recovery and external events | LIVE verified with CareerFlow A/B/C |
+| Native durable timers | LIVE referral and follow-up expiry verified, in addition to waiting-state restart recovery |
+| LangGraph assessment and deterministic constraints | LOCAL implemented and tested; no live LLM call |
+| Neo4j Relate | Actual LOCAL embedded engine, persisted and queried |
+| Greenhouse and official Google policy reads | LIVE read-only verified |
+| Candidate, contacts, fixture opportunities and synthetic employer policies | FIXTURE |
+| Application submission and recruiter/referral events | SANDBOX |
+| Nasiko-compatible router and read-only MCP adapters | Implemented/mocked tests; unwired normal flow, no hosted verification |
+| Gmail, LinkedIn or real ATS integration | Not implemented |
+| Production identity, multi-user authorization, hosted deployment | Not implemented |
+
+## Reproduce
+
+```powershell
+.\scripts\Setup.ps1
+.\scripts\Test.ps1
+# Requires the configured private .env and no other worker under the same identity:
+.\.venv\Scripts\python.exe scripts/live_demo.py
+```
+
+The script’s default output is an ignored run directory. A new successful run must independently assert the same invariants; the historical result is not a substitute for a failed or skipped new run.
