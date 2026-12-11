@@ -70,7 +70,7 @@ The LOCAL workflow backend persists phases/deadlines for offline testing. It is 
 | `careerflow/workflows.py` | Real Dapr orchestration, events, activity audit and explicit local runner |
 | `careerflow/memory.py` | Relate graph projection and retrieval |
 | `careerflow/providers.py` | Read-only Greenhouse discovery and cached official policy verification |
-| `careerflow/telemetry.py` | Metadata-only logs and optional Nasiko-compatible adapters |
+| `careerflow/telemetry.py` | Metadata-only local logs; paid providers live in llm.py and retrieval.py |
 | `careerflow/api.py`, `careerflow/static/` | Dashboard, controls and normalized event API |
 | `scripts/live_demo.py` | Reproducible A/B/C test with owned worker processes |
 

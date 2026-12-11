@@ -2,7 +2,7 @@ import httpx
 import pytest
 
 from careerflow.providers import GreenhouseProvider, PolicyResearch, html_text
-from careerflow.telemetry import LocalTelemetry, NasikoRouter
+from careerflow.telemetry import LocalTelemetry
 
 
 def test_greenhouse_preserves_full_description_deduplicates_and_marks_live():
@@ -88,22 +88,12 @@ def test_fixture_is_not_live_and_unknown_company_stays_unknown(tmp_path):
     assert research.research("unreviewed-company", "live")["status"] == "UNKNOWN"
 
 
-def test_optional_router_records_measured_metadata_without_prompt_or_key(tmp_path):
+def test_local_telemetry_records_allowed_metadata_only(tmp_path):
     log = tmp_path / "trace.jsonl"
-    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={
-        "choices": [{"message": {"content": "Grounded explanation"}}], "usage": {"total_tokens": 12},
-    }))) as client:
-        router = NasikoRouter("https://router.example.invalid/v1", "test-secret", "fixture-model",
-                              LocalTelemetry(log), client)
-        result = router.complete([{"role": "user", "content": "Private candidate facts"}], "wf-test")
-    assert result["usage"]["total_tokens"] == 12
-    assert result["usage"]["prompt_tokens"] is None
-    assert "Private candidate" not in log.read_text()
-    assert "test-secret" not in log.read_text()
-
-
-def test_optional_router_missing_configuration_is_explicit(monkeypatch):
-    for name in ("OPENAI_API_KEY", "OPENAI_BASE_URL", "OPENAI_MODEL"):
-        monkeypatch.delenv(name, raising=False)
-    with pytest.raises(ValueError, match="unavailable"):
-        NasikoRouter().complete([])
+    LocalTelemetry(log).event("model_completed", workflow_id="wf-test", model="fixture-model",
+                              prompt="Private candidate facts", api_key="test-secret",
+                              prompt_tokens=10, completion_tokens=2, total_tokens=12)
+    text = log.read_text()
+    assert '"total_tokens": 12' in text
+    assert "Private candidate" not in text
+    assert "test-secret" not in text

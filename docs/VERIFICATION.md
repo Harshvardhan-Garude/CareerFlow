@@ -4,7 +4,7 @@ Verified December 11, 2026. This report distinguishes native cloud execution, ac
 
 ## Automated tests
 
-The final complete-suite run passed **78 tests in 14.87 seconds, with no skips**. No skipped integration test is counted as passed. This comprises domain invariants, workflow behavior, providers/memory and API flows; actual live checks below were run separately.
+The original MVP complete-suite run passed **78 tests in 14.87 seconds, with no skips**. No skipped integration test is counted as passed. This comprises domain invariants, workflow behavior, providers/memory and API flows; actual live checks below were run separately.
 
 The published commit `e5f3e1d` also passed [GitHub Actions on Ubuntu with Python 3.12](https://github.com/Harshvardhan-Garude/CareerFlow/actions/runs/48874167133), including locked dependency installation and the complete offline test suite. Cloud crash tests remain separate from CI.
 
@@ -80,3 +80,11 @@ Profile editing invalidates approval, and the API/UI includes material regenerat
 ```
 
 The script’s default output is an ignored run directory. A new successful run must independently assert the same invariants; the historical result is not a substitute for a failed or skipped new run.
+
+## Provider and private-asset increment
+
+The updated complete suite passed **168 tests in 41.73 seconds with no skips**. The added budget/provider checks cover hard and operational spending limits, atomic concurrent reservations, real-process orphan reservations, missing/invalid usage, structured output/evidence validation, cache reuse after restart, missing credentials, no route fallback and read-only Gmail setup. Earlier product recovery evidence remains valid and separate; it was not rerun to imply an integrated LLM workflow.
+
+One real direct OpenAI request used `gpt-5.4-mini`: **469 input tokens, 107 output tokens, conservative estimated cost $0.000834**. An identical request in a fresh process used the persistent cache: paid attempts stayed at one and incremental cost was zero. No outstanding reservation remained. Direct Firecrawl returned a public example.com page and one public search result. These live checks used synthetic/public input only.
+
+Nasiko gateway configuration and hosted invocation are absent; local Gmail OAuth still requires Google consent. They are explicitly unverified, not skipped tests reported as successes. The connected Codex Gmail plugin passed a separate profile check. Private OAuth/resume files were moved with content-hash verification and restricted ACLs; neither was committed or included in model/retrieval inputs. Public metadata evidence: [integration-checks.json](evidence/integration-checks.json). Full status: [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).

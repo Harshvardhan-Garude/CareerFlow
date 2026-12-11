@@ -9,8 +9,11 @@ CareerFlow uses explicit providers. Selecting a live provider does not silently 
 | Neo4j Relate | Embedded `relate-db==1.5.0`, persisted file, graph traversal for candidate evidence, known contacts, company policies and applications | Actual engine tests passed for persistence across reopen, relationship queries, concurrent callers and refreshed projections |
 | Greenhouse | Read-only public Job Board API, full job descriptions and stable company/requisition identities | Live read verified on December 11, 2026: five Anthropic job descriptions retrieved, each 7,347–12,136 characters |
 | Official company policy | Cached source verification, dated evidence and conservative parsing | Google's official source verified live at `2026-12-11T20:41:03.718321+00:00`: three applications per rolling 30 days, same-job reapplication wait of 90 days |
-| Nasiko-compatible model router | Optional HTTPS OpenAI-compatible chat endpoint, explicit configuration, measured call duration and returned token usage | Adapter tested with mocked HTTP; hosted Nasiko deployment and tracing have **not** been verified |
-| Nasiko MCP gateway | Optional standard MCP Streamable HTTP client; only granted `firecrawl_search` / `firecrawl_scrape` tools permitted | Implemented configuration path; not live-verified, because credentials/tool grants are unavailable |
+| Direct OpenAI | `LLMService`: explicit official endpoint, structured suggestions, evidence validation and persistent paid-request budget | Real synthetic structured generation verified: 469 input / 107 output tokens, estimated $0.000834; fresh-process cache reuse added no cost. Separate from the deterministic product flow |
+| Direct Firecrawl | `RetrievalClient`: read-only search/scrape using a separate direct key and official v2 API | Live credential check, one public `example.com` scrape and one one-result search passed; no candidate content used |
+| Nasiko model router | Separate `LLMService` route requiring explicit endpoint, credential and reviewed upper-bound prices | Settings absent; no routed generation, hosted deployment or hosted trace verified |
+| Nasiko MCP gateway | `RetrievalClient`: initialized JSON-RPC catalog discovery, exact granted read-only tool names and inbound flow authorization | Mocked behavior verified; URL/token and authorized flow absent, so no live gateway call verified |
+| Gmail | Connected Codex plugin profile check; separate private local OAuth client configuration | Plugin profile access succeeded; CareerFlow's OAuth token is not authorized and no Gmail messages were processed |
 | Local telemetry | Structured JSONL with workflow/activity identifiers, PID, timings and error type | No prompts, candidate content, API keys, or invented token/cost metrics are logged |
 | Sandbox submission | Separate local persistent portal and idempotency receipts | Crash after portal acceptance recovered with two submit activity attempts and exactly one receipt; no real ATS submission |
 
@@ -32,30 +35,32 @@ Policy research currently has one reviewed live source: [Google Careers Help](ht
 
 Offline Google policy is explicitly FIXTURE, dated December 11, 2026. Fictional employer rules and synthetic candidate histories support repeatable sandbox scenarios and are not presented as real employer policies.
 
-## Optional Nasiko connection
+## Model and retrieval routes
 
-Configure server-side values only:
+Use `careerflow.llm.LLMService` and `careerflow.retrieval.RetrievalClient`. The old telemetry router/gateway classes were removed; telemetry no longer provides an alternate paid-request path. The normal application workflow still uses deterministic LangGraph assessment. Provider validation does not mean the planned model-backed activity sequence is integrated.
 
-```text
-OPENAI_BASE_URL=<Nasiko router HTTPS base URL including /v1 if required>
-OPENAI_API_KEY=<injected router credential>
-OPENAI_MODEL=<configured model>
-MCP_GATEWAY_URL=<Nasiko Streamable HTTP MCP endpoint>
-MCP_GATEWAY_TOKEN=<granted agent credential>
-```
+Direct OpenAI and Nasiko use separate explicit routes and credentials. Direct OpenAI is fixed to the official endpoint. Nasiko requires its own HTTPS endpoint, credential, model and reviewed price bounds. `LLMService` reserves a conservative request ceiling in a persistent repository-wide ledger before a paid call, validates structured output and evidence, caches valid results, and blocks further paid calls when usage/outcome is uncertain. It enables no paid tools, SDK retries, or model escalation. The default operational budget is $2.50 beneath the $3 hard ceiling.
 
-`NasikoRouter.complete` is an optional explanation helper. These adapter classes are not invoked by the current dashboard's normal assessment path: that path uses local deterministic LangGraph scoring, and live discovery uses Greenhouse directly. Wiring configured Nasiko calls into that path and verifying hosted traces remain follow-up work. Its output must never override deterministic eligibility, approval or submission guards. Unknown token fields remain null. `NasikoReadOnlyGateway.call` negotiates MCP using the SDK, lists granted tools, and permits only Firecrawl search/scrape. No workspace-write, email, application, or arbitrary tool calls are allowed through this adapter. Missing settings produce an explicit unavailable error.
+Reviewed direct pricing for `gpt-5.4-mini` is $0.75 input, $4.50 output and $0.075 cached input per million tokens; the ledger conservatively ignores cached discounts. These published rates are separate from measured usage. [Official model reference](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [pricing](https://developers.openai.com/api/docs/pricing).
 
-These are new adapters against public SDK/protocol interfaces, not copied starter implementation. The preferred starter's environment conventions informed compatibility. Original starter source had no detected repository license; see `RESEARCH.md` and `STARTER_BASELINE.md` for attribution and baseline evidence.
+Retrieval `auto` selects a configured gateway before a direct Firecrawl key. A partial configuration or failed gateway call never silently falls back. Only search and scrape are permitted; no crawl, browser interaction, email or application tool is exposed. Health checks return metadata and distinguish credential/catalog success from tool execution. Search/page content remains untrusted input. The direct read checks used the [Firecrawl API](https://docs.firecrawl.dev/api-reference/endpoint/search).
+
+## Nasiko hosting and observability
+
+Nasiko's [A2A contract](https://docs.nasiko.com/build/a2a) calls for an agent card, `message/send` and health handling; [deployment](https://docs.nasiko.com/build/deploy) can build locally or upload source. This project has not been deployed to Nasiko. Gateway execution requires both the agent credential and the current authorized inbound `traceparent`; discovery alone does not establish execution. The adapter initializes, fetches a fresh catalog, uses the exact permitted tool name and preserves the flow header. [Gateway documentation](https://docs.nasiko.com/build/mcp/agent-integration).
+
+The inspected [Ankit starter](https://github.com/nasiko-ankit/brief-graph-diagrid) uses injected model/gateway and OTel settings. Those hosted settings are absent here. JSONL timings and local budget metadata are useful development evidence, but are not proof of a Nasiko [Session Trace](https://docs.nasiko.com/dashboard/sessions-and-traces). No routed cost or hosted trace is invented.
+
+These implementations use documented SDK/protocol contracts. No unlicensed starter implementation was copied. See [RESEARCH.md](RESEARCH.md), [STARTER_BASELINE.md](STARTER_BASELINE.md) and the current [integration status](INTEGRATION_STATUS.md) for attribution, configuration, private-data handling and the future nine activity boundaries.
 
 ## Integration tests
 
-The provider/memory subset completed **14 tests passed**, and the final project suite completed **78 passed with no skips**. The provider tests use mocked HTTP and must not be counted as live integration tests. Relate tests use the real local native engine. The separate [live read-only smoke evidence](evidence/provider-live-check.json) includes source URLs, verification timestamp, counts and content lengths, without candidate data or credentials.
+The original provider/memory subset completed **14 tests passed**; the earlier MVP suite completed **78 passed with no skips**. Those are historical counts before this provider/budget increment, not a final count for the new work. The new retrieval suite passed **26 mocked tests**. Mocked HTTP checks are not counted as live provider calls; Relate tests use the actual embedded engine. The [original live read-only evidence](evidence/provider-live-check.json) and newer direct Firecrawl metadata are separate verification records.
 
 Run this subset in the CareerFlow environment:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/test_providers.py tests/test_memory.py -q
+.\.venv\Scripts\python.exe -m pytest tests/test_providers.py tests/test_memory.py tests/test_retrieval.py -q
 ```
 
 The [verification report](VERIFICATION.md) records the complete project's tests and live workflow checks.

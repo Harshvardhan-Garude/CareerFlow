@@ -97,15 +97,12 @@ def create_app(settings: Settings | None = None):
 
     @app.get("/api/integrations")
     def integrations():
+        from .integration_status import integration_status
         cfg = app.state.cfg
-        return {"diagrid": {"mode": "LIVE" if cfg.workflow_mode == "diagrid" else "LOCAL",
+        return {**integration_status(), "diagrid": {"mode": "LIVE" if cfg.workflow_mode == "diagrid" else "LOCAL",
                             "description": "Diagrid durable workflows" if cfg.workflow_mode == "diagrid" else "Persisted local simulator; not Diagrid"},
                 "memory": {"mode": "LOCAL", "provider": cfg.memory_mode, "stats": app.state.memory.stats()},
                 "reasoning": {"mode": "LOCAL", "provider": "LangGraph deterministic evidence scoring", "token_usage": None},
-                "nasiko": {"mode": "UNAVAILABLE",
-                           "router_configured": all(os.getenv(k) for k in ("OPENAI_BASE_URL", "OPENAI_API_KEY", "OPENAI_MODEL")),
-                           "gateway_configured": all(os.getenv(k) for k in ("MCP_GATEWAY_URL", "MCP_GATEWAY_TOKEN")),
-                           "description": "Optional routing adapter; no hosted deployment or trace verified"},
                 "submission": {"mode": "SANDBOX", "description": "Independent persistent portal receipts; no real applications"},
                 "discovery": {"mode": "FIXTURE", "live_provider": "Greenhouse public GET job board, on demand"},
                 "demo": cfg.demo, "referral_seconds": cfg.referral_seconds, "followup_seconds": cfg.followup_seconds,

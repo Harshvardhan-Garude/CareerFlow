@@ -1,0 +1,130 @@
+{
+  "openai_initial": {
+    "provider": "openai-direct",
+    "checked_at": "2026-12-11T21:48:47.464292+00:00",
+    "synthetic_only": true,
+    "verified": true,
+    "model_available": true,
+    "schema_validated": true,
+    "model": "gpt-5.4-mini",
+    "usage": {
+      "input_tokens": 469,
+      "output_tokens": 107,
+      "total_tokens": 576
+    },
+    "incremental_cost_usd": 0.000834,
+    "cache_hit": false,
+    "accounted_request_cost_usd": 0.000834,
+    "restart_cache_verified": true,
+    "budget": {
+      "operational_limit_usd": 2.5,
+      "hard_limit_usd": 3.0,
+      "accounted_spend_usd": 0.000834,
+      "outstanding_reserved_usd": 0.0,
+      "committed_ceiling_usd": 0.000834,
+      "remaining_usd": 2.499166,
+      "paid_calls_blocked": false,
+      "unresolved_requests": [],
+      "attempt_count": 1,
+      "scope": "repository-wide development budget; independent of application data directory",
+      "cost_basis": "Conservative published/configured token rates; provider billing remains authoritative"
+    }
+  },
+  "openai_fresh_process": {
+    "provider": "openai-direct",
+    "checked_at": "2026-12-11T21:49:13.415835+00:00",
+    "synthetic_only": true,
+    "verified": true,
+    "model_available": true,
+    "schema_validated": true,
+    "model": "gpt-5.4-mini",
+    "usage": {
+      "input_tokens": 469,
+      "output_tokens": 107,
+      "total_tokens": 576
+    },
+    "incremental_cost_usd": 0.0,
+    "cache_hit": true,
+    "accounted_request_cost_usd": 0.000834,
+    "restart_cache_verified": true,
+    "budget": {
+      "operational_limit_usd": 2.5,
+      "hard_limit_usd": 3.0,
+      "accounted_spend_usd": 0.000834,
+      "outstanding_reserved_usd": 0.0,
+      "committed_ceiling_usd": 0.000834,
+      "remaining_usd": 2.499166,
+      "paid_calls_blocked": false,
+      "unresolved_requests": [],
+      "attempt_count": 1,
+      "scope": "repository-wide development budget; independent of application data directory",
+      "cost_basis": "Conservative published/configured token rates; provider billing remains authoritative"
+    }
+  },
+  "firecrawl": {
+    "checked_at": "2026-12-11T21:41:49.000772+00:00",
+    "provider": "firecrawl-direct",
+    "synthetic_or_public_input_only": true,
+    "checks": {
+      "scrape": {
+        "verified": true,
+        "documents": 1,
+        "nonempty_content": true,
+        "duration_ms": 594.16
+      },
+      "search": {
+        "verified": true,
+        "documents": 1,
+        "nonempty_content": true,
+        "duration_ms": 414.76
+      }
+    }
+  },
+  "nasiko_gateway": {
+    "provider": "gateway",
+    "checked_at": "2026-12-11T21:49:17.931611+00:00",
+    "verified": false,
+    "error_type": "RetrievalError",
+    "error_code": "incomplete_gateway_configuration"
+  },
+  "gmail_local": {
+    "oauth_client_file_present": true,
+    "oauth_client_configured": true,
+    "authenticated_token_present": false,
+    "authenticated_token_configured": false,
+    "connected": false,
+    "connection_checked": false,
+    "scopes": [],
+    "capabilities": {
+      "profile_metadata": "NOT_VERIFIED",
+      "message_read": "NOT_TESTED",
+      "message_search": "NOT_TESTED",
+      "send": "NOT_IMPLEMENTED",
+      "draft_write": "NOT_IMPLEMENTED",
+      "mailbox_changes": "NOT_IMPLEMENTED"
+    },
+    "codex_gmail_plugin": "SEPARATE_CONNECTION_NOT_CHECKED",
+    "error_code": "USER_AUTHORIZATION_REQUIRED",
+    "checked_at": "2026-12-11T21:49:20.289220+00:00",
+    "provider": "gmail-local-oauth"
+  },
+  "gmail_connector": {
+    "provider": "Codex Gmail connector",
+    "connected": true,
+    "local_careerflow_oauth": false,
+    "checked_at": "2026-12-11T21:45:11.617010+00:00"
+  },
+  "private_assets": {
+    "oauth_client_secured": true,
+    "resume_secured": true,
+    "hashes_preserved": true,
+    "private_acl_restricted": true,
+    "git_ignored": true,
+    "candidate_content_used_for_verification": false
+  },
+  "automated_tests": {
+    "passed": 168,
+    "skipped": 0,
+    "seconds": 41.73
+  }
+}

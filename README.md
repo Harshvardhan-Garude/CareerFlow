@@ -87,7 +87,7 @@ The script creates isolated synthetic data, owns its worker processes on port 80
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-**78 tests passed with no skips.** Tests cover policy boundaries, cooldowns, unknowns, job deduplication, concurrent reservations, evidence validation, approval invalidation, duplicate submission, receipt reconciliation, referral timing, persistent state and recruiter-response cancellation. Native Relate tests use the actual embedded engine. Mocked provider tests and the LOCAL workflow simulator are distinguished from the separately executed real Diagrid runs, including native timer expiry. Exact results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
+**168 tests passed with no skips.** Tests cover policy boundaries, cooldowns, unknowns, job deduplication, concurrent reservations, evidence validation, approval invalidation, duplicate submission, receipt reconciliation, referral timing, persistent state and recruiter-response cancellation. Native Relate tests use the actual embedded engine. Mocked provider tests and the LOCAL workflow simulator are distinguished from the separately executed real Diagrid runs, including native timer expiry. Exact results are in [docs/VERIFICATION.md](docs/VERIFICATION.md).
 
 ## Architecture and sponsor roles
 
@@ -106,7 +106,7 @@ flowchart LR
 
 SQLite is the source of truth for transactional application state, approval versions and quota reservations. The separate portal database records the side effect before workflow completion, which lets recovery reconcile rather than duplicate it. Relate supplies graph-based evidence/contact/policy retrieval. More in [architecture](docs/ARCHITECTURE.md) and [sponsor integration details](docs/SPONSORS.md).
 
-Nasiko-compatible router and read-only MCP gateway adapters are included, but they are **not wired into the normal assessment flow or verified against a hosted Nasiko deployment**. Current reasoning is local and deterministic; model calls are zero and token usage is unavailable. No hosted Nasiko tracing is claimed.
+Optional OpenAI, Nasiko and offline model providers now use validated JSON, a persistent $2.50 operational/$3 hard spending limit and restart-safe result caching. Direct OpenAI and Firecrawl were verified independently with synthetic/public inputs; the OpenAI check cost an estimated $0.000834. The normal application lifecycle remains deterministic. Nasiko hosting/gateway credentials and local Gmail consent remain pending. See the [integration status report](docs/INTEGRATION_STATUS.md). No hosted Nasiko tracing is claimed.
 
 ## Data, attribution and limits
 
@@ -117,3 +117,22 @@ Resume tailoring selects and reorders exact verified evidence; it does not gener
 The preferred [Nasiko/LangGraph starter](https://github.com/nasiko-ankit/brief-graph-diagrid) and [official Diagrid quickstart](https://github.com/diagridio/catalyst-quickstarts) were inspected and run unchanged before product work. CareerFlow’s application code is newly implemented against the documented SDKs; no unlicensed starter implementation was copied. Dependency licensing, source revisions and attribution are recorded in [RESEARCH.md](docs/RESEARCH.md). The Diagrid package has its own BUSL-based terms; Relate is Apache-2.0.
 
 See [the current handoff](docs/HANDOFF.md) for implemented scope and remaining work.
+
+## Verify optional providers safely
+
+```powershell
+# Local metadata only; no remote calls:
+.\.venv\Scripts\python.exe scripts/verify_integrations.py
+# Tiny synthetic direct OpenAI test, budgeted and cached:
+.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider openai --live
+# Separate routes; missing credentials are reported explicitly:
+.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider firecrawl --live
+.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider gateway --live
+# Local Gmail: explicit user sign-in, then profile connectivity only:
+.\.venv\Scripts\python.exe scripts/setup_gmail.py authorize
+.\.venv\Scripts\python.exe scripts/verify_integrations.py --provider gmail --live
+```
+
+Keep `CAREERFLOW_LLM_PROVIDER=offline` for the existing synthetic application demo. Direct model settings and Nasiko router settings are separate in `.env.example`. The budget ledger and validated result cache live in `.local/private/llm-budget.sqlite3`; do not delete or relocate this ledger to reset spending. One attempt is allowed per exact input, with SDK retries disabled. Unknown outcomes block further paid calls until verified billing reconciliation. The development limit covers calls through this application; unrelated use of the same OpenAI account is outside its ledger.
+
+The Gmail helper requests only `gmail.readonly`; it has no send or draft-write method. Store the OAuth JSON, token and private TeX source only under ignored private paths. No private resume or Gmail content is used by the synthetic verification.

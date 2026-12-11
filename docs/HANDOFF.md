@@ -1,6 +1,6 @@
 # CareerFlow implementation handoff
 
-Updated December 11, 2026. **The end-to-end MVP is implemented, 78 automated tests pass, and its real Diagrid recovery demonstrations passed.** This replaces the preparation-only handoff. Historical starter verification remains available for attribution.
+Updated December 11, 2026. **The end-to-end MVP is implemented, 168 automated tests pass, and its real Diagrid recovery demonstrations passed.** This replaces the preparation-only handoff. Historical starter verification remains available for attribution.
 
 ## Repository
 
@@ -12,7 +12,7 @@ Python/FastAPI serves a static dashboard with fixture/live-feed discovery, ranke
 
 The domain layer implements five strategies, rolling application limits, cooldowns, incomplete-history uncertainty, scarcity-based ranking, transactional slot reservations, version-bound approvals and persistent application/interaction history. Unknown policy is fail-closed. New official-source research can update stored policy.
 
-Real Diagrid/Dapr workflows use activities, durable referral/follow-up timers, external events and retries. LangGraph handles local evidence matching and policy assessment inside an activity. This is deterministic reasoning: model calls are zero, token usage unavailable.
+Real Diagrid/Dapr workflows use activities, durable referral/follow-up timers, external events and retries. LangGraph handles local evidence matching and policy assessment inside an activity. The application lifecycle still uses deterministic reasoning. A separate synthetic direct-OpenAI verification made one measured call; see the integration increment below.
 
 Independent sandbox receipts survive worker failure. Recovery reconciles a stable key rather than duplicating a submission. Recruiter input is persisted immediately and cancels follow-ups even during a timer race. Users can regenerate changed materials, explicitly reconsider held/review opportunities after correcting facts, and perform lookup-only reconciliation for uncertain submissions.
 
@@ -27,7 +27,7 @@ Actual embedded Neo4j Relate supplies evidence/contact/policy/application relati
 | C | `cf-0b3f3a0747124d358a5b0eb52b865018` | Crash after portal acceptance; PID `10972` → `23124`; two submit executions, one receipt |
 | Timer expiry | `cf-97dfed97b77842f7ac10f84946d2bf08` | Native 20-second referral wait → TIMED_OUT; native 20-second follow-up wait → DUE; one receipt, no outbound messages |
 
-Interrupted runs resumed without a new start request. The Diagrid control plane independently confirmed A/B/C completed, with named activity history, TimerCreated and external events. The browser flow was exercised through discovery, approval, receipt inspection, interview response and cancellation. Final complete suite: **78 passed in 14.87 seconds, no skips**.
+Interrupted runs resumed without a new start request. The Diagrid control plane independently confirmed A/B/C completed, with named activity history, TimerCreated and external events. The browser flow was exercised through discovery, approval, receipt inspection, interview response and cancellation. Original MVP suite: **78 passed in 14.87 seconds, no skips**. The current integration increment passes 168 tests.
 
 Public evidence: `evidence/careerflow-live.json`, `evidence/careerflow-timers.json`, `evidence/careerflow-cloud-history.json`. Read-only provider smoke evidence verifies five Greenhouse descriptions and Google's official 3/30-day and same-job 90-day policy. See `VERIFICATION.md` for boundaries and sources.
 
@@ -76,3 +76,11 @@ The harness owns port 8011 and creates fresh ignored data. `--keep-running` pres
 `core.py`/`storage.py`: domain and portal. `workflows.py`: Dapr orchestration. `memory.py`/`providers.py`: integrations. `api.py`/`static/`: dashboard. `scripts/live_demo.py`: recovery harness. Architecture, narration and sponsor details are in neighboring documents.
 
 Application code is original against documented SDKs; unlicensed starter implementations were not vendored. Preserve attribution in `RESEARCH.md` and the historical test records. Next optional work is hosted Nasiko with real routed explanations/traces, broader policy sources, authorized production connectors and multi-user security. Preserve the reproducible sandbox and live durability evidence while extending it.
+
+## Integration increment — December 11, 2026
+
+The complete updated suite passed **168 tests in 41.73 seconds, no skips**. Direct OpenAI `gpt-5.4-mini` passed a synthetic structured-output test (469 input / 107 output tokens; conservative estimated cost **$0.000834**). Fresh-process cache reuse kept the paid-attempt count at one. The persistent ledger has no outstanding reservations, with a $2.50 operational limit and $3 hard ceiling. Do not erase `.local/private/llm-budget.sqlite3` or use per-run ledgers for live calls.
+
+Direct Firecrawl credential/search/scrape checks passed. Nasiko MCP/router/hosted traces remain unavailable because their configuration and authorized inbound flow are absent. The connected Codex Gmail plugin works, but CareerFlow's separate OAuth token still needs user consent; no mailbox content was retrieved. The downloaded OAuth JSON and master TeX were moved into ignored `.local/private/gmail/client_secret.json` and `.local/private/resume/master.tex` with hash preservation and restricted Windows ACLs. Credentials were separated in the existing private `.env` without displaying them.
+
+Use `scripts/verify_integrations.py` for local metadata, `--provider openai --live` for the cached synthetic smoke, and `scripts/setup_gmail.py authorize` for explicit read-only Google consent. See [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) for commands, source evidence, unavailable integrations and the exact nine future activity boundaries. Those future external operations are not yet wired into the existing application workflow. Keep existing v1 history intact when adding a new workflow version.
