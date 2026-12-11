@@ -1,0 +1,31 @@
+[project]
+name = "careerflow"
+version = "0.1.0"
+description = "A durable strategic job-search agent with approval-gated sandbox applications"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "diagrid[langgraph]==0.5.0",
+  "diagrid-core==0.4.2",
+  "diagrid-cli==0.4.2",
+  "dapr==1.17.3",
+  "dapr-agents==1.0.1",
+  "dapr-ext-workflow==1.17.3",
+  "durabletask-dapr==0.17.4",
+  "fastapi==0.136.1",
+  "uvicorn[standard]==0.46.0",
+  "langgraph==1.2.9",
+  "relate-db==1.5.0",
+  "httpx==0.28.1",
+  "python-dotenv==1.2.2",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["live: requires a real Diagrid connection and explicit opt-in"]
