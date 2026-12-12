@@ -1,10 +1,13 @@
 /* No background discovery or paid work. Refresh only reads local results. */
 const $ = s => document.querySelector(s);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const e = escapeHtml, demo = new URLSearchParams(location.search).get('mode') === 'demo';
-let state = {}, view = 'today', currentRun = null, packet = null, uncertainty = null, opportunityPacket = null, researchJob = null;
+const params=new URLSearchParams(location.search), pageMode=params.has('mode')?params.get('mode'):'private';
+const validMode=['private','redacted','demo'].includes(pageMode), demo=pageMode==='demo', redacted=pageMode==='redacted', e=escapeHtml;
+let state = {}, view = redacted?'map':(['today','attention','referrals','sources','map'].includes(params.get('view'))?params.get('view'):'today'), currentRun = null, packet = null, uncertainty = null, opportunityPacket = null, researchJob = null;
+let mapMounted=false;
 let contactContext = null, referralContext = null;
 async function api(path, body, method) {
+  if(!validMode||(redacted&&path!=='/api/v3/career-map?mode=redacted'))throw Error('This view permits only the redacted Career Map.');
   const response = await fetch(path, {method:method || (body ? 'POST' : 'GET'), headers:{'Content-Type':'application/json','X-CareerFlow':'1'}, body:body ? JSON.stringify(body) : undefined});
   const data = await response.json();
   if (!response.ok) throw Error(data.detail || 'This operation could not be completed.');
@@ -46,12 +49,29 @@ function resumeChanges(changes) {
   return [...lines,...Object.entries(counts).map(([key,count])=>`${count} ${labels[key]||key.replaceAll('_',' ')}`)].map(e).join('<br>');
 }
 function notice(message) { $('#notice').textContent = message; }
+function configureShell(){
+  const restricted=redacted||!validMode;
+  document.querySelectorAll('nav button').forEach(b=>{b.hidden=restricted&&b.dataset.view!=='map';b.classList.toggle('active',b.dataset.view===view);});
+  document.body.classList.toggle('map-view',view==='map');
+  $('#mode-label').textContent=!validMode?'VIEW UNAVAILABLE':redacted?'REDACTED LIVE STRUCTURE · ANONYMIZED ON SERVER':demo?'SYNTHETIC DEMONSTRATION · RECORDED RESULTS':'LOCAL PRIVATE WORKSPACE · V3';
+  $('#mode-link').textContent=restricted||demo?'Return to private workspace':'Synthetic demo';
+  $('#mode-link').href=restricted?'/v3?view=map':demo?'/v3':'/v3?mode=demo';
+  document.querySelector('.brand').href=redacted?'/v3?view=map&mode=redacted':!validMode?'/v3?view=map&mode=redacted':'/v3';
+  document.querySelector('h1').textContent=view==='map'?'Your career, connected.':'Your next move.';
+  $('#subtitle').textContent=view==='map'?(redacted?'Real relationship structure. Private labels and actions stay off this screen.':demo?'Explore recorded synthetic evidence and connections.':'Follow the evidence behind your opportunities, people and prepared work.'):'A short list, grounded in your experience. You choose what happens next.';
+  if(restricted){state={};currentRun=null;packet=null;uncertainty=null;opportunityPacket=null;contactContext=null;referralContext=null;researchJob=null;$('#detail').close();$('#detail-content').replaceChildren();document.querySelector('footer').textContent=redacted?'Read-only redacted structure · No private details · No messages or applications sent':'Unknown mode · No workspace data loaded';}
+}
+async function openMapRun(id){
+  if(redacted||!validMode)throw Error('Private actions are unavailable in this view.');
+  if(demo&&!state.profile)state=await api('/api/v3/dashboard?mode=demo');
+  await showRun(id);
+}
 async function refresh() {
+  configureShell();
+  if(!validMode){$('#content').textContent='This workspace mode is not supported. Choose the explicit private workspace link or open the redacted Career Map.';return;}
+  if(view==='map'){if(mapMounted)await window.CareerMap.refresh();else await render();return;}
   state = await api('/api/v3/dashboard?mode='+(demo?'demo':'private'));
-  $('#mode-label').textContent = demo ? 'SYNTHETIC DEMONSTRATION · RECORDED RESULTS' : 'LOCAL PRIVATE WORKSPACE · V3';
-  $('#mode-link').textContent = demo ? 'Return to private workspace' : 'Synthetic demo';
-  $('#mode-link').href = demo ? '/v3' : '/v3?mode=demo';
-  render();
+  await render();
 }
 function card(row) {
   const job=row.job;
@@ -66,6 +86,10 @@ function card(row) {
   <div class="actions">${row.run_id?`<button class="primary" data-run="${e(row.run_id)}">Review progress</button>`:!demo?`<button class="primary" data-prepare="${e(row.job_id)}">Prepare & review evidence</button>`:''}${!demo?`<button data-research="${e(row.job_id)}">Company & outreach</button><button data-contacts="${e(row.job_id)}">Referrals & contacts</button>`:''}${link(job.application_url,'Employer posting')}</div></article>`;
 }
 function render() {
+  configureShell();
+  if(!validMode)return;
+  if(view==='map'){mapMounted=true;return window.CareerMap.mount($('#content'),{mode:pageMode,onRun:openMapRun});}
+  if(mapMounted){window.CareerMap.unmount();mapMounted=false;}
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
   const content=$('#content'), rows=state.opportunities||[], attention=state.attention||[], counts=state.batch?.counts||{};
   if(view==='today') {
@@ -174,6 +198,7 @@ async function showRun(id) {
 }
 async function act(action) {
   if(action==='close'){ $('#detail').close(); return; }
+  if(redacted||!validMode)throw Error('This view is read-only.');
   if(action==='run-refresh'){ await showRun(currentRun.run.id); return; }
   if(demo) throw Error('The synthetic demonstration is read-only.');
   if(action==='history-confirm') {
@@ -222,9 +247,15 @@ async function act(action) {
 }
 document.addEventListener('click',async event=>{
   const target=event.target.closest('button'); if(!target)return;
+  if(target.closest('.career-map'))return;
   try {
     target.disabled=true;
-    if(target.dataset.view){view=target.dataset.view;render();}
+    if(target.dataset.view){
+      if(!validMode||(redacted&&target.dataset.view!=='map'))return;
+      view=target.dataset.view;
+      const url=new URL(location.href);url.searchParams.set('view',view);history.replaceState(null,'',url);
+      if(view==='map'||!state.profile)await refresh();else await render();
+    }
     else if(target.id==='refresh')await refresh();
     else if(target.dataset.run)await showRun(target.dataset.run);
     else if(target.dataset.research)await showResearch(target.dataset.research);

@@ -1,5 +1,5 @@
 """V3 daily discovery endpoints. V1/V2 workflow and consent APIs are retained."""
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from pathlib import Path
 import json
@@ -10,6 +10,18 @@ from .evidence_selection import SELECTION_VERSION
 from .storage import digest
 
 router = APIRouter(prefix="/api/v3")
+
+
+@router.get("/career-map")
+def graph_view(request: Request, response: Response, mode: str = "redacted"):
+    response.headers["Cache-Control"] = "no-store"
+    if mode not in {"private", "redacted", "demo"}:
+        raise HTTPException(422, "Choose private, redacted or demo", headers={"Cache-Control":"no-store"})
+    from .career_map import career_map
+    try:
+        return career_map(request.app.state.v2, getattr(request.app.state,"referrals",None), mode=mode)
+    except Exception:
+        raise HTTPException(409, "The requested local graph is not available", headers={"Cache-Control":"no-store"}) from None
 
 
 class DiscoveryRequest(BaseModel):

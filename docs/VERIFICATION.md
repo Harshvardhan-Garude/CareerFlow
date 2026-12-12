@@ -2,6 +2,16 @@
 
 Verified December 11, 2026. This report distinguishes native cloud execution, actual local integrations, fixture behavior and unverified optional adapters. No real job application, email, referral request or LinkedIn message was submitted.
 
+## Career Map verification
+
+The live private endpoint returned **211 nodes / 330 relationships** from actual Neo4j Relate reads, with no omitted records. The private map exposes fourteen resume-evidence nodes, five preparations, five source-backed resume versions with working local PDF links, two referrals and four contacts. The redacted endpoint retained the same topology while withholding every checked private label/evidence string (180 checks), remapping identifiers, and omitting all private details, actions and statuses. The distinct synthetic endpoint returned 33 nodes / 84 relationships without accessing the private graph, contacts or mailbox.
+
+The focused map/memory/workspace/API/referral regression passed **73 tests**. Additional tests cover actual owner-thread Relate export, type/ID collisions, no false personal relationship for public contacts, preserved synthetic job artifacts, URL-less jobs, bounded PDF paths, output bounds, mode validation and fixed privacy-safe errors with `Cache-Control: no-store`. Frontend checks cover map-only loading and refresh, invalid-mode rejection, stale requests, escaped labels, safe actions and private/redacted/synthetic isolation.
+
+Live browser interaction verified the private and redacted views, grouped overview, filters, keyboard selection, saved resume-to-evidence connections, contact details and zoom. No private screenshot or map response is published. The feature performs no provider request, workflow start, send or application. State preservation checks compare all fifteen existing V2 run records, all four referral records, the master resume hash and the global budget; all are unchanged. OpenAI accounting remains 43 attempts / $0.110305, with zero outstanding reservations.
+
+All five compiled-resume routes returned HTTP 200, PDF content type and a valid PDF header. The final labels identify each preparation's company/role and each resume's company, version and role context. The final map subset passed eleven tests and the full tree collects 654 tests; GitHub CI runs that complete tree and `node scripts/check_career_map_ui.cjs`. The running worker's final health check is PID 10096, `workflow_mode=diagrid`. Earlier PID/test snapshots below remain historical measurements.
+
 ## Latest V3 autonomous discovery and referral verification
 
 This increment is separate from the preserved V2 submission and the earlier curated V3 checkpoint. Sanitized source measurements are [autonomous verification](evidence/autonomous-verification.json); independent Diagrid connector observations are [cloud metadata](evidence/autonomous-cloud-metadata.json). Provider payloads are withheld by the organization's sharing policy, not missing. Condensed history entry counts are not total activity counts.

@@ -4,6 +4,10 @@ CareerFlow connects public research, evidence-grounded reasoning, local resume g
 
 ## V2 workflow and privacy boundaries
 
+The V3 [Career Map](CAREER_MAP.md) is a separate local read model, exposed through `GET /api/v3/career-map`. Native graph export queries Relate on its owner thread. Preparation and referral projections are joined by typed identities, with explicit saved resume-to-evidence links; legacy preparation contact edges are excluded so public contact proposals do not become personal relationships. The SVG viewer has no external dependencies or write operations.
+
+Private node details are allowlisted. Redacted mode remaps identifiers and replaces identity/fact labels on the server, and its page never fetches the private dashboard. Synthetic mode separately reads only the synthetic profile and scoped preserved artifacts. All map responses use `no-store`; malformed modes and failures return fixed non-sensitive errors. The original workflow, consent and cost controls remain unchanged.
+
 The loopback dashboard at `/v2` starts three separately registered workflows:
 
 | Native workflow | Activity boundaries | Result |

@@ -12,6 +12,8 @@ CareerFlow uses **real Diagrid/Dapr workflows**, a LangGraph assessment graph an
 
 The latest [V3 branch](https://github.com/Harshvardhan-Garude/CareerFlow/tree/codex/careerflow-v3) adds the daily action dashboard at `/v3`: automatic discovery, truthful source coverage, ranked relationship proposals, local unsent outreach and durable referral waits that begin only after manual send confirmation. Public Nasiko/Firecrawl research supplies sourced contacts; Hunter lookup results and private candidate facts stay local. The GitHub default and the local setup example below continue to target the recorded V2 submission.
 
+**Career Map** adds a clickable view of resume evidence, skills, opportunities, prepared resumes and referral contacts. Open [the private map](http://127.0.0.1:8010/v3?view=map), [the redacted map](http://127.0.0.1:8010/v3?view=map&mode=redacted), or [the synthetic map](http://127.0.0.1:8010/v3?view=map&mode=demo). The redacted view anonymizes actual stored connections on the server; the synthetic view remains separate. Viewing the map starts no paid operation or workflow. See [Career Map usage and privacy](docs/CAREER_MAP.md).
+
 ## Live V2 workspace
 
 Open [the V2 dashboard](http://127.0.0.1:8010/v2) after starting the app. It supports a recovered 30-company watchlist, Greenhouse/Ashby/Lever boards, bounded startup search, LinkedIn alerts through Gmail and manually supplied jobs. Employer confirmation is distinct from unverified alerts and search results.

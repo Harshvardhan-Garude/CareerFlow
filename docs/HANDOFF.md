@@ -4,6 +4,16 @@
 
 Local daily workspace: `http://127.0.0.1:8010/v3`; synthetic-only demo: `http://127.0.0.1:8010/v3?mode=demo`. Existing runtime state and shared budget must be preserved. No schedule or outbound application/email is enabled.
 
+## Career Map continuation
+
+The daily dashboard now includes a read-only Career Map. Private URL: `/v3?view=map`; actual redacted structure: `/v3?view=map&mode=redacted`; separate synthetic records: `/v3?view=map&mode=demo`. See [CAREER_MAP.md](CAREER_MAP.md) for navigation and privacy boundaries. The map joins stored resume evidence, skills, employer opportunities, preparation/resume versions and evidence-backed referral contacts. It starts no provider request or workflow, and private graph viewing does not grant model-transmission or sending approval.
+
+`career_map.py` serves allowlisted graph read models, `GraphMemory.export_graph` queries actual Relate on its owner thread, and `static/career-map.js` provides the interactive viewer. The redacted page must never load the private dashboard or private map response. The original synthetic demo remains private-read-free. Legacy preparation contact edges are excluded from the combined view so publicly discovered professionals are not mislabeled as known relationships. SQLite and workflow stores remain authoritative.
+
+The verified map contains 211 nodes/330 relationships, including fourteen resume-evidence items, five preparation/resume pairs, two referral records and four contacts. Its 120 stored jobs include records beyond the current ten-job shortlist. The redacted response retains the same topology without private labels, details or actions; the separate synthetic view has 33 nodes/84 relationships. All five compiled PDF links are available locally. See the latest verification section for checks and runtime preservation.
+
+Current worker after the final map reload: PID 10096, launcher 21172, still `durable-agent` on port 8010 in Diagrid mode. All fifteen V2 run records, four referral records, the master hash and shared ledger match the pre-map baseline. The focused integration suite passed 73 tests, the final label/privacy subset passed 11, and the complete tree collects 654 tests. Published CI checks the complete suite plus the persistent synthetic UI/navigation/privacy smoke. No paid/provider operation was started; model accounting remains 43 attempts/$0.110305.
+
 ## Latest autonomous discovery and referral increment
 
 Read [AUTONOMOUS_RESULTS.md](AUTONOMOUS_RESULTS.md), [HUNTER.md](HUNTER.md), [REFERRAL_LIFECYCLE.md](REFERRAL_LIFECYCLE.md) and [VERIFICATION.md](VERIFICATION.md) for the new measured results. This supersedes the earlier manually curated eight-job checkpoint, while retaining its artifacts and all V1/V2 histories.

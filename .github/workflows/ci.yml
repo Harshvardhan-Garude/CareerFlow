@@ -11,3 +11,6 @@ jobs:
       - run: uv sync --locked
       - run: mkdir -p .local
       - run: uv run pytest -q --basetemp .local/pytest-ci
+      # Node is only needed for this dependency-free development check.
+      - name: Career Map UI privacy and navigation
+        run: node scripts/check_career_map_ui.cjs

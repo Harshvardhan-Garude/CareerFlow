@@ -119,6 +119,12 @@ class GraphMemory:
             ak = f"Application:{interaction.get('application_id')}"
             if ak in nodes:
                 link(ak, "HAS_INTERACTION", ik)
+        for saved in list(nodes.values()):
+            if saved["label"] != "ResumeVersion": continue
+            for identity in saved["payload"].get("evidence_ids", []):
+                for label in ("Experience", "Project"):
+                    target = f"{label}:{identity}"
+                    if target in nodes: link(saved["key"], "INCLUDES_EVIDENCE", target)
         return nodes, edges
 
     def sync_snapshot(self, snapshot: dict) -> None:
@@ -243,6 +249,38 @@ class GraphMemory:
                 nodes = self._conn.execute("MATCH (n:CFNode) RETURN count(n) AS total").single()["total"]
                 edges = self._conn.execute("MATCH (:CFNode)-[r]->(:CFNode) RETURN count(r) AS total").single()["total"]
                 return {"provider": "Neo4j Relate", "mode": "LOCAL", "nodes": nodes, "relationships": edges}
+            return self._run(read)
+
+    def export_graph(self, *, max_nodes=10000, max_edges=30000) -> dict:
+        """Bounded local graph export; callers must separately allowlist payloads.
+
+        Native rows are queried on the Relate owner thread, never reconstructed
+        from a cached snapshot and presented as a successful Relate query.
+        """
+        if type(max_nodes) is not int or not 1 <= max_nodes <= 10000 or type(max_edges) is not int or not 1 <= max_edges <= 30000:
+            raise ValueError("Bounded graph export limits are required")
+        with self._lock:
+            if self.mode == "local":
+                projected, links = self._projection(self._snapshot)
+                all_nodes = [{"key":key,"type":value["label"],"payload":value["payload"]} for key,value in sorted(projected.items())]
+                all_edges = [{"source":a,"relation":kind,"target":b} for a,kind,b in sorted(links)]
+                total_nodes, total_edges = len(all_nodes), len(all_edges)
+                nodes = all_nodes[:max_nodes]
+                keys = {node["key"] for node in nodes}
+                edges = [edge for edge in all_edges if edge["source"] in keys and edge["target"] in keys][:max_edges]
+                return {"provider":"LOCAL JSON projection (simulator)","nodes":nodes,"edges":edges,
+                        "omitted_nodes":total_nodes-len(nodes),"omitted_edges":total_edges-len(edges)}
+            def read():
+                total_nodes = self._conn.execute("MATCH (n:CFNode) RETURN count(n) AS total").single()["total"]
+                total_edges = self._conn.execute("MATCH (:CFNode)-[r]->(:CFNode) RETURN count(r) AS total").single()["total"]
+                rows = self._conn.execute(f"MATCH (n:CFNode) RETURN n.key AS key, labels(n) AS labels, n.payload AS payload ORDER BY n.key LIMIT {max_nodes}").fetchall()
+                nodes = [{"key":row["key"],"type":next((label for label in row["labels"] if label != "CFNode"),"Unknown"),
+                          "payload":json.loads(row["payload"])} for row in rows]
+                keys = {node["key"] for node in nodes}
+                rows = self._conn.execute(f"MATCH (a:CFNode)-[r]->(b:CFNode) RETURN a.key AS source, type(r) AS relation, b.key AS target ORDER BY a.key, b.key LIMIT {max_edges}").fetchall()
+                edges = [{"source":row["source"],"relation":row["relation"],"target":row["target"]} for row in rows if row["source"] in keys and row["target"] in keys]
+                return {"provider":"Neo4j Relate","nodes":nodes,"edges":edges,
+                        "omitted_nodes":total_nodes-len(nodes),"omitted_edges":total_edges-len(edges)}
             return self._run(read)
 
     def close(self):
