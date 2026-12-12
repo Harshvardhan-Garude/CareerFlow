@@ -3,6 +3,7 @@ const $ = s => document.querySelector(s);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const e = escapeHtml, demo = new URLSearchParams(location.search).get('mode') === 'demo';
 let state = {}, view = 'today', currentRun = null, packet = null, uncertainty = null, opportunityPacket = null, researchJob = null;
+let contactContext = null, referralContext = null;
 async function api(path, body, method) {
   const response = await fetch(path, {method:method || (body ? 'POST' : 'GET'), headers:{'Content-Type':'application/json','X-CareerFlow':'1'}, body:body ? JSON.stringify(body) : undefined});
   const data = await response.json();
@@ -11,6 +12,27 @@ async function api(path, body, method) {
 }
 const json = value => e(JSON.stringify(value, null, 2));
 const pill = (value, warning=false) => value ? `<span class="pill${warning ? ' warning' : ''}">${e(String(value).replaceAll('_',' '))}</span>` : '';
+const when = value => value ? e(new Date(value).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})) : 'Not known';
+const count = value => value == null ? 'Unknown' : e(value);
+function mailboxSuggestions(item, attention, index) {
+  const proposed=item.history_suggestions||[], ids=new Set(proposed.map(p=>p.run_id));
+  const details=proposed.length?`<h4>Proposed matches · review required</h4><ul class="reasons">${proposed.map(p=>`<li><strong>${e(p.company)} · ${e(p.title)}</strong><br><span class="small">${(p.reasons||[]).map(e).join(' · ')}</span></li>`).join('')}</ul>`:`<p class="small">${item.history_suggestions_status==='LOCAL_MATCHING_UNAVAILABLE'?'Saved matching evidence is unavailable for this receipt. Review it manually.':'No sufficiently supported match was found. Choose an application only if you can verify the association.'}</p>`;
+  const options=proposed.map(p=>`<option value="${e(p.run_id)}">Suggested: ${e(p.company)} · ${e(p.title)}</option>`).join('')+attention.filter(r=>!ids.has(r.run_id)).map(r=>`<option value="${e(r.run_id)}">${e(r.company||'')} · ${e(r.title||r.run_id)}</option>`).join('');
+  return `${details}<label>Confirm the actual association<select id="v3-match-${index}"><option value="">Choose the correct application…</option>${options}</select></label><p class="small">Suggestions do not confirm that an application was submitted.</p>`;
+}
+function coveragePanel() {
+  const coverage=state.employer_coverage, sources=state.batch?.sources||[], simplify=sources.find(s=>s.source_kind==='simplify');
+  if(!coverage)return '';
+  const amounts=coverage.status_counts||{};
+  return `<section class="card coverage"><h2>Source coverage · ${count(coverage.attempted)} / ${count(coverage.configured)} attempted</h2><p>${pill((amounts.SUCCESS||0)+' complete')}${pill((amounts.PARTIAL||0)+' partial',true)}${pill((amounts.BLOCKED||0)+' blocked',true)}${pill((amounts.UNSUPPORTED||0)+' unsupported',true)}${pill((amounts.FAILED||0)+' failed',true)}</p><p class="small">Blocked or unsupported means unknown coverage, not zero jobs. Partial results and earlier successful checkpoints are preserved.</p><div class="table-scroll"><table><thead><tr><th>Company / source</th><th>Status</th><th>Records</th><th>Pages / total</th><th>Last success</th></tr></thead><tbody>${(coverage.companies||[]).map(c=>`<tr><td>${e(c.company||c.company_id)}<small>${e(c.retrieval_method||'')}</small></td><td>${pill(c.status,!['SUCCESS','COMPLETE'].includes(c.status))}<small>${e(c.error_code||'')}</small></td><td>${count(c.counts?.records_retrieved)}<small>${c.counts?.candidates_returned==null?'':count(c.counts.candidates_returned)+' candidates'}${c.counts?.http_cache_hits?' · cached response':''}</small></td><td>${count(c.counts?.pages_requested)} / ${count(c.counts?.source_total)}<small>${c.counts?.pagination_complete?'Complete':'Bounded / incomplete'}</small></td><td>${when(c.last_successful_at)}</td></tr>`).join('')}</tbody></table></div><div class="source-note"><h3>Simplify · structured new-grad listings</h3>${simplify?`${pill(simplify.status,simplify.status!=='SUCCESS')}<p>${count(simplify.counts?.records_retrieved)} source records · ${count(simplify.counts?.fresh_records)} active listings from 0d / 1d / 2d · ${count(simplify.counts?.fresh_new_records)} newly seen</p><p class="small">${simplify.unchanged_revision?'Unchanged source revision; normalized cache reused.':'Source revision checked.'} Every recommendation still needs employer verification. ${e(simplify.error_code||'')}</p>`:'<p>Not attempted in the latest batch. The all-source sweep includes Simplify automatically.</p>'}</div></section>`;
+}
+function referralList() {
+  const runs=(state.referrals||[]).filter(r=>r.profile_id==='private'&&!r.synthetic);
+  return `<h2>Referral and follow-up actions</h2><p class="muted">You review and send each message yourself. Diagrid preserves the waiting state and deadlines; no message or application is sent by these controls.</p><div class="stack">${runs.map(r=>{const row=state.opportunities.find(o=>o.job_id===r.job_id);return `<article class="card row"><div>${pill(r.status)}<h3>${e(row?.job?.company||'Saved opportunity')} · ${e(row?.job?.title||'Referral lifecycle')}</h3><p>${e(r.referral_status||'NOT SENT')} · Follow-up ${e(r.followup_status||'NOT STARTED')}</p><p class="small">${r.deadline?e(r.deadline_kind)+' deadline: '+when(r.deadline):'No timer is active until outreach is confirmed.'}</p>${r.error_code?`<p class="alert">${e(r.error_code)}</p>`:''}</div><button data-referral="${e(r.id)}">Review referral</button></article>`;}).join('')||'<div class="empty">No private referral lifecycle yet. Open “Referrals & contacts” on a verified opportunity, select a sourced contact, and prepare an unsent draft.</div>'}</div>`;
+}
+function historyForm() {
+  return `<details class="card"><summary>Confirm a historical application manually</summary><p>Only record an application you actually submitted. Email observations remain unconfirmed until reviewed. History may still be incomplete.</p><div class="grid2"><label>Company<input id="history-company" required></label><label>Role title<input id="history-title" required></label><label>Actual application date<input id="history-date" type="date" required></label><label>Public employer posting URL<input id="history-url" type="url" required></label><label>Requisition ID, if known<input id="history-req"></label></div><label><input type="checkbox" id="history-confirm">I confirm I personally submitted this application on the stated date.</label><button data-action="history-confirm">Record confirmed history</button><p class="small">${(state.confirmed_history||[]).length} confirmed records retained. Saving does not submit an application.</p></details>`;
+}
 function link(url, label) {
   try { const u=new URL(url); return u.protocol==='https:' ? `<a href="${e(u.href)}" target="_blank" rel="noopener noreferrer">${e(label)} ↗</a>` : ''; } catch { return ''; }
 }
@@ -36,33 +58,88 @@ function card(row) {
   return `<article class="card"><div class="card-top">${pill(job.verification_status,job.verification_status!=='OPEN_VERIFIED')}${row.new_since_previous?pill('NEW'):''}<span class="score">${row.ai_fit??row.score??'—'}<small class="small"> /100</small></span></div>
   <h3>${e(job.title)}</h3><div class="company">${e(job.company)} · ${e(job.location||'Location not supplied')}</div>
   <p class="small">${row.ai_fit!=null?'AI assessment':'Deterministic shortlist score'} · A ranking aid, not a hiring probability</p>
+  ${!demo?`<div>${pill(row.freshness||'DATE UNKNOWN',!row.freshness||row.freshness==='DATE_UNKNOWN')}${pill(row.resume_track||'SOFTWARE ENGINEERING')}</div><p class="small">Posted: ${when(job.posted_at)} · First discovered: ${when(job.first_discovered_at)}<br>Source: ${e(job.provider||'See provenance')} · Availability checked: ${when(job.retrieved_at)}</p>${(row.eligibility_flags||[]).length?`<div class="alert"><strong>Eligibility needs review</strong><p>${row.eligibility_flags.map(f=>e(f.replaceAll('_',' '))).join(' · ')}</p><span class="small">A source flag does not establish your citizenship, sponsorship needs or eligibility.</span></div>`:''}<details><summary>Source provenance</summary><pre>${json({source:job.provider,provenance:job.provenance,eligibility:job.eligibility_indicators,origin:row.shortlist_origin})}</pre></details>`:''}
   <ul class="reasons">${(row.reasons||[]).slice(0,4).map(reason=>`<li>${e(reason)}</li>`).join('')}</ul>
   ${(row.gaps||[]).length?`<details><summary>Qualifications to check</summary><ul class="reasons">${row.gaps.map(gap=>`<li>${e(gap)}</li>`).join('')}</ul></details>`:''}
   <div>${pill(row.seniority_fit)} ${pill(row.strategy||row.run_status)} ${row.pdf_ready?pill('PDF READY'):''}</div>
   <div class="next"><strong>${e(row.next_action)}</strong><p class="small">Company policy: ${e(row.policy_status)}. Review known restrictions and application history before applying.</p></div>
-  <div class="actions">${row.run_id?`<button class="primary" data-run="${e(row.run_id)}">Review progress</button>`:!demo?`<button class="primary" data-prepare="${e(row.job_id)}">Prepare & review evidence</button>`:''}${!demo?`<button data-research="${e(row.job_id)}">Company & outreach</button>`:''}${link(job.application_url,'Employer posting')}</div></article>`;
+  <div class="actions">${row.run_id?`<button class="primary" data-run="${e(row.run_id)}">Review progress</button>`:!demo?`<button class="primary" data-prepare="${e(row.job_id)}">Prepare & review evidence</button>`:''}${!demo?`<button data-research="${e(row.job_id)}">Company & outreach</button><button data-contacts="${e(row.job_id)}">Referrals & contacts</button>`:''}${link(job.application_url,'Employer posting')}</div></article>`;
 }
 function render() {
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
   const content=$('#content'), rows=state.opportunities||[], attention=state.attention||[], counts=state.batch?.counts||{};
   if(view==='today') {
     content.innerHTML=`<div class="stats"><div class="stat"><strong>${rows.length}</strong><span>${demo?'Synthetic preparations':'Verified opportunities shortlisted'}</span></div><div class="stat"><strong>${rows.filter(r=>r.new_since_previous).length}</strong><span>New since previous batch</span></div><div class="stat"><strong>${rows.filter(r=>r.pdf_ready).length}</strong><span>Resumes ready</span></div><div class="stat"><strong>${attention.filter(r=>!['CLOSED','REJECTED'].includes(r.status)).length}</strong><span>Active next actions</span></div></div>
-      ${state.batch?`<p class="muted">Latest discovery: ${e(state.batch.status)} · ${counts.companies_succeeded||0} / ${counts.companies_attempted||0} companies checked · ${counts.full_descriptions_verified||0} full descriptions verified</p>`:''}
+      ${state.batch?`<p class="muted">Latest discovery: ${e(state.batch.status)} · ${counts.companies_attempted??0} companies attempted · ${counts.companies_succeeded??0} complete · ${counts.companies_partial??0} partial · ${counts.employer_verified??counts.full_descriptions_verified??0} employer-verified descriptions</p><p class="small">${e(state.batch.workflow_id)} · ${e(state.batch.shortlist_origin||'Saved discovery results')}</p>`:''}
       <div class="cards">${rows.map(card).join('')}</div>${!rows.length?`<div class="empty"><h2>Your shortlist starts here.</h2><p>Run a bounded discovery batch or add a complete employer posting. Weak and unverified matches stay out of this list.</p>${!demo?'<button class="primary" data-view="sources">Choose discovery sources</button>':''}</div>`:''}`;
   } else if(view==='attention') {
     content.innerHTML=`<h2>What needs you next</h2><div class="stack">${attention.map(r=>`<article class="card row"><div>${pill(r.status)}<h3>${e(r.company||'Opportunity')} · ${e(r.title||r.next_action)}</h3><p>${e(r.next_action)}</p><p class="small">Referral: ${e(r.referral_status)} · Follow-up: ${e(r.followup_status)}</p></div><button data-run="${e(r.run_id)}">Review</button></article>`).join('')||'<p class="empty">No active preparation or application tasks yet.</p>'}</div>
     ${!demo?`<h2>Mailbox matches requiring review</h2><p class="muted">${state.mail_review.length} ambiguous records. These have not been treated as confirmed applications.</p>${state.mail_review.map((m,i)=>`<article class="card"><p>${e(m.type)} · ${e(m.timestamp||'Date unavailable')}</p><p class="small">${e(m.review_reason)}</p><select id="match-${i}"><option value="">Choose the matching application…</option>${attention.map(r=>`<option value="${e(r.run_id)}">${e(state.opportunities.find(o=>o.run_id===r.run_id)?.job?.company||r.run_id)} · ${e(r.status)}</option>`).join('')}</select><button data-match="${i}">Confirm match</button></article>`).join('')}`:''}`;
+  } else if(view==='referrals') {
+    content.innerHTML=demo?'<div class="empty">Private relationship data and referral controls are unavailable in the synthetic demonstration.</div>':referralList();
   } else {
-    content.innerHTML=demo?'<div class="empty">Discovery controls are unavailable in the read-only synthetic demonstration.</div>':`<div class="grid2"><section class="card"><h2>Company watchlist</h2><p>Each company has an independent checkpoint. No model call is needed to build the shortlist.</p><label>Company<select id="company">${state.watchlist.map(c=>`<option value="${e(c.id)}">${e(c.name)}${c.ats?' · '+e(c.ats):''}</option>`).join('')}</select></label><div class="actions"><button class="primary" data-action="discover-company">Check this company</button><button data-action="discover-watchlist">Check first 12 companies</button></div><p class="small">Bounded public retrieval; failed companies remain visible in the batch report.</p></section>
+    content.innerHTML=demo?'<div class="empty">Discovery controls are unavailable in the read-only synthetic demonstration.</div>':`<div class="grid2"><section class="card"><h2>Autonomous discovery</h2><p>Scan the existing thirty-company watchlist, fresh Simplify listings and saved public opportunities. Each source has an independent durable checkpoint.</p><label>Company<select id="company">${state.watchlist.map(c=>`<option value="${e(c.id)}">${e(c.name)}${c.ats?' · '+e(c.ats):''}</option>`).join('')}</select></label><div class="actions"><button class="primary" data-action="discover-watchlist">Scan all 30 + Simplify</button><button data-action="discover-company">Check this company</button><button data-action="discover-simplify">Check Simplify only</button></div><p class="small">Bounded public retrieval, including authorized direct Firecrawl fallback when needed. No OpenAI call. Verify up to 30 candidates and shortlist at most 10; partial and blocked sources stay visible.</p></section>
     <section class="card"><h2>Public startup research</h2><p>Nasiko-hosted research uses Firecrawl. Direct Firecrawl is a separate source; provenance stays explicit.</p><label>Public query<input id="research-query" placeholder="US backend or applied AI engineer startups"></label><div class="actions"><button data-action="nasiko">Research with Nasiko</button><button data-action="startups">Direct Firecrawl discovery</button></div><p class="small">Use public company and role terms only. Results require employer verification.</p></section>
     <section class="card"><h2>Add an opportunity</h2><label>Company<input id="manual-company"></label><label>Title<input id="manual-title"></label><label>Employer posting URL<input id="manual-url" type="url"></label><label>Or paste the full job description<textarea id="manual-description" rows="5"></textarea></label><button data-action="manual" class="primary">Import opportunity</button></section>
     <section class="card"><h2>Mailbox and daily routine</h2><p>Read-only, bounded job-related searches. No messages are sent or modified.</p><div class="actions"><button data-action="alerts">Import new LinkedIn alerts</button><button data-action="mailbox">Sync application responses</button></div><hr><h3>Daily routine · ${e(state.schedule?.config?.local_time||'10:00')} Pacific</h3>${pill(state.schedule?.schedule_enabled?'ENABLED':'NOT ENABLED',true)}<p class="small">Durable timers are implemented and locally tested. Live scheduled execution is not yet verified. A separate budget approval and explicit enablement are required. Existing ChatGPT automations are unchanged.</p><button data-action="schedule-config">Configure the daily routine</button></section></div>
     ${state.batch?`<details class="card"><summary>Latest discovery measurements and checkpoints</summary><pre>${json(state.batch)}</pre></details>`:''}`;
   }
   if(view==='attention'&&!demo&&state.mail_review_v3?.length) {
-    content.innerHTML+=`<h2>Incremental mailbox review</h2><p class="muted">Inferred fields are clues, not confirmed application history. You can match or dismiss each record.</p><div class="stack">${state.mail_review_v3.map((m,i)=>`<article class="card"><h3>${e(m.inferred_fields?.company||'Company needs review')} · ${e(m.inferred_fields?.title||m.type)}</h3><p>${e(m.timestamp)} ${pill('INFERRED · NEEDS REVIEW',true)}</p><p class="small">${e(m.review_reason)}</p><select id="v3-match-${i}"><option value="">Choose the correct application…</option>${attention.map(r=>`<option value="${e(r.run_id)}">${e(r.company||'')} · ${e(r.title||r.run_id)}</option>`).join('')}</select><div class="actions"><button data-mail-v3="${i}">Confirm match</button><button data-dismiss-v3="${e(m.receipt_id)}">Not an application update</button></div></article>`).join('')}</div>`;
+    content.innerHTML+=`<h2>Incremental mailbox review</h2><p class="muted">Inferred fields are clues, not confirmed application history. You can match or dismiss each record.</p><div class="stack">${state.mail_review_v3.map((m,i)=>`<article class="card"><h3>${e(m.inferred_fields?.company||'Company needs review')} · ${e(m.inferred_fields?.title||m.type)}</h3><p>${e(m.timestamp)} ${pill('INFERRED · NEEDS REVIEW',true)}</p><p class="small">${e(m.review_reason)}</p>${mailboxSuggestions(m,attention,i)}<div class="actions"><button data-mail-v3="${i}">Confirm match</button><button data-dismiss-v3="${e(m.receipt_id)}">Not an application update</button></div></article>`).join('')}</div>`;
   }
   if(view==='attention'&&!demo&&state.application_history?.length)content.innerHTML+=`<details class="card"><summary>Imported application observations (${state.application_history.length})</summary><p>Email observations, user confirmations and synthetic events remain distinct. This import is not a complete application history.</p><pre>${json(state.application_history)}</pre></details>`;
+  if(!demo&&view==='attention')content.innerHTML+=referralList()+historyForm();
+  if(!demo&&view==='sources')content.innerHTML+=coveragePanel();
+}
+async function showContacts(jobId) {
+  if(demo)throw Error('Private contacts are unavailable in the synthetic demonstration.');
+  const row=state.opportunities.find(o=>o.job_id===jobId);
+  if(!row)throw Error('Choose a verified shortlisted opportunity.');
+  const data=await api('/api/career/contacts/'+encodeURIComponent(jobId));
+  contactContext={jobId,row,data};
+  $('#detail-content').innerHTML=`<div class="modal-head"><div><div class="eyebrow">PRIVATE RELATIONSHIP MEMORY · MANUAL OUTREACH</div><h2>${e(row.job.company)} · contacts</h2><p>${e(row.job.title)}</p></div><button class="close" data-action="close">×</button></div><div class="modal-body"><p>Priority comes from documented relationships, current employer evidence and role relevance. A public professional is not assumed to know you. Scores are not referral probabilities.</p><label>Wait after you confirm sending<select id="referral-wait"><option value="48">48 hours</option><option value="72">72 hours</option></select></label><div class="stack">${(data.contacts||[]).map(c=>`<article class="card"><div class="card-top">${pill(c.graph_relationship||c.relationship_class)}${pill(c.recommended_outreach)}<strong>${e(c.priority_score)} priority</strong></div><h3>${e(c.name)}</h3><p>${e(c.role||'Role not supplied')} · ${e(c.relevance||'Needs relevance review')}</p><ul class="reasons">${(c.reasons||[]).map(reason=>`<li>${e(reason)}</li>`).join('')}</ul><p class="small">Employer evidence checked: ${when(c.checked_at)} · ${c.email?'Professional email result saved privately; status needs review.':'No email address is assumed.'}</p>${link(c.source_url||c.profile_url,'Professional source')}<details><summary>Relationship provenance</summary><pre>${json({relationship_class:c.relationship_class,evidence_refs:c.evidence_refs,source_url:c.source_url,source_excerpt:c.source_excerpt,shared_background:c.shared_background,email_status:c.email_status,hunter_result_id:c.hunter_result_id})}</pre></details><div class="actions"><button class="primary" data-create-referral="${e(c.id)}" ${c.recommended?'':'disabled'}>Prepare unsent draft</button>${c.recommended&&!c.email?`<button data-find-email="${e(c.id)}">Find professional email with Hunter</button>`:''}</div></article>`).join('')||'<div class="empty">No current, sourced contact is eligible. Import your own professional connections or add verified public research first. No relationship or address is invented.</div>'}</div><details><summary>Relate relationship memory</summary><pre>${json(data.memory)}</pre></details></div>`;
+  if(!$('#detail').open)$('#detail').showModal();
+}
+async function showReferral(id) {
+  if(demo)throw Error('Private referral controls are unavailable in the synthetic demonstration.');
+  const value=await api('/api/career/referrals/'+encodeURIComponent(id)), detail=value.detail, r=detail.run;
+  if(r.profile_id!=='private'||r.synthetic)throw Error('This lifecycle is outside the private workspace.');
+  referralContext=value;
+  const draft=detail.artifacts?.draft, assessment=detail.artifacts?.reassess||detail.artifacts?.strategy;
+  let controls='';
+  if(r.status==='AWAITING_OUTREACH_REVIEW'&&draft)controls=`<label><input type="checkbox" id="referral-review-confirm">I reviewed this exact draft, recipient and evidence.</label><button class="primary" data-referral-event="draft_reviewed">Confirm draft reviewed</button>`;
+  if(r.status==='AWAITING_OUTREACH_CONFIRMATION')controls=`<label>Where you sent it<select id="referral-channel"><option value="LINKEDIN">LinkedIn</option><option value="EMAIL">Email</option><option value="OTHER_PROFESSIONAL">Other professional channel</option></select></label><label><input type="checkbox" id="referral-sent-confirm">I already sent this reviewed message myself.</label><button class="primary" data-referral-event="outreach_sent">Record that I sent it manually</button><p class="small">This records a fact and starts the ${Math.round(r.wait_seconds/3600)}-hour timer. It does not send the draft.</p>`;
+  if(r.outreach_sent_at&&!r.applied_at&&!['CLOSED','REJECTED','OFFER'].includes(r.status))controls+=`<div class="actions"><button data-referral-event="referral_response" data-outcome="RECEIVED">Record referral received</button><button data-referral-event="referral_response" data-outcome="DECLINED">Record referral declined</button>${['WAITING','TIMEOUT'].includes(r.referral_status)?'<button data-referral-event="wait_longer" data-hours="48">Explicitly wait 48 more hours</button><button data-referral-event="wait_longer" data-hours="72">Explicitly wait 72 more hours</button>':''}</div>`;
+  if(r.status==='READY_TO_APPLY'&&r.preparation_run_id)controls+='<p>Review and approve current materials before applying on the employer site.</p><button data-referral-event="application_confirmed">I submitted the approved application manually</button>';
+  if(r.applied_at&&!['CLOSED','REJECTED','OFFER'].includes(r.status))controls+=`<label>${r.status==='INTERVIEWING'?'Final interview outcome':'Actual application response'}<select id="referral-response">${r.status==='INTERVIEWING'?'<option value="">Choose the actual final outcome…</option>':'<option value="REPLIED">Reply received</option><option value="INTERVIEWING">Interview requested</option>'}<option value="REJECTED">Rejected</option><option value="OFFER">Offer received</option></select></label><button data-referral-event="response">${r.status==='INTERVIEWING'?'Record final outcome':'Confirm response and cancel follow-up'}</button>`;
+  if(r.status==='BLOCKED')controls+='<button data-referral-event="resume">Resume after resolving the blocker</button>';
+  if(!['CLOSED','REJECTED','OFFER'].includes(r.status))controls+='<button data-referral-event="close">Close this lifecycle</button>';
+  $('#detail-content').innerHTML=`<div class="modal-head"><div><div class="eyebrow">PRIVATE REFERRAL · NOTHING SENT AUTOMATICALLY</div><h2>${e(detail.job.company)} · ${e(detail.contact.name)}</h2><p>${e(detail.job.title)} ${pill(r.status)}</p></div><button class="close" data-action="close">×</button></div><div class="modal-body"><div class="actions"><button data-referral="${e(r.id)}">Refresh saved progress</button>${r.preparation_run_id?`<button data-run="${e(r.preparation_run_id)}">Review application materials</button>`:''}${link(detail.job.application_url,'Employer posting')}</div><p class="small">${e(r.workflow_id)}</p><div class="card"><h3>Current decision ${pill(r.strategy)}</h3><p>Referral: ${e(r.referral_status)} · Follow-up: ${e(r.followup_status)}</p><p>${r.deadline?`<strong>${e(r.deadline_kind)} deadline: ${when(r.deadline)}</strong>`:'No active deadline.'}</p><p class="small">Wait preference: ${Math.round(r.wait_seconds/3600)} hours. Waiting survives a worker restart.</p>${detail.contact.email?`<details><summary>Private professional email · ${e(detail.contact.email_status||'UNVERIFIED')}</summary><p>${e(detail.contact.email)}</p><p class="small">Hunter result; accept-all or inferred addresses do not guarantee delivery. Review before sending manually.</p></details>`:''}${r.error_code?`<p class="alert">${e(r.error_code)} · ${e(r.blocked_stage)}</p>`:''}${assessment?`<details><summary>Policy and availability assessment</summary><pre>${json(assessment)}</pre></details>`:''}</div>${draft?`<div class="card"><h3>${e(draft.kind)} ${pill('UNSENT DRAFT')}</h3><pre>${e(draft.body)}</pre><h4>LinkedIn connection note</h4><pre>${e(draft.linkedin)}</pre><p class="small">Review and copy the appropriate draft to your chosen service. The application has no send button.</p></div>`:'<p>Preparation activities are running or blocked. Refresh to read persisted progress.</p>'}<div class="card"><h3>Your next action</h3>${controls||'<p>No manual action is currently required.</p>'}</div><details><summary>Durable activity and event evidence</summary><pre>${json({workflow:value.workflow,attempts:detail.attempts,event_counts:detail.event_counts,timeline:detail.timeline})}</pre></details></div>`;
+  if(!$('#detail').open)$('#detail').showModal();
+}
+async function referralEvent(target) {
+  if(demo||!referralContext)throw Error('Open a private referral first.');
+  const r=referralContext.detail.run, name=target.dataset.referralEvent, payload={confirmed:true,simulated:false};
+  if(name==='draft_reviewed') {
+    if(!$('#referral-review-confirm')?.checked)throw Error('Confirm that you reviewed this exact draft and recipient.');
+    Object.assign(payload,{version:r.version,draft_hash:r.draft_hash});
+  } else if(name==='outreach_sent') {
+    if(!$('#referral-sent-confirm')?.checked)throw Error('Only confirm after you actually sent the reviewed message yourself.');
+    payload.channel=$('#referral-channel').value;
+  } else {
+    if(name==='referral_response')payload.outcome=target.dataset.outcome;
+    if(name==='response') {
+      payload.outcome=$('#referral-response').value;
+      if(!payload.outcome)throw Error('Choose the actual final interview outcome.');
+    }
+    if(name==='wait_longer')payload.hours=Number(target.dataset.hours);
+    const question=name==='application_confirmed'?'Confirm that you personally submitted the approved application on the employer website?':name==='referral_response'?`Confirm that this contact actually ${payload.outcome==='RECEIVED'?'provided':'declined'} the referral?`:name==='response'?'Confirm this actual application response and cancel the pending follow-up?':name==='wait_longer'?`Extend the referral wait by ${payload.hours} hours from now?`:name==='close'?'Close this lifecycle and cancel pending follow-up?':'Resume this lifecycle after resolving its blocker?';
+    if(!confirm(question))return;
+    if(name==='application_confirmed')payload.preparation_version=(await api('/api/v2/runs/'+encodeURIComponent(r.preparation_run_id))).run.version;
+  }
+  await api('/api/career/referrals/'+encodeURIComponent(r.id)+'/events',{name,payload});
+  notice('Confirmation recorded. Nothing was sent or submitted. Refresh saved progress if the durable event is still processing.');
+  await refresh();await showReferral(r.id);
 }
 async function showResearch(jobId) {
   if(demo)throw Error('Research and private drafts are unavailable in the public demonstration.');
@@ -99,6 +176,14 @@ async function act(action) {
   if(action==='close'){ $('#detail').close(); return; }
   if(action==='run-refresh'){ await showRun(currentRun.run.id); return; }
   if(demo) throw Error('The synthetic demonstration is read-only.');
+  if(action==='history-confirm') {
+    if(!$('#history-confirm').checked)throw Error('Explicitly confirm that this application actually occurred.');
+    const fields={company:$('#history-company').value.trim(),title:$('#history-title').value.trim(),applied_at:$('#history-date').value,application_url:$('#history-url').value.trim(),requisition_id:$('#history-req').value.trim(),confirmed:true};
+    if(!fields.company||!fields.title||!fields.applied_at||!fields.application_url)throw Error('Supply the company, role, actual date and employer posting URL.');
+    const result=await api('/api/career/history',fields);
+    notice(result.duplicate?'This confirmed historical application was already recorded.':'Confirmed historical application saved. No application was submitted.');
+    await refresh();return;
+  }
   if(action==='authorize-opportunity') {
     if(!opportunityPacket) throw Error('Review the exact evidence packet first.');
     const result=await api('/api/v3/opportunities/'+opportunityPacket.job_id+'/prepare',{authorize:true,payload_hash:opportunityPacket.payload_hash,profile_version:opportunityPacket.profile_version});
@@ -128,7 +213,7 @@ async function act(action) {
   if(action==='save-claims') { const selected=[...document.querySelectorAll('#claims input:checked')].map(x=>x.value); const evidence=currentRun.profile.evidence.filter(x=>selected.includes(x.id)); await api('/api/v2/runs/'+id+'/materials',{resume_claims:evidence.map(x=>({evidence_id:x.id,text:x.claim}))},'PUT'); await showRun(id); return; }
   if(action==='approve'||action==='applied') { if(!confirm(action==='applied'?'Confirm that you personally submitted this application on the employer website.':'Approve the current version of these materials?'))return; await api('/api/v2/runs/'+id+'/events',{name:action==='applied'?'manual_applied':'approval',payload:{version:currentRun.run.version,confirmed:true,confirmation:true,approved:true}}); await showRun(id); return; }
   let result;
-  if(action==='discover-company'||action==='discover-watchlist') result=await api('/api/v3/discovery',{company_ids:action==='discover-company'?[$('#company').value]:state.watchlist.slice(0,12).map(c=>c.id),profile_id:'private',per_company_limit:20,shortlist_limit:10});
+  if(action==='discover-company'||action==='discover-watchlist'||action==='discover-simplify') result=await api('/api/career/discovery',{company_ids:action==='discover-company'?[$('#company').value]:action==='discover-simplify'?[]:null,include_simplify:action!=='discover-company',include_existing:action==='discover-watchlist',per_company_limit:200,verify_limit:30,shortlist_limit:10});
   if(action==='nasiko'||action==='startups') { const query=$('#research-query').value.trim(); if(!query)throw Error('Enter public role and company terms.'); result=await api('/api/v2/discovery',{source:action==='nasiko'?'nasiko':'startups',query,limit:5}); }
   if(action==='manual') result=await api('/api/v2/discovery',{source:'manual',company:$('#manual-company').value,title:$('#manual-title').value,url:$('#manual-url').value,description:$('#manual-description').value,limit:1});
   if(action==='alerts') result=await api('/api/v3/mailbox',{purpose:'linkedin_alerts'});
@@ -143,6 +228,22 @@ document.addEventListener('click',async event=>{
     else if(target.id==='refresh')await refresh();
     else if(target.dataset.run)await showRun(target.dataset.run);
     else if(target.dataset.research)await showResearch(target.dataset.research);
+    else if(target.dataset.contacts)await showContacts(target.dataset.contacts);
+    else if(target.dataset.referral)await showReferral(target.dataset.referral);
+    else if(target.dataset.referralEvent)await referralEvent(target);
+    else if(target.dataset.createReferral){
+      if(demo||!contactContext)throw Error('Choose a private opportunity and sourced contact.');
+      const result=await api('/api/career/referrals',{job_id:contactContext.jobId,contact_id:target.dataset.createReferral,preparation_run_id:contactContext.row.run_id||null,wait_hours:Number($('#referral-wait').value)});
+      notice('Unsent draft preparation started. No message was sent and no waiting timer has started.');
+      await refresh();await showReferral(result.run.id);
+    }
+    else if(target.dataset.findEmail){
+      if(demo||!contactContext)throw Error('Choose a private professional contact.');
+      if(confirm('Use the bounded Hunter allowance for this specific professional contact? This can use lookup credits and sends no message.')){
+        await api('/api/career/contacts/'+encodeURIComponent(target.dataset.findEmail)+'/email',{confirmed:true});
+        notice('Professional lookup saved with provider provenance. Deliverability is not guaranteed.');await showContacts(contactContext.jobId);
+      }
+    }
     else if(target.dataset.mailV3){ const i=Number(target.dataset.mailV3),run=$('#v3-match-'+i).value;if(!run)throw Error('Choose the actual matching application.');await api('/api/v3/mailbox/review/'+state.mail_review_v3[i].receipt_id,{run_id:run,confirmed:true});await refresh(); }
     else if(target.dataset.dismissV3){if(confirm('Exclude this message from application history?')){await api('/api/v3/mailbox/review/'+target.dataset.dismissV3,{dismiss:true,confirmed:true});await refresh();}}
     else if(target.dataset.prepare){

@@ -2,7 +2,15 @@
 
 V3 is post-submission development on `codex/careerflow-v3`. The GitHub default remains `codex/careerflow-v2`; the recorded commit `021ecae` is preserved by `careerflow-hackathon-v2-2026-12-11`. The user confirmed the hackathon entry links directly to the repository, so changing its default branch makes that link expose V2. No separate video URL was supplied for independent upload verification.
 
-## Working product
+## Latest autonomous and referral checkpoint
+
+The newer [autonomous results](AUTONOMOUS_RESULTS.md) supersede the initial shortlist limitations below: all 30 companies attempted, ten automatically ranked U.S. jobs, persistent Simplify ingestion, actual bounded Hunter use, sourced Relate contact ranking, manual-confirmation referral lifecycles and a new native restart/timeout/duplicate-event proof. Read [the latest handoff](HANDOFF.md) and [verification](VERIFICATION.md) before resuming work. The earlier private materials, ledger and original V2 submission remain preserved.
+
+Coverage is seven successful bounded checks, nine partial, eight blocked, three failed and three unsupported. The original sweep verified 30 full employer descriptions; reranking reused saved evidence without provider calls and selected ten verified opportunities. The new Snowflake and Pinterest preparations finished all seven stages with fits 84 and 78 and distinct one-page PDFs. Both require policy/history review. All five private prepared opportunities are retained; nothing was sent or submitted.
+
+Current global OpenAI accounting is **43 attempts / $0.110305**, zero outstanding or unresolved; this increment added nine attempts / $0.024350. Hunter used **three credits, balance 50 → 47**, with three ACCEPT_ALL results and no deliverability guarantee. Direct Firecrawl's discovery-only journal is 29 reserved, 24 completed, five unresolved; other research/preparation retrieval is outside that count. Scheduled discovery stays disabled. See the latest verification section for test counts; the 470-test checkpoint below is historical.
+
+## Earlier working-product checkpoint (preserved)
 
 - Daily dashboard `/v3`, private local view, and separate read-only synthetic `/v3?mode=demo` projection.
 - Eight curated, full-description employer postings processed by native V3 discovery; four ATS employers checked upstream, only one of the original 30-company watchlist.
@@ -22,7 +30,7 @@ New discovery, mail, source and schedule stores live beside V2 state. Pre-V3 con
 
 Private approvals and exact model packets are local under `.local/private/consent/v3`. They are not public artifacts. User-approved scopes do not authorize broader facts after future edits. A metadata-only Lever source refresh caused a safe consent pause; the user approved its exact refreshed packet. A narrow fix now recognizes equivalent official board/detail provenance without weakening material-change invalidation.
 
-## Cost and boundaries
+## Earlier checkpoint cost and boundaries (historical)
 
 The existing $3 total authorization, $2.50 operational ceiling and $0.05/request cap remain. Current ledger: 34 lifetime attempts, $0.085955 accounted; V3 added 13 attempts and $0.037923. Outstanding reservations and unresolved requests are zero. These are accounted model estimates, not Firecrawl/service charges or measured cost savings.
 

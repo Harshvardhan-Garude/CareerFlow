@@ -13,7 +13,7 @@ for name in filter(None,tracked):
         continue
     raw=subprocess.check_output(['git','show',':'+name],cwd=root)
     text=raw.decode('utf-8',errors='replace')
-    if re.search(r'(?i)(?:dapr_api_token|openai_api_key|mcp_gateway_token|firecrawl_api_key|nasiko_router_api_key)\s*["\x27]?\s*[=:]\s*["\x27]?[A-Za-z0-9_+/.-]{24,}',text):
+    if re.search(r'(?i)(?:dapr_api_token|openai_api_key|mcp_gateway_token|firecrawl_api_key|hunter_api_key|nasiko_router_api_key)\s*["\x27]?\s*[=:]\s*["\x27]?[A-Za-z0-9_+/.-]{24,}',text):
         bad.append(name+': potential credential assignment')
     if re.search(r'\b(?:sk-proj-|ghp_|github_pat_)[A-Za-z0-9_-]{20,}',text):
         bad.append(name+': potential secret')

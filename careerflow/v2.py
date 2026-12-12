@@ -610,7 +610,10 @@ class V2Service:
             return digest({"stage": stage, "payload": run.get("payload", {})})
         job, profile = self.job(run["job_id"]), self.profile(run["profile_id"])
         if stage == "retrieve_jd":
-            return digest({"stage": stage, "job_id": job["id"]})
+            values = {"stage": stage, "job_id": job["id"]}
+            if run.get("retrieval_revision") is not None:
+                values["retrieval_revision"] = run["retrieval_revision"]
+            return digest(values)
         values = {"stage": stage, "job": job["content_hash"]}
         if stage not in {"research_policy"}:
             values["profile"] = profile["content_hash"]
@@ -627,6 +630,45 @@ class V2Service:
         if stage in {"analyze_fit", "strategy", "tailor_resume", "outreach"}:
             values["provider"] = {"provider": self.llm.provider, "model": getattr(self.llm, "model", None)}
         return digest(values)
+
+    def refresh_retrieval(self, run_id):
+        """Request a new retrieval for a blocked, not-yet-assessed opportunity.
+
+        Historical artifacts and attached results remain intact until a new
+        retrieval succeeds. This grants no consent and resumes no workflow.
+        Legacy runs without a revision retain their byte-identical cache keys.
+        """
+        safe_failures = {"INPUT_TOO_LARGE", "PRIVATE_CONSENT_REQUIRED", "FULL_JD_REQUIRED", "FULL_JD_TOO_LARGE"}
+        assessed = ("analyze_fit", "strategy", "tailor_resume", "outreach")
+        with self._lock, self.store.transaction() as db:
+            run = self.store.get(db, "run", run_id)
+            if (not run or run.get("kind") != "opportunity" or run.get("status") != "BLOCKED"
+                    or run.get("blocked_stage") not in {"retrieve_jd", "retrieve_evidence", "analyze_fit"}
+                    or run.get("error_code") not in safe_failures):
+                raise ValueError("Retrieval refresh requires a blocked pre-assessment input or consent check")
+            if any(stage in run.get("stages", {}) for stage in assessed) or db.execute(
+                    "SELECT 1 FROM artifacts WHERE run_id=? AND stage IN ('analyze_fit','strategy','tailor_resume','outreach') LIMIT 1", (run_id,)).fetchone():
+                raise ValueError("A completed assessment must be preserved; this refresh is only for pre-assessment recovery")
+            outstanding_fit = False
+            for row in db.execute("SELECT event,data FROM audit WHERE run_id=? ORDER BY seq", (run_id,)):
+                details = json.loads(row[1])
+                if details.get("stage") != "analyze_fit": continue
+                if row[0] == "activity_started": outstanding_fit = True
+                elif row[0] == "activity_blocked":
+                    if details.get("error_code") not in safe_failures:
+                        raise ValueError("A prior fit attempt requires review before retrieval can change")
+                    outstanding_fit = False
+                elif row[0] == "activity_completed":
+                    raise ValueError("A completed assessment must be preserved")
+            if outstanding_fit:
+                raise ValueError("An unfinished fit attempt requires reconciliation before retrieval can change")
+            run["retrieval_revision"] = int(run.get("retrieval_revision", 0)) + 1
+            run.update(consent=None, approved_version=None)
+            self.store.put(db, "run", run_id, run)
+            self._audit(db, run_id, "retrieval_refresh_requested", {"retrieval_revision":run["retrieval_revision"],
+                "previous_result_ref":run.get("stages", {}).get("retrieve_jd", {}).get("result_ref"),
+                "previous_artifacts_retained":True, "consent_granted":False})
+            return run
 
     def run_activity(self, run_id, stage):
         """Only this safe envelope is suitable as a Dapr activity result."""

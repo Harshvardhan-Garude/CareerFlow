@@ -1,5 +1,18 @@
 # CareerFlow product results
 
+**Latest checkpoint — December 11, 2026, Pacific:** [Autonomous discovery and
+durable referral results](AUTONOMOUS_RESULTS.md) records the new thirty-company
+live Diagrid acquisition, 129 fresh Simplify listings, automatic ten-job shortlist,
+saved-evidence ranking correction, actual Relate/Hunter measurements and native
+referral recovery. A 626-test regression and subsequent focused repair checks
+belong to that increment. Both new approved private preparations finished seven
+stages and compiled verified PDFs (Snowflake fit 84, Pinterest fit 78), remaining
+NEEDS_REVIEW for policy/history. The global ledger is 43 attempts/$0.110305,
+with no outstanding or unresolved model reservations. Earlier figures below
+remain historical checkpoints; final published CI checks the complete tree.
+
+## Earlier V3 checkpoint — preserved
+
 Updated December 11, 2026, Pacific time. **V3 is post-hackathon development.** The recorded V2 submission is preserved at [tag `careerflow-hackathon-v2-2026-12-11`](https://github.com/Harshvardhan-Garude/CareerFlow/tree/careerflow-hackathon-v2-2026-12-11), commit `021ecae`. Historical results are linked separately below; they are not new V3 executions.
 
 The first V3 slice produced an eight-job, employer-verified input set and processed it through a native discovery workflow. After explicit approval of three exact evidence packets, three private preparations completed all seven stages and produced compiled, visually inspected resumes. This report measures preparation and observed reliability, not applications sent or hiring outcomes.

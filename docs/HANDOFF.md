@@ -4,6 +4,49 @@
 
 Local daily workspace: `http://127.0.0.1:8010/v3`; synthetic-only demo: `http://127.0.0.1:8010/v3?mode=demo`. Existing runtime state and shared budget must be preserved. No schedule or outbound application/email is enabled.
 
+## Latest autonomous discovery and referral increment
+
+Read [AUTONOMOUS_RESULTS.md](AUTONOMOUS_RESULTS.md), [HUNTER.md](HUNTER.md), [REFERRAL_LIFECYCLE.md](REFERRAL_LIFECYCLE.md) and [VERIFICATION.md](VERIFICATION.md) for the new measured results. This supersedes the earlier manually curated eight-job checkpoint, while retaining its artifacts and all V1/V2 histories.
+
+- Actual native acquisition attempted all 30 watchlist companies: seven successful bounded checks, nine partial, eight blocked, three failed and three unsupported. These statuses do not establish complete company-wide inventories. Simplify returned 18,048 records, including 129 fresh active listings. The acquired funnel contained 1,433 candidates, 1,096 unique after 337 duplicates, and 30 employer-verified descriptions.
+- Corrected automatic ranking produces ten U.S. opportunities from preserved acquisition and verification artifacts, with no new provider calls. Canadian location ambiguity and unsupported hardware/robotics matches were fixed; one graduate role remains explicitly conditional. The corrected workflow is `cf-v4-discovery-fdaec1d7f61249b0afd12bd7be6ed82f`; original acquisition is `cf-v4-discovery-af4de94f63c64a9397273be04aa1cb6a`.
+- Native referral recovery `cf-referral-0cd9ae0714e748b5a01cfd8a30965c21` preserved its ID, deadline and six stage references across worker PIDs 6820 → 13084. Its committed Hunter result was reused; three lookup attempts remained three. The simulated received referral correctly ended at NEEDS_REVIEW for unknown real policy.
+- Separate synthetic lifecycle `cf-referral-d623769935e54afc8298e3400054609a` expired its native timer, reached manual application readiness, and processed two identical response inputs once. Final INTERVIEWING, follow-up CANCELLED. No real communication or application was performed.
+- Three public professional proposals are held in actual Relate memory. Two private Ramp lifecycles contain unsent email and LinkedIn drafts; neither has a send confirmation or waiting deadline. Hunter is globally capped at three initial attempts, all consumed: three ACCEPT_ALL results, one found/two inferred, three credits, balance 50 → 47. No extra verification calls.
+- Approved Ramp/Palantir Gmail history scope was 90 days, five messages each, both returned zero. The four prior ambiguous application receipts still have no sufficiently supported associations. History remains incomplete. Repeated job-alert synchronization reused ten receipts and imported zero new opportunities.
+
+Preserved runtime: worker PID 22676, launcher 11120 after the publication reload (previous worker 11944); confirm `/api/health` rather than trusting a historical PID. Same `durable-agent`, project `default`, organization `puma-poggle-the-lesser`, port 8010. Reopen only with `scripts/resume_v2.py` after the owned process stops. Do not run multiple workers, reset the stores, rearm completed demonstrations, or copy a backup into the active budget path.
+
+New stores and evidence:
+
+| Ignored location | Purpose |
+| --- | --- |
+| `.local/live-v2/milestone-a/v2-private/autonomous-discovery/` | Versioned acquisition/ranking artifacts and checkpoints |
+| `.local/live-v2/milestone-a/v2-private/autonomous-sources/employers/` | Public response cache and truthful per-company coverage |
+| `.local/autonomous/simplify/` | Local-only upstream dataset, revision and ingestion cursor; do not redistribute |
+| `.local/live-v2/milestone-a/v2-private/referrals/` | Transactional referral records, private contacts/results and Relate projections |
+| `.local/private/hunter/hunter.sqlite3` | Sole active Hunter reservations, results and consumed three-attempt cap |
+| `.local/private/relationships/` | Exact professional-history scopes and optional local CSV imports |
+| `.local/private/consent/autonomous/` | Exact user approvals and restored Pinterest packet equivalence proof |
+| `.local/autonomous/backup-before/` | Consistent pre-increment backups; never use as active ledgers |
+| `.local/autonomous/materials-verification.json` | Private generated-document paths and layout checks |
+
+The two new preparation IDs are Snowflake `4e16d43b063e4b7db4e92b7df58c6577` and Pinterest `346e98fb2dd94cb9afe016e913d37d3d`. Pinterest revealed a source-routing mismatch: its official Greenhouse discovery URL had fallen through to a broad careers-page scrape during preparation. The adapter now uses the reviewed employer mapping with host/job identity guards. An audited retrieval revision retains the original artifact and refreshes only the blocked pre-model retrieval. Original workflows without that revision keep their original cache keys. The restored transmitted facts match the user's first approved packet exactly; only its internal job hash changed.
+
+Validation: the complete 626-test regression passed in 300.20 seconds after routing, retrieval-repair and outbox changes. Subsequent focused checks cover final review repairs; published CI checks the final complete tree. The repaired terminal outbox drains late events locally without repeatedly signaling a completed cloud workflow. Private and synthetic views were checked separately. Current financial totals and document results are in the final verification section below and [sanitized evidence](evidence/autonomous-verification.json).
+
+Open `/v3` → Today for the automatic shortlist, Referrals for unsent outreach, Needs attention for preparation/history review, and Discovery for coverage. Private packet approval never means permission to send or apply. Morning Simplify and the 30-company sweep are manually triggerable; the existing disabled scheduler cannot yet coordinate separate 8 AM/10 AM source cycles. A new version and exact schedule/budget review are still required. No Career Scout automation was changed.
+
+### Final materials and accounting
+
+Both new approved preparations finished all seven stages: Snowflake Backend fit 84 with seven source-backed claims, and Pinterest Data Analytics Engineer II fit 78 with eight. Each compiled to a distinct one-page PDF preserving the master design. All 15 selected claims were found in the PDFs; visual checks found no clipping or significant overlap. Each compile recorded four minor 0.56-point TeX box warnings. Exact private paths and verification are in `.local/autonomous/materials-verification.json`; never publish that file or the PDFs. Five private prepared opportunities now exist in total. Both new strategies remain NEEDS_REVIEW for policy/history uncertainty, not failed preparation.
+
+The shared OpenAI ledger contains 43 lifetime attempts and $0.110305 accounted, with zero outstanding reservations or unresolved requests. This increment added nine attempts and $0.024350. The existing $3 authorization, $2.50 operational ceiling and $0.05 request cap remain. The direct Firecrawl discovery journal records 29 reservations, 24 completed and five unresolved; this excludes other public contact/policy/preparation retrieval and is not a credit invoice. Unknown billable outcomes are not automatically repeated. Hunter independently consumed three credits, leaving 47 in its observed shared pool.
+
+Preservation checks retained all 13 original V2 run IDs and their completed stage references, and confirmed the private master unchanged. The running worker's final health check returned PID 22676 and `workflow_mode=diagrid`. The two real Ramp referral records retained their IDs, states, deadlines and stage references across the final reload and remain AWAITING_OUTREACH_REVIEW, without a sent timestamp or deadline. The ledger stayed at 43 attempts/$0.110305. The latest sanitized measurements are [autonomous verification](evidence/autonomous-verification.json) and independently read [Diagrid metadata](evidence/autonomous-cloud-metadata.json). No real message or application was sent.
+
+Final review fixes passed 63 focused source/API tests and 43 referral/outbox/API tests. The complete suite now collects 643 tests; published CI verifies the final tree. Incomplete LinkedIn rows remain local with explicit skipped-projection counts, future posting dates require review without a freshness bonus, source bounds match the 200-record adapter limit, and known-company ATS identities fail closed without reviewed mappings. A later confirmed offer/rejection/closure after INTERVIEWING updates local tracking without restarting completed orchestration.
+
 ## Historical V2 handoff
 
 Updated December 11, 2026. **V2 is implemented and published, its first live opportunity completed preparation, all four real V2 recovery scenarios passed, and the complete regression run passed 311 tests.** Additional native startup/manual discovery checks and the published core's CI also passed. Hosted Nasiko search, scrape and native product consumption passed; observability evidence is detailed below.

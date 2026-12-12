@@ -426,6 +426,26 @@ class V2Discovery:
                     "verification_reason": "Employer URL required; authenticated LinkedIn pages are not retrieved."}
         identity = ats_identity(url)
         company = next((row for row in self.watchlist(True) if row["id"] == job.get("company_id")), None)
+        if not identity and company and not company.get("ats"):
+            # The autonomous verifier and preparation must use the same reviewed
+            # employer adapter. Resolve metadata in memory; preserve the user's
+            # stored watchlist and never infer a board from an arbitrary URL.
+            from .employer_sources import MAPPINGS
+            mapping = MAPPINGS.get(company["id"], {})
+            query_post = dict(parse_qsl(urlsplit(url).query)).get("gh_jid")
+            source_post = job.get("source_post_id")
+            if mapping.get("kind") == "greenhouse" and (query_post or source_post):
+                configured = urlsplit(company["careers_url"])
+                parsed = urlsplit(url)
+                if (parsed.scheme != "https" or parsed.port not in {None, 443}
+                        or host.removeprefix("www.") != (configured.hostname or "").removeprefix("www.")):
+                    raise DiscoveryError("EMPLOYER_HOST_MISMATCH")
+                if query_post and source_post and str(query_post) != str(source_post):
+                    raise DiscoveryError("CONFLICTING_ATS_IDENTITY")
+                post, board = str(query_post or source_post), str(mapping.get("board") or "")
+                if not post.isdigit() or not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", board):
+                    raise DiscoveryError("INVALID_ATS_IDENTITY")
+                identity = ("greenhouse", board, post)
         if not identity and company and company.get("ats"):
             post = job.get("source_post_id") or dict(parse_qsl(urlsplit(url).query)).get("gh_jid")
             if post:

@@ -2,13 +2,15 @@
 
 > **V3 development after the hackathon:** work continues on `codex/careerflow-v3`. The recorded submission is preserved at [the stable V2 tag](https://github.com/Harshvardhan-Garude/CareerFlow/tree/careerflow-hackathon-v2-2026-12-11) (`021ecae`). New work and its limits are reported separately in [Product results](docs/PRODUCT_RESULTS.md) and [Portfolio](docs/PORTFOLIO.md); historical V1/V2 evidence below remains unchanged.
 >
-> V3 verification: eight employer-verified shortlist jobs, three explicitly approved private preparations with compiled PDFs, six unsent drafts, and 470 passing tests. See the [safe synthetic dashboard screenshot](docs/assets/v3-synthetic-dashboard.jpg) and [synthetic PDF example](docs/assets/v3-synthetic-resume.pdf); these public examples contain no private V3 results. Recurring scheduling remains disabled.
+> Latest V3 verification: all 30 companies attempted, ten automatically shortlisted employer-verified jobs, persistent Simplify ingestion, three bounded Hunter lookups, and native referral restart/timeout/duplicate-event checks. Five approved private preparations now have compiled PDFs. Read [measured autonomous results and remaining limits](docs/AUTONOMOUS_RESULTS.md). The [synthetic dashboard screenshot](docs/assets/v3-synthetic-dashboard.jpg) and [synthetic PDF example](docs/assets/v3-synthetic-resume.pdf) contain no private results. Recurring scheduling remains disabled.
 
 **Choose the right job, the right order, and the right moment—and keep the search moving after a worker crashes.**
 
 CareerFlow is a durable job-search strategy agent built for Durable Agents Hack Day. It ranks opportunities against verified candidate evidence, checks company application rules and prior submissions, prepares grounded materials, waits for referrals and approval, and tracks the application through follow-up.
 
 CareerFlow uses **real Diagrid/Dapr workflows**, a LangGraph assessment graph and **real embedded Neo4j Relate**. V2 connects public research, guarded OpenAI reasoning, local resume generation and read-only Gmail to durable activities. You review and submit real applications manually. The original sandbox demo and its recovery history remain available separately. A credential-free local simulator is visibly labeled.
+
+The latest [V3 branch](https://github.com/Harshvardhan-Garude/CareerFlow/tree/codex/careerflow-v3) adds the daily action dashboard at `/v3`: automatic discovery, truthful source coverage, ranked relationship proposals, local unsent outreach and durable referral waits that begin only after manual send confirmation. Public Nasiko/Firecrawl research supplies sourced contacts; Hunter lookup results and private candidate facts stay local. The GitHub default and the local setup example below continue to target the recorded V2 submission.
 
 ## Live V2 workspace
 

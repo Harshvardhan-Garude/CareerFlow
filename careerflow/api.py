@@ -82,10 +82,33 @@ def create_app(settings: Settings | None = None):
         v3_schedule_engine = V3ScheduleWorkflowEngine(v3_schedule, host_engine=engine)
         app.state.v3_schedule, app.state.v3_schedule_engine = v3_schedule, v3_schedule_engine
         app.state.v3_research = V3ResearchService(v2, memory_mode=cfg.memory_mode)
+        from .employer_sources import EmployerSources
+        from .simplify_source import SimplifySource
+        from .autonomous_discovery import AutonomousDiscoveryService
+        from .autonomous_workflows import AutonomousWorkflowEngine
+        from .hunter import HunterProvider
+        from .relationship_imports import RelationshipImports
+        from .career_history import CareerHistory
+        from .referrals import ReferralService
+        from .referral_workflows import ReferralWorkflowEngine
+        employers = EmployerSources(v2.discovery, v2_dir / "autonomous-sources/employers", fallback=v3_sources)
+        simplify = SimplifySource(v2_dir / "autonomous-sources/simplify" if settings else Path(".local/autonomous/simplify"))
+        autonomous = AutonomousDiscoveryService(v2, employers, simplify, v3_discovery)
+        autonomous_engine = AutonomousWorkflowEngine(autonomous, host_engine=engine)
+        hunter = HunterProvider(data_dir=v2_dir / "hunter" if settings else None)
+        relationships = RelationshipImports(v2_dir / "relationships" if settings else Path(".local/private/relationships"), mail=v2.mail._client())
+        referrals = ReferralService(v2, research=app.state.v3_research, hunter=hunter, memory_mode=cfg.memory_mode, verifier=employers.verify)
+        referral_engine = ReferralWorkflowEngine(referrals, host_engine=engine)
+        app.state.employers, app.state.simplify = employers, simplify
+        app.state.autonomous, app.state.autonomous_engine = autonomous, autonomous_engine
+        app.state.hunter, app.state.relationships = hunter, relationships
+        app.state.referrals, app.state.referral_engine = referrals, referral_engine
+        app.state.career_history = CareerHistory(v2, v3_mail)
         app.state.v2, app.state.v2_engine, app.state.resume_manager = v2, v2_engine, resume_manager
         app.state.cfg, app.state.service, app.state.engine, app.state.memory = cfg, service, engine, memory
         await asyncio.to_thread(engine.start_worker)
         await asyncio.to_thread(v2_engine.start_worker)
+        await asyncio.to_thread(referral_engine.start_worker)
         async def local_clock():
             while True:
                 try:
@@ -94,14 +117,32 @@ def create_app(settings: Settings | None = None):
                     await asyncio.to_thread(v3_engine.tick)
                     await asyncio.to_thread(v3_mail_engine.tick)
                     await asyncio.to_thread(v3_schedule_engine.tick)
+                    await asyncio.to_thread(autonomous_engine.tick)
+                    await asyncio.to_thread(referral_engine.tick)
                 except Exception:
                     import logging
                     logging.getLogger("careerflow").exception("Local simulator tick failed")
                 await asyncio.sleep(1)
         task = asyncio.create_task(local_clock()) if cfg.workflow_mode == "local" else None
+        async def pending_events():
+            while True:
+                for deliver in (referral_engine.flush_events,v2_engine.flush_pending_mail_events):
+                    try:
+                        await asyncio.to_thread(deliver)
+                    except Exception:
+                        import logging
+                        logging.getLogger("careerflow").warning("Committed event delivery will retry; local records are retained")
+                await asyncio.sleep(2)
+        outbox_task = asyncio.create_task(pending_events()) if cfg.workflow_mode == "diagrid" else None
         try:
             yield
         finally:
+            if outbox_task:
+                outbox_task.cancel()
+                try:
+                    await outbox_task
+                except asyncio.CancelledError:
+                    pass
             if task:
                 task.cancel()
                 try:
@@ -110,6 +151,7 @@ def create_app(settings: Settings | None = None):
                     pass
             await asyncio.to_thread(engine.stop_worker)
             app.state.v3_research.close()
+            referrals.close()
             v2.close()
             memory.close()
 
@@ -118,6 +160,8 @@ def create_app(settings: Settings | None = None):
     app.include_router(v2_router)
     from .v3_api import router as v3_router
     app.include_router(v3_router)
+    from .autonomous_api import router as career_router
+    app.include_router(career_router)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 
     @app.middleware("http")

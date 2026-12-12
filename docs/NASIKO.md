@@ -92,3 +92,20 @@ The implementation was written for CareerFlow against public SDK/protocol docume
 The existing `careerflow-research` 0.2.14 deployment supplied new public startup search, Ramp hiring-policy search and Ramp careers scraping. Authenticated session and trace reads verified the three session/trace pairs in the local `.local/v3/research/nasiko-observability.json` capture. Startup research had 12 spans; the policy search and careers scrape had nine each. The startup results were aggregator leads and were excluded from the verified employer shortlist.
 
 The product's public company research import consumed careers-scrape session `ses_e3d268b445c04a4d88cde49722d7cea9`, trace `a3133355d527461a8be36bb6f38e6076`. It retained public source provenance alongside two companies, two professional contact proposals and one general hiring-process claim. This is separate from the direct employer ATS capture used by the eight-job shortlist. Unverified quota and referral requirements remain unknown. Candidate facts and mailbox contents were not sent to Nasiko. The researcher made zero model calls; retrieval credit use is separate.
+
+## Post-submission referral research — December 11, 2026 Pacific
+
+The existing `careerflow-research` 0.2.14 deployment supplied two additional public employer research operations for the referral increment. Authenticated `nasiko observe session` and `nasiko observe trace-detail` reads independently verified the session identities, trace identities, session-to-trace references and span counts:
+
+| Public operation | Session | Trace | Spans |
+| --- | --- | --- | ---: |
+| Employer leadership page scrape | `ses_11c325613e294c6caf9ab18858b9db3a` | `a380d293da054f3fa865b01729c255de` | 12 |
+| Employer engineering-source search | `ses_301e7eac79624b92a04854c7f6b8938a` | `61a6cbe59c0249a29e3140047bec7706` | 9 |
+
+Both operations reported zero model tokens and model cost. Firecrawl retrieval charges are separate and were not exposed by this adapter. Two additional employer pages were retrieved directly through Firecrawl, with that route explicitly labeled. Direct OpenAI remains a separate reasoning provider; none of this verifies the optional Nasiko LLM router.
+
+CareerFlow consumed three public professional proposals from the captured source evidence into its private referral service and actual Neo4j Relate projection. The consumption check reported 133 nodes and 151 relationships in the projection, and zero new network calls during import. Contact records retain the relevant public evidence and hosted provenance where supplied. Public employment evidence supports a potential professional introduction; it does not create a personal relationship, assume hiring authority or promise a referral. Hunter's subsequent three targeted results remain private and are not sent back to Nasiko.
+
+Local captures are in `.local/autonomous/public-contacts/`, including `observability-aggregates.json`; product consumption is recorded in `.local/autonomous/contacts-consumed-private.json`. Names, professional addresses and private relationship details are omitted from public evidence. No candidate evidence, private resume, mailbox content or local database was uploaded. No deployment or gateway permission change was needed for these operations.
+
+This research consumption is verified independently of the new referral workflow's restart demonstration. At this documentation checkpoint, fresh native referral recovery and the final regression were still pending. The earlier V2 and V3 research and durability records remain historical evidence with their original scope.

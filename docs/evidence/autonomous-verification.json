@@ -1,0 +1,349 @@
+{
+  "date": "2026-12-11 America/Los_Angeles",
+  "phase": "POST_SUBMISSION_AUTONOMOUS_INCREMENT",
+  "discovery": {
+    "workflow_id": "cf-v4-discovery-af4de94f63c64a9397273be04aa1cb6a",
+    "counts": {
+      "acquired_records": 1433,
+      "normalized_unique": 1096,
+      "duplicates_removed": 337,
+      "closed_removed": 0,
+      "unsuitable_filtered": 979,
+      "broad_candidates": 117,
+      "verification_selected": 30,
+      "verification_deferred": 87,
+      "companies_attempted": 30,
+      "companies_succeeded": 7,
+      "companies_partial": 9,
+      "companies_blocked": 11,
+      "companies_unsupported": 3,
+      "employer_verified": 30,
+      "verification_failed": 0,
+      "ranking_failed": false,
+      "automatically_shortlisted": 10,
+      "model_calls": 0
+    },
+    "raw_blocked_counter_includes_three_failed_sources": true,
+    "coverage": [
+      {
+        "source_id": "adobe",
+        "status": "BLOCKED",
+        "error_code": "RATE_LIMITED"
+      },
+      {
+        "source_id": "airbnb",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "amazon",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "apple",
+        "status": "UNSUPPORTED",
+        "error_code": "NO_VERIFIABLE_PUBLIC_JOB_LINKS"
+      },
+      {
+        "source_id": "atlassian",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "capital-one",
+        "status": "FAILED",
+        "error_code": "PUBLIC_SOURCE_HTTP_400"
+      },
+      {
+        "source_id": "cisco",
+        "status": "UNSUPPORTED",
+        "error_code": "NO_VERIFIABLE_PUBLIC_JOB_LINKS"
+      },
+      {
+        "source_id": "databricks",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "doordash",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "expedia",
+        "status": "BLOCKED",
+        "error_code": "ACCESS_RESTRICTED"
+      },
+      {
+        "source_id": "google",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "intuit",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "linkedin",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "meta",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "microsoft",
+        "status": "UNSUPPORTED",
+        "error_code": "NO_VERIFIABLE_PUBLIC_JOB_LINKS"
+      },
+      {
+        "source_id": "nvidia",
+        "status": "BLOCKED",
+        "error_code": "RATE_LIMITED"
+      },
+      {
+        "source_id": "oracle",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "palo-alto-networks",
+        "status": "BLOCKED",
+        "error_code": "RATE_LIMITED"
+      },
+      {
+        "source_id": "paypal",
+        "status": "BLOCKED",
+        "error_code": "ACCESS_RESTRICTED"
+      },
+      {
+        "source_id": "pinterest",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "qualcomm",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "salesforce",
+        "status": "FAILED",
+        "error_code": "PUBLIC_SOURCE_HTTP_400"
+      },
+      {
+        "source_id": "servicenow",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "snap",
+        "status": "BLOCKED",
+        "error_code": "ACCESS_RESTRICTED"
+      },
+      {
+        "source_id": "snowflake",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "stripe",
+        "status": "SUCCESS",
+        "error_code": null
+      },
+      {
+        "source_id": "uber",
+        "status": "FAILED",
+        "error_code": "PUBLIC_SOURCE_HTTP_406"
+      },
+      {
+        "source_id": "visa",
+        "status": "BLOCKED",
+        "error_code": "RATE_LIMITED"
+      },
+      {
+        "source_id": "walmart-global-tech",
+        "status": "PARTIAL",
+        "error_code": null
+      },
+      {
+        "source_id": "workday",
+        "status": "BLOCKED",
+        "error_code": "RATE_LIMITED"
+      }
+    ],
+    "simplify": {
+      "counts": {
+        "records_retrieved": 18048,
+        "records_normalized": 18048,
+        "records_normalized_this_run": 18048,
+        "invalid_records": 0,
+        "active_records": 3072,
+        "fresh_records": 129,
+        "fresh_new_records": 129,
+        "closed_records": 14976,
+        "employer_verified": 0
+      },
+      "revision": "ae2f77d5fa3383999c1987d8bfd7cead5a9d5f86",
+      "content_hash": "75cdf937ae9300ddc6bdb65d2076bbae7caaabaef500b21c16c5da23fb8f55d6",
+      "license_review": {
+        "github_license": null,
+        "license_files": [],
+        "status": "NO_LICENSE_FOUND",
+        "usage": "READ_ONLY_LOCAL_JOB_TRACKING",
+        "upstream_redistributed": false,
+        "attribution": "https://github.com/SimplifyJobs/New-Grad-Positions",
+        "checked_at": "2026-12-11T17:50:47.215368-08:00"
+      }
+    }
+  },
+  "corrected_ranking": {
+    "workflow_id": "cf-v4-discovery-fdaec1d7f61249b0afd12bd7be6ed82f",
+    "counts": {
+      "acquired_records": 1433,
+      "normalized_unique": 1096,
+      "duplicates_removed": 337,
+      "closed_removed": 0,
+      "unsuitable_filtered": 986,
+      "broad_candidates": 110,
+      "verification_selected": 30,
+      "verification_deferred": 80,
+      "companies_attempted": 30,
+      "companies_succeeded": 7,
+      "companies_partial": 9,
+      "companies_blocked": 8,
+      "companies_failed": 3,
+      "companies_unsupported": 3,
+      "employer_verified": 26,
+      "verification_failed": 0,
+      "ranking_failed": false,
+      "automatically_shortlisted": 10,
+      "model_calls": 0
+    },
+    "new_provider_calls": 0,
+    "source": "PRESERVED_ORIGINAL_ARTIFACTS"
+  },
+  "referral_recovery": {
+    "workflow_id": "cf-referral-0cd9ae0714e748b5a01cfd8a30965c21",
+    "before_pid": 6820,
+    "after_pid": 13084,
+    "same_workflow_id": true,
+    "same_deadline": true,
+    "deadline": "2026-12-12T02:06:21.584668+00:00",
+    "completed_stages_preserved": true,
+    "stage_count": 6,
+    "hunter_committed_before_and_after": true,
+    "hunter_calls_before": 3,
+    "hunter_calls_after": 3,
+    "response_outcome": "NEEDS_REVIEW",
+    "communications": "SIMULATED"
+  },
+  "timeout_lifecycle": {
+    "workflow_id": "cf-referral-d623769935e54afc8298e3400054609a",
+    "final_state": "INTERVIEWING",
+    "followup": "CANCELLED",
+    "duplicate_response": {
+      "inputs": 2,
+      "event_records": 1,
+      "processed": 1
+    },
+    "communications_and_application": "SIMULATED"
+  },
+  "hunter": {
+    "max_lookups": 3,
+    "lookup_attempts": 3,
+    "completed": 3,
+    "unknown_or_pending": 0,
+    "actual_used_by_unit": {
+      "credit": 3.0,
+      "search": 0,
+      "verification": 0
+    }
+  },
+  "openai": {
+    "attempt_count": 43,
+    "accounted_spend_usd": 0.110305,
+    "outstanding_reserved_usd": 0.0,
+    "paid_calls_blocked": false,
+    "operational_limit_usd": 2.5,
+    "hard_limit_usd": 3.0
+  },
+  "new_preparations": [
+    {
+      "run_id": "4e16d43b063e4b7db4e92b7df58c6577",
+      "workflow_id": "cf-v2-4e16d43b063e4b7db4e92b7df58c6577",
+      "status": "NEEDS_REVIEW",
+      "error_code": null,
+      "completed_stages": 7,
+      "fit_score": 84,
+      "pdf_status": "COMPILED",
+      "material_claims": 7
+    },
+    {
+      "run_id": "346e98fb2dd94cb9afe016e913d37d3d",
+      "workflow_id": "cf-v2-346e98fb2dd94cb9afe016e913d37d3d",
+      "status": "NEEDS_REVIEW",
+      "error_code": null,
+      "completed_stages": 7,
+      "fit_score": 78,
+      "pdf_status": "COMPILED",
+      "material_claims": 8
+    }
+  ],
+  "preservation": {
+    "original_run_count": 13,
+    "original_ids_and_stage_refs_retained": true,
+    "private_master_unchanged": true,
+    "shared_ledger_path": ".local/private/llm-budget.sqlite3",
+    "databases_reset": false
+  },
+  "safety": {
+    "emails_sent": 0,
+    "applications_submitted": 0,
+    "unattended_paid_schedules_enabled": 0,
+    "professional_gmail_scope": {
+      "companies": 2,
+      "days": 90,
+      "max_messages_per_company": 5,
+      "matched_messages": 0
+    }
+  },
+  "publication_reload": {
+    "before_worker_pid": 11944,
+    "after_worker_pid": 22676,
+    "workflow_mode": "diagrid",
+    "health": "ok",
+    "private_referral_count": 2,
+    "private_referral_ids_states_deadlines_and_stages_preserved": true,
+    "model_attempts_before": 43,
+    "model_attempts_after": 43,
+    "accounted_spend_before_usd": 0.110305,
+    "accounted_spend_after_usd": 0.110305,
+    "normal_reload_not_new_crash_demonstration": true
+  },
+  "material_verification": {
+    "new_pdfs": 2,
+    "pages_each": 1,
+    "selected_claims": 15,
+    "selected_claims_present": 15,
+    "distinct_outputs": true,
+    "clipping_observed": false,
+    "significant_word_overlap_observed": false,
+    "minor_overfull_box_warnings_each": 4,
+    "warning_points": 0.55968,
+    "private_files_published": false
+  },
+  "offline_tests": {
+    "complete_run_before_final_review_repairs": 626,
+    "complete_run_seconds": 300.2,
+    "final_focused_source_api": 63,
+    "final_focused_referral_outbox_api": 43,
+    "final_suite_collected": 643,
+    "subsets_overlap": true,
+    "published_ci_checks_final_tree": true
+  }
+}

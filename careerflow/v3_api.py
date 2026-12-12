@@ -44,15 +44,33 @@ def stated_preferences(request: Request, body: ProfilePreferences):
 def daily(request: Request, mode: str = "private"):
     if mode not in {"private", "demo"}:
         raise HTTPException(422, "Choose private or demo")
-    result = dashboard(request.app.state.v2, request.app.state.v3_discovery, demo=mode == "demo")
+    discovery = request.app.state.v3_discovery
+    if mode == "private" and hasattr(request.app.state, "autonomous") and request.app.state.autonomous.batches():
+        discovery = request.app.state.autonomous
+    result = dashboard(request.app.state.v2, discovery, demo=mode == "demo")
     if mode == "private" and hasattr(request.app.state, "v3_mail"):
         result["mail_review_v3"] = request.app.state.v3_mail.review_items()
+        if hasattr(request.app.state, "career_history"):
+            for item in result["mail_review_v3"]:
+                try:
+                    item["history_suggestions"] = request.app.state.career_history.suggestions(item["receipt_id"]).get("suggestions", [])
+                    item["history_suggestions_status"] = "REVIEW_REQUIRED"
+                except Exception:
+                    # A missing/invalid local receipt must not break the daily
+                    # screen or expose exception text from private records.
+                    item["history_suggestions"] = []
+                    item["history_suggestions_status"] = "LOCAL_MATCHING_UNAVAILABLE"
         result["application_history"] = request.app.state.v3_mail.history()
         result["mail_batches"] = request.app.state.v3_mail.batches()
     if mode == "private" and hasattr(request.app.state, "v3_schedule"):
         result["schedule"] = request.app.state.v3_schedule.get_config()
     if mode == "private" and hasattr(request.app.state, "v3_sources"):
         result["source_coverage"] = request.app.state.v3_sources.coverage()
+    if mode == "private" and hasattr(request.app.state, "employers"):
+        result["employer_coverage"] = request.app.state.employers.coverage()
+        result["hunter"] = request.app.state.hunter.status()
+        result["referrals"] = request.app.state.referrals.runs("private")
+        result["confirmed_history"] = request.app.state.career_history.confirmed()
     return result
 
 

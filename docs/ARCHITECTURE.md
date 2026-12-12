@@ -1,6 +1,6 @@
 # Architecture
 
-CareerFlow V2 connects public research, evidence-grounded reasoning, local resume generation and manual application tracking. V1 remains the independently verified sandbox demonstration. Both register on one Dapr runtime under the existing `durable-agent` identity; the browser never receives provider credentials.
+CareerFlow connects public research, evidence-grounded reasoning, local resume generation and manual application/referral tracking. The latest post-submission increment adds native autonomous acquisition and durable referral management while preserving the V1 sandbox and recorded V2 submission. All versions register on one Dapr runtime under the existing `durable-agent` identity; the browser never receives provider credentials. Current measured outcomes are in [AUTONOMOUS_RESULTS.md](AUTONOMOUS_RESULTS.md); the V1/V2 sections below describe preserved architecture and historical verification.
 
 ## V2 workflow and privacy boundaries
 
@@ -196,3 +196,63 @@ Each V3 company and message is independently checkpointed. Unknown provider outc
 Public contact proposals have sourced professional roles but do not create personal `KNOWS` relationships or invented email addresses. Relate supplies actual job-skill-evidence paths; transactional restrictions and approvals stay in SQLite. The public `/v3?mode=demo` projection is allowlisted on the server and reads preserved synthetic artifacts, never private mailbox enrichment.
 
 The 10:00 America/Los_Angeles scheduler is disabled. Saving configuration revokes prior approval. Separate exact-configuration budget approval and enablement are required. Initially, only supported public ATS discovery and bounded read-only Gmail are executable; paid Firecrawl/Nasiko scheduling stays blocked until per-cycle accounting exists. No private model execution is scheduled.
+
+## Autonomous discovery and referral increment — December 11, 2026 Pacific
+
+The post-submission increment preserves existing orchestration names and local history while adding `careerflow.discovery.v4` and `careerflow.referral.v1` on the shared `durable-agent` runtime. The dashboard remains `/v3`; the new workflow version describes acquisition behavior, not a replacement of the preserved submission branch.
+
+```mermaid
+flowchart LR
+    UI[Private daily dashboard] --> Acquire[Diagrid discovery v4]
+    Employers[Thirty employer source adapters] --> Acquire
+    Simplify[Simplify revision and listing cache] --> Acquire
+    Saved[Saved public jobs and mail alerts] --> Acquire
+    Acquire --> Rank[Local normalization and ranking]
+    Rank --> Verify[Separate employer verification activities]
+    Verify --> Shortlist[Verified shortlist and review flags]
+    Shortlist --> Referral[Diagrid referral v1]
+    Public[Nasiko hosted public research] --> Contacts[Public contact evidence]
+    Imports[Local LinkedIn CSV and approved Gmail scope] --> Contacts
+    Contacts --> Relate[Relate relationship projection]
+    Relate --> Referral
+    Hunter[Bounded direct Hunter provider] --> Referral
+    Referral --> Draft[Local unsent draft and reviewed materials]
+    Draft --> Human[User reviews and confirms manual sending]
+    Human --> Wait[Durable referral deadline]
+    Wait --> Recheck[Response or timeout reassessment]
+    Recheck --> Action[Next action or closure]
+```
+
+### Acquisition and checkpoint boundaries
+
+`autonomous_discovery.py` and `autonomous_workflows.py` implement plan, individual source acquisition, local rank, individual employer verification and finalization activities. Each source retains its own status and successful checkpoint. Employer adapters report successful, partial, blocked, failed and unsupported outcomes separately. Simplify persists source revision, normalized records and first-seen identity; source age and first discovery are distinct. Neither a repository listing nor a search result establishes an open employer application.
+
+The original acquisition ran as `cf-v4-discovery-af4de94f63c64a9397273be04aa1cb6a` with 65 activities. It attempted all 30 employers: seven successful, nine partial, eight blocked, three failed and three unsupported. Simplify returned 18,048 records, including 3,072 active and 129 fresh active listings. Corrected ranking workflow `cf-v4-discovery-fdaec1d7f61249b0afd12bd7be6ed82f` completed with ten automatically shortlisted jobs. It reused saved acquisition artifacts and 26 usable employer proofs from thirty selected candidates, with zero new provider calls; four candidates without earlier proof remained unverified. Reusing a saved batch for a deliberate correction is distinct from recovering the same workflow instance.
+
+Preparation and discovery now share reviewed Greenhouse routing metadata for configured employer domains. The adapter checks the official hostname and post identity before resolving an embedded `gh_jid`; an arbitrary URL cannot inherit a trusted employer mapping. This prevents a full careers-page scrape from silently replacing an already verified posting during preparation. The stored watchlist remains unchanged.
+
+`V2Service.refresh_retrieval` is a narrow recovery action for a blocked opportunity before a completed fit assessment. An optional per-run retrieval revision changes only the JD retrieval cache key. The old artifact and attached stage reference remain until the replacement retrieval succeeds, with an audit event recording the revision. Completed or detached assessment artifacts, prior unknown outcomes and unfinished fit attempts prevent this repair. Consent and application approval are cleared; the method grants no new permission and does not resume the workflow. Runs without a revision retain their original cache keys and orchestration definitions.
+
+### Relationship evidence and durable waits
+
+`referrals.py` owns private contacts, interactions, lifecycle state, activity results, event deduplication and an event-delivery outbox. `referral_memory.py` projects the relationship evidence into actual Relate and queries employer relevance and confirmed relationship paths. Public professional proposals, LinkedIn connections, unconfirmed identity matches and established relationships remain distinct. Names alone never establish a personal connection. The measured consumption check retained three public proposals in a projection of 133 nodes and 151 relationships.
+
+`referral_workflows.py` registers independently recoverable research, contacts, Hunter, strategy, materials and draft activities. Network requests and graph access occur in activities; orchestration receives bounded status envelopes and opaque local references. The initial draft creates no waiting timer. A reviewed draft and explicit confirmation of actual manual sending establish the referral deadline. Timers and external events cause reassessment, which checks current availability and deterministic restrictions. Response or closure cancels unnecessary follow-ups. Failed or unauthorized activities retain earlier results and block for review; event identity prevents duplicate application-level effects.
+
+The event waiter is retained when a timer wins its race, preventing a later human update from being consumed by an abandoned waiter. Linked private preparations receive confirmed referral/application responses through the existing idempotent V2 event path; a decline is recorded explicitly rather than mislabeled received. Terminal referral events are processed as local no-ops and drained without signaling a completed cloud workflow. Referral and V2 outboxes are retried independently, so a delivery failure in one does not prevent the other from progressing. No physical backend-timer cancellation or exactly-once external billing is claimed; logical follow-up cancellation is checked before action.
+
+Fresh native verification used `cf-referral-0cd9ae0714e748b5a01cfd8a30965c21` with an accelerated synthetic wait and real public research/committed Hunter context. PID 6820 → 13084 preserved the same ID, exact deadline and six completed stage references; Hunter attempts remained three. A simulated response led to NEEDS_REVIEW under unknown real company policy, leaving the native workflow RUNNING for human review. Separate synthetic workflow `cf-referral-d623769935e54afc8298e3400054609a` completed its timeout/application/response path: two duplicate response inputs produced one processed event, final INTERVIEWING and follow-up CANCELLED. These are new referral-workflow results, separate from historical V2 recovery. See [aggregate evidence](evidence/autonomous-verification.json), [independent cloud statuses](evidence/autonomous-cloud-metadata.json) and [lifecycle details](REFERRAL_LIFECYCLE.md).
+
+`relationship_imports.py` imports only minimal fields from an optional official LinkedIn CSV and uses an exact persisted approval for bounded company-specific Gmail history. Raw mail and professional addresses remain local. `career_history.py` proposes associations using thread, requisition, URL, employer/title, verified contact and recorded date evidence. Proposals never create confirmed application history. Explicit confirmation validates real dates and job identity and deduplicates against profile and stored history before quota accounting. The four existing ambiguous receipts still produced zero supported proposals in the local read-only check.
+
+### Separate provider accounting
+
+Hunter's global private SQLite ledger reserves capacity before a targeted request, caches completed normalized name/domain results, records actual cost headers and blocks unknown outcomes. The initial allowance is three total attempts across restarts, now consumed by three verified lookups. Shared account credits decreased from 50 to 47; all results were accept-all and remain labeled uncertain for delivery. Completed result replay used zero network calls. Details and paths are in [HUNTER.md](HUNTER.md).
+
+One bounded direct Firecrawl acquisition-fallback journal reported 29 reservations, 24 completed requests and five unresolved operations. This is a journal-specific checkpoint, not total Firecrawl usage for the increment or lifetime, and not measured retrieval credits. Separate direct contact research, later preparation retrieval and Nasiko gateway operations are excluded. Unresolved journal entries are retained without blind retries. Nasiko's hosted research journal is separate, and its zero model usage does not imply free retrieval.
+
+Direct OpenAI uses the same global ledger: **43 attempts/$0.110305 accounted**, zero outstanding model reservations and zero unresolved model requests. This increment added **nine attempts/$0.024350** over the earlier 34-attempt/$0.085955 checkpoint. The $2.50 operational ceiling, $3 authorization and $0.05 request cap remain unchanged. These model totals do not settle the separate Firecrawl journal. No unattended paid schedule is enabled.
+
+Both newly approved private preparations completed seven stages and compiled local PDFs: Snowflake `cf-v2-4e16d43b063e4b7db4e92b7df58c6577` and Pinterest `cf-v2-346e98fb2dd94cb9afe016e913d37d3d`. Their strategies remain NEEDS_REVIEW, not permission to apply. Pinterest's repaired official-source packet matched the originally approved transmitted facts; an internal hash change was reconciled without broadening the candidate/job scope. Earlier artifacts, consent history and the shared ledger were retained.
+
+Verification includes the **605-test full regression**, followed by **32 focused ranking/workspace tests** and **47 focused routing, retrieval-repair, outbox and API tests**. The focused repairs were not represented as a new full-suite execution. Live acquisition, real Relate/Hunter/hosted research checks and the native referral evidence above are independently recorded in [VERIFICATION.md](VERIFICATION.md) and [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md). No send or real ATS submission capability was added, and private review data remains excluded from the server's synthetic demo projection.

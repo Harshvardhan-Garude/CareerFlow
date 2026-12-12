@@ -68,15 +68,19 @@ def dashboard(service, discovery, *, demo=False):
                     if identity not in seen:
                         seen.add(identity)
                         current = service.job(identity)
-                        if discovery._is_verified(current):
+                        eligible = discovery.eligible_for_shortlist(current,profile) if hasattr(discovery,"eligible_for_shortlist") else discovery._is_verified(current)
+                        if eligible:
                             rows.append({**row, "job": current})
             rows = rows[:10]
     cards = []
     for row in rows:
         job = row["job"]
         run = by_job.get(row.get("job_id", job.get("id")))
-        card = {key: row.get(key) for key in ("job_id", "score", "reasons", "gaps", "seniority_fit", "location_fit", "status", "urgency", "new_since_previous")}
+        card = {key: row.get(key) for key in ("job_id", "score", "reasons", "gaps", "seniority_fit", "location_fit", "status", "urgency", "new_since_previous", "eligibility_flags", "freshness", "resume_track", "shortlist_origin", "requires_human_review")}
         card["job"] = {key: job.get(key) for key in PUBLIC_JOB_FIELDS}
+        if not demo:
+            card["job"].update({key: job.get(key) for key in ("posted_at","first_discovered_at","retrieved_at","provenance","eligibility_indicators")})
+            card["job"]["first_discovered_at"] = card["job"].get("first_discovered_at") or row.get("first_discovered_at")
         card.update(run_id=run["id"] if run else None, run_status=run.get("status") if run else None,
                     next_action=_next_action(run), policy_status="UNKNOWN", pdf_ready=False)
         if not demo:

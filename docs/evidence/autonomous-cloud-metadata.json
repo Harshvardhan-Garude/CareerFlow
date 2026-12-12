@@ -1,0 +1,84 @@
+{
+  "verification_date": "2026-12-11 America/Los_Angeles",
+  "source": "Diagrid get_workflow_run read independently",
+  "runs": [
+    {
+      "workflow_id": "cf-v4-discovery-af4de94f63c64a9397273be04aa1cb6a",
+      "console_url": "https://catalyst.diagrid.io/workflows/durable-agent/cf-v4-discovery-af4de94f63c64a9397273be04aa1cb6a?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "definition": "careerflow.discovery.v4",
+      "status": "completed",
+      "start_at": "2026-12-12T01:49:10.994125285Z",
+      "end_at": "2026-12-12T01:51:58.791451313Z",
+      "elapsed_ms": 167798,
+      "event_types": {
+        "ExecutionCompleted": 1,
+        "TaskCompleted": 7,
+        "TaskScheduled": 7,
+        "ExecutionStarted": 1,
+        "COLLAPSED_BLOCK": 2
+      },
+      "payload_policy": "metadata withheld by organization; not absent",
+      "returned_history_entries": 18,
+      "history_is_condensed": true
+    },
+    {
+      "workflow_id": "cf-v4-discovery-fdaec1d7f61249b0afd12bd7be6ed82f",
+      "console_url": "https://catalyst.diagrid.io/workflows/durable-agent/cf-v4-discovery-fdaec1d7f61249b0afd12bd7be6ed82f?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "definition": "careerflow.discovery.v4",
+      "status": "completed",
+      "start_at": "2026-12-12T01:55:54.05949742Z",
+      "end_at": "2026-12-12T01:57:08.313019308Z",
+      "elapsed_ms": 74254,
+      "event_types": {
+        "ExecutionCompleted": 1,
+        "TaskCompleted": 7,
+        "TaskScheduled": 7,
+        "ExecutionStarted": 1,
+        "COLLAPSED_BLOCK": 2
+      },
+      "payload_policy": "metadata withheld by organization; not absent",
+      "returned_history_entries": 18,
+      "history_is_condensed": true
+    },
+    {
+      "workflow_id": "cf-referral-0cd9ae0714e748b5a01cfd8a30965c21",
+      "console_url": "https://catalyst.diagrid.io/workflows/durable-agent/cf-referral-0cd9ae0714e748b5a01cfd8a30965c21?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "definition": "careerflow.referral.v1",
+      "status": "running",
+      "start_at": "2026-12-12T01:56:09.090609472Z",
+      "end_at": null,
+      "elapsed_ms": 267736,
+      "event_types": {
+        "TaskCompleted": 15,
+        "TaskScheduled": 15,
+        "EventRaised": 3,
+        "TimerCreated": 1,
+        "ExecutionStarted": 1
+      },
+      "payload_policy": "metadata withheld by organization; not absent",
+      "returned_history_entries": 35,
+      "history_is_condensed": true
+    },
+    {
+      "workflow_id": "cf-referral-d623769935e54afc8298e3400054609a",
+      "console_url": "https://catalyst.diagrid.io/workflows/durable-agent/cf-referral-d623769935e54afc8298e3400054609a?org=f92dbaa2-9474-4a87-9157-478b6278d4bd&project=default",
+      "definition": "careerflow.referral.v1",
+      "status": "completed",
+      "start_at": "2026-12-12T01:58:12.048535763Z",
+      "end_at": "2026-12-12T01:58:35.944034981Z",
+      "elapsed_ms": 23896,
+      "event_types": {
+        "ExecutionCompleted": 1,
+        "TaskCompleted": 21,
+        "TaskScheduled": 21,
+        "TimerCreated": 3,
+        "EventRaised": 4,
+        "TimerFired": 2,
+        "ExecutionStarted": 1
+      },
+      "payload_policy": "metadata withheld by organization; not absent",
+      "returned_history_entries": 53,
+      "history_is_condensed": true
+    }
+  ]
+}
