@@ -27,6 +27,7 @@ from .fixtures import build_fixtures
 from .llm import LLMService, ModelUnavailable, ProviderOutcomeUnknown, StructuredOutputError, StrategyResult
 from .llm_budget import BudgetError
 from .memory import GraphMemory
+from .evidence_selection import SELECTION_VERSION
 from .gmail_readonly import OAuthSetupError
 from .retrieval import RetrievalError
 from .storage import digest, dumps
@@ -104,6 +105,7 @@ class V2Service:
         self.resume_renderer = resume_renderer
         self.clock = clock or utcnow
         self._memories = {}
+        self._evidence_selections = {}
         with _LOCKS_LOCK:
             self._lock = _LOCKS.setdefault(str(self.store.path.resolve()), threading.RLock())
         with self.store.transaction() as db:
@@ -120,6 +122,7 @@ class V2Service:
         for memory in self._memories.values():
             memory.close()
         self._memories.clear()
+        self._evidence_selections.clear()
 
     def _audit(self, db, run_id, event, details=None):
         db.execute("INSERT INTO audit(run_id,at,event,data) VALUES(?,?,?,?)", (run_id, self.now(), event, dumps(details or {})))
@@ -164,8 +167,11 @@ class V2Service:
                 raise ValueError("A profile's privacy classification cannot be changed")
             if old and old.get("content_hash") == content_hash:
                 return old
+            if old:
+                self.store.put(db, "profile_revision", f"{identity}:{old['version']}", old)
             data.update(version=(old or {}).get("version", 0)+1, content_hash=content_hash)
             self.store.put(db, "profile", identity, data)
+            self.store.put(db, "profile_revision", f"{identity}:{data['version']}", data)
             for run in self.store.all(db, "run"):
                 if run.get("profile_id") == identity and run["status"] not in FINAL_STATES:
                     run.update(approved_version=None, consent=None, version=run["version"]+1)
@@ -183,6 +189,41 @@ class V2Service:
         if job is None:
             raise ValueError("Unknown opportunity")
         return job
+
+    def _equivalent_ats_source(self, old, new):
+        """A configured board snapshot and its exact detail URL are provenance.
+
+        This exception is deliberately narrower than excluding source_url from
+        all job hashes: another host, board or post still changes the approval
+        scope. All other material job fields must also remain identical.
+        """
+        if not self.discovery or not hasattr(self.discovery, "watchlist"):
+            return False
+        try:
+            company = next((c for c in self.discovery.watchlist(True)
+                            if canonical(c.get("id")) == new["company_id"]), None)
+            if not company or company.get("ats") not in {"greenhouse", "lever", "lever-eu"}:
+                return False
+            ats, board = company["ats"], str(company.get("board_id") or "")
+            post = str(new.get("source_post_id") or "")
+            if not board or not post or old.get("source_post_id") != new.get("source_post_id"):
+                return False
+            expected_host = {"greenhouse": "boards-api.greenhouse.io", "lever": "api.lever.co", "lever-eu": "api.eu.lever.co"}[ats]
+            base = f"/v1/boards/{board}/jobs" if ats == "greenhouse" else f"/v0/postings/{board}"
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", board) or not re.fullmatch(r"[A-Za-z0-9_-]+", post):
+                return False
+            for item in (old, new):
+                parsed = urlsplit(item.get("source_url") or "")
+                if (parsed.scheme != "https" or parsed.hostname != expected_host or parsed.username or parsed.password
+                        or parsed.fragment or parsed.port not in {None, 443} or item.get("provider") != ats
+                        or parsed.path.rstrip("/") not in {base, base + "/" + post}):
+                    return False
+                allowed = {("content", "true")} if ats == "greenhouse" else {("mode", "json")}
+                if any(pair not in allowed for pair in parse_qsl(parsed.query, keep_blank_values=True)):
+                    return False
+            return True
+        except (ValueError, TypeError, KeyError, OSError):
+            return False
 
     def import_job(self, job):
         data = copy.deepcopy(job)
@@ -217,6 +258,16 @@ class V2Service:
             data = {**old, **data, "id": identity, "provenance": list(provenance.values()), "last_seen_at": self.now()}
             hash_fields = {k: v for k, v in data.items() if k not in {"id", "content_hash", "version", "last_seen_at", "retrieved_at", "provenance"}}
             data["content_hash"] = digest(hash_fields)
+            if old.get("content_hash"):
+                prior_fields = {k: v for k, v in old.items() if k not in {"id", "content_hash", "version", "last_seen_at", "retrieved_at", "provenance"}}
+                same_material = hash_fields == prior_fields
+                if not same_material and self._equivalent_ats_source(old, data):
+                    same_material = {k: v for k, v in hash_fields.items() if k != "source_url"} == {k: v for k, v in prior_fields.items() if k != "source_url"}
+                if same_material:
+                    # Preserve the already-authorized legacy hash. Rehashing
+                    # after the next identical detail refresh must not invalidate
+                    # a hash preserved by the board/detail equivalence above.
+                    data["content_hash"] = old["content_hash"]
             changed = data["content_hash"] != old.get("content_hash")
             data["version"] = old.get("version", 0)+int(changed)
             self.store.put(db, "job", identity, data)
@@ -234,7 +285,7 @@ class V2Service:
 
     def create_run(self, job_id, profile_id="synthetic"):
         self.job(job_id)
-        self.profile(profile_id)
+        profile = self.profile(profile_id)
         with self.store.transaction() as db:
             key = profile_id+":"+job_id
             row = db.execute("SELECT run_id FROM run_keys WHERE key=?", (key,)).fetchone()
@@ -243,8 +294,11 @@ class V2Service:
             identity = uuid.uuid4().hex
             run = {"id": identity, "workflow_id": "cf-v2-"+identity, "protocol_version": 2, "kind": "opportunity",
                    "job_id": job_id, "profile_id": profile_id, "status": "DISCOVERED", "version": 1, "approved_version": None,
-                   "consent": None, "stages": {}, "created_at": self.now(), "strategy": None,
+                   "consent": None, "consent_history": [], "evidence_selection_version": SELECTION_VERSION,
+                   "stages": {}, "created_at": self.now(), "strategy": None,
                    "referral_status": "NOT_SENT", "followup_status": "NOT_SCHEDULED", "response_received": False}
+            if profile["kind"] == "private":
+                run["wait_seconds"] = {"referral": 172800, "followup": 604800}
             self.store.put(db, "run", identity, run)
             db.execute("INSERT INTO run_keys VALUES(?,?)", (key, identity))
             self._audit(db, identity, "created", {"protocol_version": 2})
@@ -291,34 +345,117 @@ class V2Service:
 
     def _packet(self, run):
         profile, job = self.profile(run["profile_id"]), self.job(run["job_id"])
-        return self._packet_for(profile, job)
+        return self._packet_for(profile, job, run=run)
 
-    def _packet_for(self, profile, job):
-        return {"destination": "https://api.openai.com/v1", "profile_version": profile["version"], "job_hash": job["content_hash"],
-                "candidate": minimized_candidate(profile), "job": self._model_job(job),
-                "operations": ["fit_v2", "strategy", "materials", "outreach"]}
+    @staticmethod
+    def _selected_candidate(profile, facts):
+        # Skills without selected supporting evidence are not transmitted.
+        skills = sorted({s for e in facts for s in e.get("skills", [])}, key=lambda s: (s.casefold(), s))
+        candidate = minimized_candidate({**profile, "skills": skills, "evidence": facts})
+        if type(profile.get("years_experience_is_lower_bound")) is bool:
+            candidate["years_experience_is_lower_bound"] = profile["years_experience_is_lower_bound"]
+        if profile.get("experience_source") in {"USER_STATED", "USER_STATED_V3_BRIEF", "USER_CONFIRMED", "VERIFIED_EMPLOYMENT_DATES"}:
+            candidate["experience_source"] = profile["experience_source"]
+        return candidate
+
+    def _packet_for(self, profile, job, *, run=None, selected=None):
+        version = (run or {}).get("evidence_selection_version")
+        if version:
+            if version != SELECTION_VERSION:
+                raise ActivityBlocked("EVIDENCE_SELECTION_VERSION_UNSUPPORTED")
+            selected = selected or self._select_evidence(profile, job)
+            candidate = self._selected_candidate(profile, selected["evidence"])
+        else:
+            candidate = minimized_candidate(profile)
+        packet = {"destination": "https://api.openai.com/v1", "profile_version": profile["version"], "job_hash": job["content_hash"],
+                  "candidate": candidate, "job": self._model_job(job),
+                  "operations": ["fit_v2", "strategy", "materials", "outreach"]}
+        if version:
+            packet["evidence_selection_version"] = version
+        return packet
+
+    def _graph_context(self, profile):
+        memory = self._memories.get(profile["id"])
+        if memory is None:
+            memory = self.memory_factory(self.data_dir / ("memory-"+digest(profile["id"])[:16]+".rl"))
+            self._memories[profile["id"]] = memory
+        with self.store.connect() as db:
+            history = self._history(db, profile)
+            interactions = [{**json.loads(row[1]), "id": row[0], "application_id": row[2]} for row in db.execute(
+                "SELECT event_id,data,run_id FROM mail_events WHERE run_id IS NOT NULL")]
+        applications = [r for r in self.runs() if r.get("profile_id") == profile["id"]]
+        application_ids = {r["id"] for r in applications}
+        for application in applications:
+            prepared = application["stages"].get("tailor_resume")
+            if prepared:
+                claims = self.artifact(prepared["result_ref"])["data"]["data"]["resume_claims"]
+                application.update(resume_markdown="\n\n".join(c["text"] for c in claims), evidence_ids=[c["evidence_id"] for c in claims])
+        jobs = self.jobs()
+        snapshot = {"candidate": profile, "jobs": jobs, "policies": [self.policy(j["company_id"]) for j in jobs],
+                    "contacts": profile.get("contacts", []), "applications": applications+[h for h in history if h["id"] not in application_ids],
+                    "interactions": [i for i in interactions if i["application_id"] in application_ids]}
+        memory.sync_snapshot(snapshot)
+        return memory, history
+
+    @staticmethod
+    def _validate_selected(profile, facts):
+        expected = {e["id"]: e for e in profile.get("evidence", []) if e.get("verified") is True}
+        identities = [e.get("id") for e in facts]
+        if len(set(identities)) != len(identities) or any(expected.get(e.get("id")) != e for e in facts):
+            raise ActivityBlocked("GRAPH_EVIDENCE_MISMATCH")
+
+    def _select_evidence(self, profile, job, *, memory=None):
+        key = digest({"algorithm": SELECTION_VERSION, "profile": profile["content_hash"], "job": job["content_hash"]})
+        if memory is None and key in self._evidence_selections:
+            return copy.deepcopy(self._evidence_selections[key])
+        if memory is None:
+            memory, _ = self._graph_context(profile)
+        selected = memory.evidence_for_job(profile["id"], job["id"])
+        self._validate_selected(profile, selected["evidence"])
+        if selected["selection"].get("selected_ids") != [e["id"] for e in selected["evidence"]]:
+            raise ActivityBlocked("GRAPH_EVIDENCE_MISMATCH")
+        self._evidence_selections[key] = copy.deepcopy(selected)
+        return selected
 
     @staticmethod
     def _model_job(job):
         return {key: job.get(key) for key in ("company_id", "company", "title", "requisition_id", "description", "location", "seniority", "requirements", "preferred")}
 
     def consent_preview(self, run_id):
-        run = self.run(run_id)
-        packet = self._packet(run)
-        return {"run_id": run_id, "profile_version": packet["profile_version"], "payload_hash": digest(packet), "preview": packet,
-                "requires_consent": self.profile(run["profile_id"])["kind"] == "private",
-                "scope": "Exact minimized candidate evidence and full public job; local policy and prior model suggestions may be added as context. No contacts, mail, raw TeX or source spans."}
+        with self._lock:
+            run = self.run(run_id)
+            profile, job = self.profile(run["profile_id"]), self.job(run["job_id"])
+            selected = self._select_evidence(profile, job) if run.get("evidence_selection_version") else None
+            packet = self._packet_for(profile, job, run=run, selected=selected)
+            return {"run_id": run_id, "profile_version": packet["profile_version"], "payload_hash": digest(packet), "preview": packet,
+                    "selection": selected["selection"] if selected else {"algorithm": "legacy-all-verified", "selected_count": len(packet["candidate"]["evidence"])},
+                    "requires_consent": profile["kind"] == "private",
+                    "scope": "Exact minimized candidate evidence and full public job; local policy and prior model suggestions may be added as context. Selection reasons are local preview metadata. No contacts, mail, raw TeX or source spans."}
 
     def grant_consent(self, run_id, payload_hash, profile_version):
-        with self._lock:
-            preview = self.consent_preview(run_id)
-            if preview["payload_hash"] != payload_hash or preview["profile_version"] != profile_version:
+        with self._lock, self.store.transaction() as db:
+            run = self.store.get(db, "run", run_id)
+            if run is None:
+                raise ValueError("Unknown V2 run")
+            # The write transaction excludes a concurrent profile/job update
+            # between checking the preview and committing its authorization.
+            profile = self.store.get(db, "profile", run["profile_id"])
+            job = self.store.get(db, "job", run["job_id"])
+            selected = self._select_evidence(profile, job) if run.get("evidence_selection_version") else None
+            packet = self._packet_for(profile, job, run=run, selected=selected)
+            if digest(packet) != payload_hash or profile["version"] != profile_version:
                 raise ValueError("Consent preview is stale; review the current evidence packet")
-            with self.store.transaction() as db:
-                run = self.store.get(db, "run", run_id)
-                run["consent"] = {"payload_hash": payload_hash, "profile_version": profile_version, "at": self.now(), "destination": "openai"}
-                self.store.put(db, "run", run_id, run)
-                self._audit(db, run_id, "private_evidence_authorized", {"payload_hash": payload_hash, "profile_version": profile_version})
+            if (run.get("consent") or {}).get("payload_hash") == payload_hash:
+                return run
+            ref = self.store.artifact(db, run_id, "consent_packet", payload_hash,
+                                      {"packet": packet, "selection": selected["selection"] if selected else None,
+                                       "profile_hash": profile["content_hash"], "authorized_at": self.now()})
+            run["consent"] = {"payload_hash": payload_hash, "profile_version": profile_version, "at": self.now(), "destination": "openai", "packet_ref": ref}
+            history = run.setdefault("consent_history", [])
+            if ref not in [item.get("packet_ref") for item in history]:
+                history.append(copy.deepcopy(run["consent"]))
+            self.store.put(db, "run", run_id, run)
+            self._audit(db, run_id, "private_evidence_authorized", {"payload_hash": payload_hash, "profile_version": profile_version, "packet_ref": ref})
             return run
 
     def _authorize(self, run, *, profile=None, packet=None):
@@ -462,7 +599,9 @@ class V2Service:
     def _prefilter(profile, job):
         if not job.get("active", True) or job.get("verification_status") == "CLOSED":
             return "The source says this opening is closed."
-        if profile.get("years_experience", 0) <= 4 and re.search(r"\b(?:staff|principal|director|vice president|chief)\b", job.get("title", ""), re.I):
+        years = profile.get("years_experience")
+        exact_early_career = type(years) in {int, float} and 0 <= years <= 4 and profile.get("years_experience_is_lower_bound") is not True
+        if exact_early_career and re.search(r"\b(?:staff|principal|director|vice president|chief)\b", job.get("title", ""), re.I):
             return "The title explicitly targets a senior leadership level beyond this early-career profile."
         return None
 
@@ -475,6 +614,8 @@ class V2Service:
         values = {"stage": stage, "job": job["content_hash"]}
         if stage not in {"research_policy"}:
             values["profile"] = profile["content_hash"]
+            if run.get("evidence_selection_version"):
+                values["evidence_selection_version"] = run["evidence_selection_version"]
         if stage in {"strategy", "tailor_resume", "outreach"}:
             with self.store.connect() as db:
                 values.update(policy=self.policy(job["company_id"]), history=self._history(db, profile))
@@ -594,16 +735,38 @@ class V2Service:
         evidence = self._stage_data(run, "retrieve_evidence")
         profile = self.profile(run["profile_id"])
         job = self.job(run["job_id"])
-        packet = self._packet_for(profile, job)
+        if run.get("evidence_selection_version"):
+            self._validate_selected(profile, evidence["evidence"])
+            selected = {"evidence": evidence["evidence"], "selection": evidence["selection"]}
+            packet = self._packet_for(profile, job, run=run, selected=selected)
+            candidate = self._selected_candidate(profile, evidence["evidence"])
+            if not candidate["evidence"]:
+                raise ActivityBlocked("NO_RELEVANT_VERIFIED_EVIDENCE")
+        else:
+            packet = self._packet_for(profile, job)
+            candidate = minimized_candidate({**profile, "evidence": evidence["evidence"]})
         # Bind authorization to these captured values, never a different read
         # of a profile that another process could change before serialization.
         self._authorize(run, profile=profile, packet=packet)
-        candidate = minimized_candidate({**profile, "evidence": evidence["evidence"]})
         # Consent covers exactly this evidence packet; graph output cannot add facts.
-        if candidate != minimized_candidate(profile):
+        if candidate != packet["candidate"]:
             raise ActivityBlocked("GRAPH_EVIDENCE_MISMATCH")
         payload = {"candidate": candidate, "job": packet["job"], **(extra or {})}
         return self.llm.structured(operation, payload, schema=schema, context_id=run["id"])
+
+    def _render_materials(self, run, profile, job, materials):
+        if not self.resume_renderer:
+            return {"pdf_status": "RENDERER_NOT_CONFIGURED", "resume_markdown": "\n\n".join(c["text"] for c in materials["resume_claims"])}
+        output_dir = self.data_dir / "outputs" / run["id"]
+        if run.get("evidence_selection_version"):
+            # A flat, run-scoped content key preserves prior versions without
+            # extending Windows paths beyond the existing per-run layout.
+            key = digest({"run_id": run["id"], "profile": profile["content_hash"], "job": job["content_hash"], "materials": materials})[:32]
+            output_dir = self.data_dir / "outputs" / key
+        rendered = self.resume_renderer(profile, job, materials, output_dir)
+        if run.get("evidence_selection_version"):
+            rendered = {**rendered, "storage_key": key}
+        return rendered
 
     @staticmethod
     def _screening_answers(profile, claims):
@@ -682,36 +845,26 @@ class V2Service:
                 return {"policy": policy, "model_extraction": suggestion, "verified_by_model": False}, "POLICY_RESEARCHED"
             return {"policy": policy, "verified_by_model": False}, "POLICY_RESEARCHED"
         if stage == "retrieve_evidence":
-            memory = self._memories.get(profile["id"])
-            if memory is None:
-                memory = self.memory_factory(self.data_dir / ("memory-"+digest(profile["id"])[:16]+".rl"))
-                self._memories[profile["id"]] = memory
-            with self.store.connect() as db:
-                history = self._history(db, profile)
-                interactions = [{**json.loads(row[1]), "id": row[0], "application_id": row[2]} for row in db.execute(
-                    "SELECT event_id,data,run_id FROM mail_events WHERE run_id IS NOT NULL")]
-            applications = [r for r in self.runs() if r.get("profile_id") == profile["id"]]
-            application_ids = {r["id"] for r in applications}
-            for application in applications:
-                prepared = application["stages"].get("tailor_resume")
-                if prepared:
-                    claims = self.artifact(prepared["result_ref"])["data"]["data"]["resume_claims"]
-                    application.update(resume_markdown="\n\n".join(c["text"] for c in claims), evidence_ids=[c["evidence_id"] for c in claims])
-            snapshot = {"candidate": profile, "jobs": self.jobs(), "policies": [self.policy(j["company_id"]) for j in self.jobs()],
-                        "contacts": profile.get("contacts", []), "applications": applications+[h for h in history if h["id"] not in application_ids],
-                        "interactions": [i for i in interactions if i["application_id"] in application_ids]}
-            memory.sync_snapshot(snapshot)
-            facts = memory.evidence_for_candidate(profile["id"])
-            # Canonical order matters for consent and deterministic paid cache keys.
-            by_id = {e["id"]: e for e in facts if e.get("verified")}
-            expected = [e for e in profile.get("evidence", []) if e.get("verified")]
-            if set(by_id) != {e["id"] for e in expected}:
-                raise ActivityBlocked("GRAPH_EVIDENCE_MISMATCH")
-            facts = [by_id[e["id"]] for e in expected]
+            memory, history = self._graph_context(profile)
+            selection = None
+            if run.get("evidence_selection_version"):
+                selected = self._select_evidence(profile, job, memory=memory)
+                facts, selection = selected["evidence"], selected["selection"]
+            else:
+                facts = memory.evidence_for_candidate(profile["id"])
+                # Preserve the exact legacy order, packet and paid-cache keys.
+                by_id = {e["id"]: e for e in facts if e.get("verified")}
+                expected = [e for e in profile.get("evidence", []) if e.get("verified")]
+                if set(by_id) != {e["id"] for e in expected}:
+                    raise ActivityBlocked("GRAPH_EVIDENCE_MISMATCH")
+                facts = [by_id[e["id"]] for e in expected]
             contacts = memory.contacts_for_company(profile["id"], job["company_id"])
-            return {"evidence": facts, "contacts": contacts, "prior_applications": history,
+            result = {"evidence": facts, "contacts": contacts, "prior_applications": history,
                     "graph_applications": memory.applications_for_candidate(profile["id"]), "graph_policy": memory.policy_for_company(job["company_id"]),
-                    "memory_mode": memory.mode, "memory_stats": memory.stats()}, "EVIDENCE_RETRIEVED"
+                    "memory_mode": memory.mode, "memory_stats": memory.stats()}
+            if selection is not None:
+                result["selection"] = selection
+            return result, "EVIDENCE_RETRIEVED"
         if stage == "analyze_fit":
             self._stage_data(run, "retrieve_jd")
             reason = self._prefilter(profile, job)
@@ -740,7 +893,10 @@ class V2Service:
                     "matching": {"score": assessment["matching"]["score"], "evidence_ids": assessment["matching"]["evidence_ids"]}}
             policy = self.policy(job["company_id"])
             policy_context = {k: policy.get(k) for k in ("status", "application_limit", "window_days", "reapply_days", "referral_before_apply", "source_url", "excerpt")}
-            verified_ids = tuple(e["id"] for e in profile.get("evidence", []) if e.get("verified"))
+            facts = self._stage_data(run, "retrieve_evidence")["evidence"] if run.get("evidence_selection_version") else profile.get("evidence", [])
+            verified_ids = tuple(e["id"] for e in facts if e.get("verified"))
+            if run.get("evidence_selection_version"):
+                safe["matching"]["evidence_ids"] = [identity for identity in safe["matching"]["evidence_ids"] if identity in verified_ids]
             schema_fields = {"evidence_ids": (list[Literal[verified_ids]], ...)} if verified_ids else {"evidence_ids": (list[str], Field(max_length=0))}
             required_referral = policy.get("status") == "VERIFIED" and policy.get("referral_before_apply") is True and run.get("referral_status") != "RECEIVED"
             if assessment["strategy"] in {"HOLD", "SKIP", "NEEDS_REVIEW"} or (required_referral and assessment["strategy"] == "REFERRAL_FIRST"):
@@ -757,12 +913,13 @@ class V2Service:
             claims = [{"evidence_id": c["evidence_id"], "text": original[c["evidence_id"]]["claim"]} for c in result["data"]["resume_claims"]]
             validate_resume_claims(profile, claims)
             materials = {**result["data"], "resume_claims": claims, "screening_answers": self._screening_answers(profile, claims)}
-            rendered = self.resume_renderer(profile, job, materials, self.data_dir / "outputs" / run["id"]) if self.resume_renderer else {"pdf_status": "RENDERER_NOT_CONFIGURED", "resume_markdown": "\n\n".join(c["text"] for c in claims)}
+            rendered = self._render_materials(run, profile, job, materials)
             return {**result, "data": materials, "rendered": rendered}, "MATERIALS_READY"
         if stage == "outreach":
             self._stage_data(run, "tailor_resume")
             result = self._model(run, "outreach", {"contacts": []})
-            claims = {e["id"]: e["claim"] for e in profile.get("evidence", []) if e.get("verified")}
+            facts = self._stage_data(run, "retrieve_evidence")["evidence"] if run.get("evidence_selection_version") else profile.get("evidence", [])
+            claims = {e["id"]: e["claim"] for e in facts if e.get("verified")}
             contacts = self._stage_data(run, "retrieve_evidence")["contacts"]
             drafts = []
             plans = result["data"]["drafts"]
@@ -833,7 +990,7 @@ class V2Service:
             if materials == previous:
                 return run
             if self.resume_renderer:
-                materials["rendered"] = self.resume_renderer(profile, job, materials["data"], self.data_dir / "outputs" / run_id)
+                materials["rendered"] = self._render_materials(run, profile, job, materials["data"])
             with self.store.transaction() as db:
                 ref = self.store.artifact(db, run_id, "edited_materials", digest(materials), {"stage": "tailor_resume", "status": "MATERIALS_READY", "data": materials, "completed_at": self.now()})
                 run["stages"]["tailor_resume"]["result_ref"] = ref

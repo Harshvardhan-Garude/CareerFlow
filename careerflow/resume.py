@@ -75,6 +75,70 @@ def validate_source(source):
             raise ValueError("Arbitrary LaTeX input is disabled")
 
 
+def repair_generated_lists(source):
+    """Repair only list wrappers in a generated private copy, never its facts.
+
+    Some source templates use item-producing heading macros outside the outer
+    list they require. Selection can also empty an inner list. Keep the actual
+    template's list styling and leave already balanced sections untouched.
+    """
+    body_start = source.find(r"\begin{document}")
+    if body_start < 0:
+        return source, []
+    repairs = []
+    active = without_comments(source)
+    empty_patterns = (
+        r"\\resumeItemListStart\b(?P<body>.*?)\\resumeItemListEnd\b",
+        r"\\begin\{itemize\}(?:\[[^\]]*\])?(?P<body>.*?)\\end\{itemize\}",
+    )
+    edits = []
+    for pattern in empty_patterns:
+        for match in re.finditer(pattern, active[body_start:], re.S):
+            remaining = re.sub(r"\\[vh]space\*?\{\s*-?(?:\d+(?:\.\d*)?|\.\d+)(?:pt|in|cm|mm|em|ex)\s*\}", "", match["body"])
+            if not remaining.strip():
+                edits.append((body_start + match.start(), body_start + match.end()))
+    for start, end in sorted(set(edits), reverse=True):
+        source = source[:start] + source[end:]
+        repairs.append({"action": "removed_empty_bullet_list"})
+
+    active = without_comments(source)
+    preamble = active[:body_start]
+    definitions = {}
+    for match in re.finditer(r"\\newcommand\{\\(resume[A-Za-z]+)\}(?:\[\d\])?", preamble):
+        try:
+            definitions[match[1]] = argument(preamble, match.end())[0]
+        except ValueError:
+            continue
+    if (r"\begin{itemize}" not in definitions.get("resumeSubHeadingListStart", "")
+            or r"\end{itemize}" not in definitions.get("resumeSubHeadingListEnd", "")):
+        return source, repairs
+    headings = {name for name in ("resumeSubheadingNoSpace", "resumeSubheading", "resumeProjectHeading")
+                if re.search(r"\\item\b", definitions.get(name, ""))}
+    tokens = re.compile(r"\\(?P<macro>resumeSubHeadingListStart|resumeSubHeadingListEnd|resumeItemListStart|resumeItemListEnd|resumeSubheadingNoSpace|resumeSubheading|resumeProjectHeading|section)\b|\\(?P<env_action>begin|end)\{(?P<env>itemize|enumerate|document)\}")
+    depth, inserted = 0, False
+    insertions = []
+    for match in tokens.finditer(active, body_start):
+        name, action, env = match["macro"], match["env_action"], match["env"]
+        if name == "section" or (action == "end" and env == "document"):
+            if inserted and depth == 1:
+                insertions.append((match.start(), "\\resumeSubHeadingListEnd\n"))
+                depth, inserted = 0, False
+            continue
+        if name in headings and depth == 0:
+            insertions.append((match.start(), "\\resumeSubHeadingListStart\n"))
+            depth, inserted = 1, True
+            repairs.append({"action": "restored_missing_heading_list"})
+        elif name in {"resumeSubHeadingListStart", "resumeItemListStart"} or (action == "begin" and env in {"itemize", "enumerate"}):
+            depth += 1
+        elif name in {"resumeSubHeadingListEnd", "resumeItemListEnd"} or (action == "end" and env in {"itemize", "enumerate"}):
+            depth = max(0, depth - 1)
+            if depth == 0:
+                inserted = False
+    for position, text in sorted(insertions, reverse=True):
+        source = source[:position] + text + source[position:]
+    return source, repairs
+
+
 class ResumeManager:
     def __init__(self, master_path=None, private_root=None, compiler=None):
         self.master_path = Path(master_path or os.getenv("CAREERFLOW_RESUME_PATH", ROOT / ".local/private/resume/master.tex"))
@@ -145,40 +209,73 @@ class ResumeManager:
             if not item or claim.get("text") != item["claim"]:
                 raise ValueError("Resume claim must match reviewed evidence exactly")
         if not claims:
-            claims = [{"evidence_id": e["id"], "text": e["claim"]} for e in list(evidence.values())[:6]]
+            raise ValueError("Select at least one verified resume claim")
+        if len({c["evidence_id"] for c in claims}) != len(claims):
+            raise ValueError("Resume claims must have distinct evidence IDs")
         selected = {c["evidence_id"] for c in claims}
         is_private = profile.get("mode") == "PRIVATE" or profile.get("kind") == "private"
-        master_bytes = self.master_path.read_bytes() if self.master_path.exists() else None
+        # A preamble can contain contact macros, PDF metadata or embedded data.
+        # Public synthetic output must never read or copy the private template.
+        master_bytes = self.master_path.read_bytes() if is_private and self.master_path.exists() else None
         source_hash = hashlib.sha256(master_bytes).hexdigest() if master_bytes else None
         changes = []
         if is_private:
             if not master_bytes or profile.get("source_sha256") != source_hash:
                 raise ValueError("Master resume changed; ingest and review its evidence again")
             source = master_bytes.decode("utf-8-sig")
+            # Reparse source bindings locally. A user-edited profile cannot
+            # turn an arbitrary source span or a new claim into master evidence.
+            original = self.ingest_private()
+            if original["source_sha256"] != source_hash:
+                raise ValueError("Master resume changed during rendering")
+            source_evidence = {e["id"]: e for e in original["evidence"]}
+            for claim in claims:
+                item = source_evidence.get(claim["evidence_id"])
+                if item is None or item["claim"] != claim["text"]:
+                    raise ValueError("Private resume selection must be backed by the unchanged master")
+            active = without_comments(source)
+            boundaries = [m.start() for m in re.finditer(
+                r"\\(?:section|resumeSubheadingNoSpace|resumeSubheading|resumeProjectHeading|resumeItemListStart)\b|\\begin\{itemize\}", active)]
+            groups = {}
+            for identity, item in source_evidence.items():
+                if item.get("command_span"):
+                    start = item["command_span"][0]
+                    group = max((position for position in boundaries if position < start), default=0)
+                    groups.setdefault(group, []).append((identity, item))
             edits = []
-            for identity, item in evidence.items():
-                if not item.get("source_span"):
-                    continue
-                start, end = item["source_span"]
-                if identity in selected:
-                    edits.append((start, end, escape_tex(item["claim"])))
-                    changes.append({"evidence_id": identity, "action": "retained_verified_claim"})
-                elif item.get("command_span"):
+            order = {claim["evidence_id"]: i for i, claim in enumerate(claims)}
+            for entries in groups.values():
+                entries.sort(key=lambda pair: pair[1]["command_span"][0])
+                chosen = sorted((pair for pair in entries if pair[0] in selected), key=lambda pair: order[pair[0]])
+                for index, (identity, item) in enumerate(entries):
                     start, end = item["command_span"]
-                    edits.append((start, end, ""))
-                    changes.append({"evidence_id": identity, "action": "omitted_for_relevance"})
+                    value = ""
+                    if index < len(chosen):
+                        chosen_id, chosen_item = chosen[index]
+                        a, b = chosen_item["command_span"]
+                        value = source[a:b]
+                        changes.append({"evidence_id": chosen_id,
+                                        "action": "retained_verified_claim" if chosen_id == identity else "reordered_within_original_entry"})
+                    if identity not in selected:
+                        changes.append({"evidence_id": identity, "action": "omitted_for_relevance"})
+                    edits.append((start, end, value))
+            for identity in selected:
+                if not source_evidence[identity].get("command_span"):
+                    changes.append({"evidence_id": identity, "action": "retained_source_context"})
             for start, end, value in sorted(edits, reverse=True):
                 source = source[:start] + value + source[end:]
+            source, repairs = repair_generated_lists(source)
+            changes.extend(repairs)
             template_preserved = True
         else:
-            preamble = master_bytes.decode("utf-8-sig").split(r"\begin{document}", 1)[0] if master_bytes else self._fallback_template()
+            preamble = self._fallback_template()
             source = preamble + "\n\\begin{document}\n\\begin{center}\n{\\Huge\\bfseries " + escape_tex(profile.get("name", "Synthetic Candidate")) + "}\\\\\nSynthetic verification profile\n\\end{center}\n"
             source += "\\section{Relevant Experience}\n\\begin{itemize}\n"
             for claim in claims:
                 source += "\\resumeItem{" + escape_tex(claim["text"]) + "}\n"
                 changes.append({"evidence_id": claim["evidence_id"], "action": "selected_verified_claim"})
             source += "\\end{itemize}\n\\section{Skills}\n" + escape_tex(", ".join(profile.get("skills", []))) + "\n\\end{document}\n"
-            template_preserved = bool(master_bytes)
+            template_preserved = False
         # The master is a pdfTeX template. Tectonic uses XeTeX, which already
         # emits Unicode mappings and has no pdfTeX glyph mapping primitives.
         # Guard those two engine-specific lines without altering its design.
@@ -190,6 +287,9 @@ class ResumeManager:
             output.write(source)
         result = {"tex_path": str(path), "pdf_path": None, "pdf_status": "UNAVAILABLE", "compile_error_code": None,
                   "changes": changes, "source_sha256": source_hash, "template_preserved": template_preserved,
+                  "template_source": "PRIVATE_MASTER" if is_private else "SAFE_SYNTHETIC_TEMPLATE",
+                  "selected_evidence_ids": [c["evidence_id"] for c in claims],
+                  "ordering_scope": "within_original_entry" if is_private else "selected_order",
                   "claim_rewriting": "Conservative exact-evidence selection; no new facts or metrics"}
         result.update(self.compile(path))
         return result

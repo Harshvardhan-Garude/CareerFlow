@@ -167,3 +167,17 @@ def test_http_mail_review_requires_explicit_matching_then_cancels_followup(http)
     assert resolved.status_code == 200, resolved.text
     assert client.get("/api/v2/state").json()["mail_review"] == []
     assert client.get(f"/api/v2/runs/{run['id']}").json()["run"]["followup_status"] == "CANCELLED"
+
+
+@pytest.mark.parametrize("storage_key", ["../private", "a"*31, "z"*32, "a"*32+"/.."])
+def test_http_resume_download_rejects_malformed_version_storage_key(http, storage_key):
+    client, _ = http
+    run = start_fixture(client)
+    service = client.app.state.v2
+    ref = service.run(run["id"])["stages"]["tailor_resume"]["result_ref"]
+    artifact = service.artifact(ref)
+    assert client.get(f"/api/v2/runs/{run['id']}/resume/tex").status_code == 200
+    artifact["data"]["rendered"]["storage_key"] = storage_key
+    with service.store.transaction() as db:
+        db.execute("UPDATE artifacts SET data=? WHERE ref=?", (json.dumps(artifact), ref))
+    assert client.get(f"/api/v2/runs/{run['id']}/resume/tex").status_code == 404

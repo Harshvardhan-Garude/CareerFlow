@@ -118,3 +118,15 @@ The complete regression passed **311 tests in 102.69 seconds with no skips**. Th
 Sanitized V2 evidence: [recovery](evidence/careerflow-v2-live.json), [cloud metadata](evidence/careerflow-v2-cloud-metadata.json), [Gmail](evidence/careerflow-v2-gmail.json), [discovery](evidence/careerflow-v2-discovery.json). Historical reports were retained.
 
 See [HANDOFF.md](HANDOFF.md) for continuation commands and exact current/historical workflow IDs, [V2_STATUS.md](V2_STATUS.md) for the active milestone, and [VERIFICATION.md](VERIFICATION.md) for the final evidence owner’s updates.
+
+
+## V3 post-submission checks — December 11, 2026 Pacific
+
+- **Diagrid:** native V3 discovery processed an imported public capture into eight verified shortlisted jobs in 14 activities, workflow `cf-v3-discovery-7e89e6b40bdb4554b35dff4e288f2eb3`. The original four public ATS fetches occurred before import; they were not native activity calls. V3 mailbox batches also completed on the same `durable-agent` identity. Existing V1/V2 history remains intact.
+- **Relate:** job-specific graph retrieval selected eight verified facts for each of three explicitly approved private packets. Public professional proposals are separate from known referral relationships.
+- **Nasiko / Firecrawl:** three fresh hosted sessions/traces were checked; one official careers-scrape session is consumed by the main application's company-research import. Direct Firecrawl remains a separate labeled retrieval route. See NASIKO.md and PRODUCT_RESULTS.md for source separation and limits.
+- **OpenAI:** three private preparations ran only after exact packet approval, using the original global ledger. A metadata-only job refresh triggered a new exact approval before Palantir continued. Lifetime accounted cost is $0.085955 across 34 attempts; the V3 delta is 13 attempts/$0.037923, with zero unresolved outcomes. No ledger reset occurred.
+- **Gmail:** seven-day bounded read-only imports processed cached bodies for 10 job-alert receipts (55 extracted opportunities) and four application-related receipts requiring review. Zero confirmed matches, mailbox mutations or model calls. These totals are not proof of complete application history or 55 newly verified employer postings.
+- **Daily scheduling:** configured implementation and local tests only; disabled and not live verified. No existing ChatGPT automation was changed.
+
+PDF status, final tests, publication and preservation checks are recorded in the current V3 status and product results documents.

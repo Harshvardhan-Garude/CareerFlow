@@ -1,5 +1,11 @@
 # CareerFlow handoff
 
+**Current continuation: V3 post-submission development.** Read [V3 status](V3_STATUS.md), [product results](PRODUCT_RESULTS.md), [submission preservation](SUBMISSION.md) and [portfolio](PORTFOLIO.md) first. The working branch is `codex/careerflow-v3`; GitHub default and recorded release stay V2. The following V2 handoff is retained as historical context, not the current implementation/test count.
+
+Local daily workspace: `http://127.0.0.1:8010/v3`; synthetic-only demo: `http://127.0.0.1:8010/v3?mode=demo`. Existing runtime state and shared budget must be preserved. No schedule or outbound application/email is enabled.
+
+## Historical V2 handoff
+
 Updated December 11, 2026. **V2 is implemented and published, its first live opportunity completed preparation, all four real V2 recovery scenarios passed, and the complete regression run passed 311 tests.** Additional native startup/manual discovery checks and the published core's CI also passed. Hosted Nasiko search, scrape and native product consumption passed; observability evidence is detailed below.
 
 This is the continuation guide for another chat. Preserve existing workflows, local databases, private assets, the shared budget and V1 evidence. Do not recreate infrastructure or start the project over.

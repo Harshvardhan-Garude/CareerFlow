@@ -160,3 +160,39 @@ The V1 LOCAL workflow backend persists phases/deadlines for offline testing. It 
 | `scripts/live_v2_demo.py` | Resumable V2 baseline and four deliberate recovery scenarios; synthetic candidate and lifecycle events |
 
 Historical generic quickstart evidence is retained separately. Current product evidence and scope limits are recorded in [VERIFICATION.md](VERIFICATION.md).
+
+
+## V3 post-submission daily product
+
+V3 adds `careerflow.discovery.v3`, `careerflow.mailbox.v3` and the opt-in `careerflow.daily.v3` coordinator. Existing V1/V2 workflow names and orchestration remain registered. Personalized preparation still follows the preserved V2 orchestration, with new inputs carrying job-specific evidence selection and real private wait durations (48-hour referral, seven-day follow-up). Historical workflow inputs retain their original timers.
+
+```mermaid
+flowchart LR
+    UI[Daily dashboard /v3] --> Preview[Local exact-evidence review]
+    Preview -->|Explicit packet approval| Prep[V2 preparation workflow]
+    UI --> Discovery[V3 per-company discovery]
+    ATS[Employer ATS APIs] --> Discovery
+    FC[Direct Firecrawl] --> Sources[Bounded V3 source adapter]
+    Sources --> Discovery
+    Nasiko[Nasiko A2A researcher] --> Gateway[Firecrawl MCP gateway]
+    Nasiko --> Research[Public policy and contact evidence]
+    Research --> Memory[Neo4j Relate]
+    Memory --> Preview
+    Prep --> LLM[Direct OpenAI / persistent budget ledger]
+    Prep --> PDF[Local source-backed LaTeX and PDF]
+    Mail[Gmail readonly] --> Ingest[V3 incremental mail receipts]
+    Ingest --> Review[Local matching and review queue]
+    Review --> Prep
+    Daily[Disabled daily coordinator] -. durable timer .-> Discovery
+    Daily -. durable timer .-> Ingest
+    Diagrid[Diagrid / durable-agent] --- Discovery
+    Diagrid --- Prep
+    Diagrid --- Ingest
+    SQLite[Local SQLite: approvals, limits, artifacts, ledgers] --- Prep
+```
+
+Each V3 company and message is independently checkpointed. Unknown provider outcomes are not blindly retried; local records preserve receipts and completed artifacts. Diagrid history carries opaque references. The original local artifact stores must remain available after a worker restart.
+
+Public contact proposals have sourced professional roles but do not create personal `KNOWS` relationships or invented email addresses. Relate supplies actual job-skill-evidence paths; transactional restrictions and approvals stay in SQLite. The public `/v3?mode=demo` projection is allowlisted on the server and reads preserved synthetic artifacts, never private mailbox enrichment.
+
+The 10:00 America/Los_Angeles scheduler is disabled. Saving configuration revokes prior approval. Separate exact-configuration budget approval and enablement are required. Initially, only supported public ATS discovery and bounded read-only Gmail are executable; paid Firecrawl/Nasiko scheduling stays blocked until per-cycle accounting exists. No private model execution is scheduled.

@@ -21,6 +21,7 @@ dependencies = [
   "pydantic==2.13.5",
   "google-auth==2.63.5",
   "google-auth-oauthlib>=1.2,<2",
+  "tzdata==2026.6",
 ]
 
 [dependency-groups]

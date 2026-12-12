@@ -85,3 +85,10 @@ Independent authenticated `nasiko observe session <id> --json` and `nasiko obser
 - [Nasiko public repository](https://github.com/Nasiko-Labs/nasiko): documented private `server` gateway service and CLI lifecycle.
 
 The implementation was written for CareerFlow against public SDK/protocol documentation. No unlicensed starter application source was copied.
+
+
+## V3 public research evidence — December 11, 2026 Pacific
+
+The existing `careerflow-research` 0.2.14 deployment supplied new public startup search, Ramp hiring-policy search and Ramp careers scraping. Authenticated session and trace reads verified the three session/trace pairs in the local `.local/v3/research/nasiko-observability.json` capture. Startup research had 12 spans; the policy search and careers scrape had nine each. The startup results were aggregator leads and were excluded from the verified employer shortlist.
+
+The product's public company research import consumed careers-scrape session `ses_e3d268b445c04a4d88cde49722d7cea9`, trace `a3133355d527461a8be36bb6f38e6076`. It retained public source provenance alongside two companies, two professional contact proposals and one general hiring-process claim. This is separate from the direct employer ATS capture used by the eight-job shortlist. Unverified quota and referral requirements remain unknown. Candidate facts and mailbox contents were not sent to Nasiko. The researcher made zero model calls; retrieval credit use is separate.

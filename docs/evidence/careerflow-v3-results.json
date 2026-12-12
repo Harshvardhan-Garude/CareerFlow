@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-12-11",
+  "timezone": "America/Los_Angeles",
+  "period": "POST_SUBMISSION_V3",
+  "recorded_v2_commit": "021ecae3034759a95e9a659dbc7b43cc910f6bfe",
+  "upstream_public_capture": {
+    "mode": "BOUNDED_EXTERNAL_CAPTURE_BEFORE_NATIVE_IMPORT",
+    "companies_attempted": 4,
+    "companies_succeeded": 4,
+    "raw_records": 1388,
+    "normalized_full_descriptions": 1280,
+    "broad_candidates": 72,
+    "manually_curated_jobs": 8,
+    "original_watchlist_checked": 1,
+    "original_watchlist_size": 30,
+    "confirmed_duplicate_count": null
+  },
+  "native_discovery": {
+    "workflow_id": "cf-v3-discovery-7e89e6b40bdb4554b35dff4e288f2eb3",
+    "source_mode": "IMPORTED_PUBLIC_CAPTURE",
+    "status": "COMPLETE",
+    "completed_activities": 14,
+    "verified_jobs": 8,
+    "shortlisted_jobs": 8,
+    "model_calls": 0
+  },
+  "research": {
+    "companies": 2,
+    "public_contact_proposals": 2,
+    "general_process_claims": 1,
+    "numeric_policy_approvals": 0,
+    "personal_relationships_inferred": 0,
+    "consumed_nasiko_session": "ses_e3d268b445c04a4d88cde49722d7cea9",
+    "consumed_nasiko_trace": "a3133355d527461a8be36bb6f38e6076",
+    "trace_spans": 9,
+    "hosted_sessions_observed": 3,
+    "model_calls_in_hosted_agent": 0
+  },
+  "private_preparation": {
+    "explicitly_approved": 3,
+    "completed_preparation_stages": 21,
+    "selected_facts_per_job": 8,
+    "paid_fit_calls": 3,
+    "pdfs_compiled": 3,
+    "local_unsent_drafts": 6,
+    "outbound_messages": 0,
+    "applications_submitted": 0,
+    "distinct_source_claim_selections": 3,
+    "pdfs_layout_inspected": 3,
+    "pdf_pages_each": 1,
+    "download_routes_verified": 3
+  },
+  "mail": {
+    "scope_days": 7,
+    "application_response_receipts": 4,
+    "application_matches": 0,
+    "ambiguous_review_items": 4,
+    "alert_receipts": 10,
+    "alert_opportunities_extracted": 55,
+    "new_employer_verified_jobs_from_alerts": 0,
+    "raw_body_network_gets": 0,
+    "body_cache_hits": 14,
+    "mailbox_mutations": 0,
+    "model_calls": 0,
+    "history_complete": false,
+    "repeat": {
+      "messages_found": 10,
+      "messages_fetched": 0,
+      "raw_cache_hits": 10,
+      "fetch_errors": 0,
+      "has_more": true,
+      "pending_local_replayed": 0,
+      "deferred_local_receipts": 0,
+      "messages_processed": 10,
+      "pending_delivery": 0,
+      "response_matches": 0,
+      "review_items": 0,
+      "opportunities_extracted": 55,
+      "incremental_metrics_available": true,
+      "messages_newly_parsed": 0,
+      "parsed_receipts_reused": 10,
+      "processing_receipts_reused": 10,
+      "messages_delivered_this_batch": 0,
+      "opportunities_distinct": 42,
+      "opportunities_newly_imported": 0,
+      "existing_opportunities_reused": 42,
+      "opportunities_imported_this_batch": 0,
+      "aggregate_count_scope": "messages_processed and opportunities_extracted include cached receipt results; neither means newly discovered",
+      "outbox_delivery_pending": false,
+      "mailbox_mutations": 0,
+      "model_calls": 0
+    }
+  },
+  "budget": {
+    "lifetime_attempts": 34,
+    "lifetime_cost_usd": 0.085955,
+    "unresolved": 0,
+    "outstanding_reservations_usd": 0.0,
+    "v3_attempts": 13,
+    "v3_cost_usd": 0.037923
+  },
+  "scheduler": {
+    "enabled": false,
+    "local_time": "10:00",
+    "timezone": "America/Los_Angeles",
+    "live_recurring_verified": false,
+    "paid_provider_scheduling_blocked": true
+  },
+  "privacy": "Aggregate only; no candidate facts, mailbox identifiers/bodies, credentials or private file paths.",
+  "normal_reload_verification": {
+    "before_pid": 6272,
+    "after_pid": 23932,
+    "runs": [
+      {
+        "same_workflow_id": true,
+        "preserved_stage_refs": 7,
+        "expected_stage_refs": 7
+      },
+      {
+        "same_workflow_id": true,
+        "preserved_stage_refs": 7,
+        "expected_stage_refs": 7
+      },
+      {
+        "same_workflow_id": true,
+        "preserved_stage_refs": 7,
+        "expected_stage_refs": 7
+      }
+    ],
+    "paid_attempts_before": 34,
+    "paid_attempts_after": 34,
+    "paid_fit_attempts_before": 8,
+    "paid_fit_attempts_after": 8,
+    "master_unchanged": true,
+    "scenario": "NORMAL_RELOAD_AFTER_PREPARATION_NOT_CONTROLLED_CRASH"
+  },
+  "tests": {
+    "passed": 470,
+    "seconds": 118.27,
+    "skipped": 0
+  }
+}

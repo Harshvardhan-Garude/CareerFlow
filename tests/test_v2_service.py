@@ -267,7 +267,9 @@ def test_actual_relate_retrieves_evidence_without_v1_database(tmp_path):
         result = svc.run_activity(run["id"], "retrieve_evidence")
         assert result["ok"], result
         data = svc.artifact(result["result_ref"])["data"]
-        assert data["memory_mode"] == "relate" and len(data["evidence"]) == 4
+        assert data["memory_mode"] == "relate" and len(data["evidence"]) == 3
+        assert data["selection"]["provider"] == "Neo4j Relate"
+        assert "edu-cs" not in data["selection"]["selected_ids"]
         assert not (tmp_path/"v2"/"careerflow.sqlite").exists()
     finally:
         svc.close()
@@ -416,7 +418,7 @@ def test_v2_strategy_schema_limits_strategy_and_supplied_evidence(service):
         assert service.run_activity(run["id"], stage)["ok"]
     properties = schemas[0]["properties"]
     assert properties["strategy"]["const"] == "NEEDS_REVIEW"
-    assert set(properties["evidence_ids"]["items"]["enum"]) == {e["id"] for e in service.profile()["evidence"]}
+    assert set(properties["evidence_ids"]["items"]["enum"]) == set(service.consent_preview(run["id"])["selection"]["selected_ids"])
 
 
 def test_verified_required_referral_narrows_schema_but_heuristic_remains_advisory(service):

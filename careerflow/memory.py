@@ -11,6 +11,8 @@ from pathlib import Path
 import threading
 from typing import Any
 
+from .evidence_selection import DEFAULT_EVIDENCE_LIMIT, job_skill_matches, select_graph_evidence, skill_key
+
 
 class GraphMemory:
     def __init__(self, path: str | Path, mode: str = "relate"):
@@ -62,7 +64,7 @@ class GraphMemory:
         candidate_id = candidate.get("id", "demo-candidate")
         ck = node("Candidate", candidate_id, candidate)
         for skill in candidate.get("skills", []):
-            sk = node("Skill", str(skill).casefold(), {"name": skill})
+            sk = node("Skill", skill_key(skill), {"name": skill_key(skill)})
             link(ck, "HAS_SKILL", sk)
         for evidence in candidate.get("evidence", []):
             label = "Project" if evidence.get("kind", "").lower() == "project" else "Experience"
@@ -70,13 +72,17 @@ class GraphMemory:
             link(ck, "HAS_EVIDENCE", ek)
             link(ck, "HAS_PROJECT" if label == "Project" else "HAS_EXPERIENCE", ek)
             for skill in evidence.get("skills", []):
-                sk = node("Skill", str(skill).casefold(), {"name": skill})
+                sk = node("Skill", skill_key(skill), {"name": skill_key(skill)})
                 link(ek, "DEMONSTRATES" if label == "Project" else "USED_SKILL", sk)
         for job in snapshot.get("jobs", []):
             company_id = job["company_id"]
             co = node("Company", company_id, {"id": company_id, "name": job.get("company", company_id)})
             jk = node("Job", job["id"], job)
             link(co, "HAS_JOB", jk)
+            vocabulary = [s for e in candidate.get("evidence", []) if e.get("verified") is True for s in e.get("skills", [])]
+            for skill in job_skill_matches(job, vocabulary):
+                sk = node("Skill", skill, {"name": skill})
+                link(jk, "USES_SKILL", sk)
         for policy in snapshot.get("policies", []):
             company_id = policy["company_id"]
             co = f"Company:{company_id}"
@@ -175,6 +181,38 @@ class GraphMemory:
                 "MATCH (:Candidate {key: $candidate})-[:KNOWS]->(c:Contact)-[:WORKS_AT]->(:Company {key: $company}) RETURN c.payload AS payload",
                 {"candidate": f"Candidate:{candidate_id}", "company": f"Company:{company_id}"},
             )
+
+    def evidence_for_job(self, candidate_id: str, job_id: str, limit: int = DEFAULT_EVIDENCE_LIMIT) -> dict:
+        """Retrieve/rank verified facts using actual job/skill/evidence paths.
+
+        The native mode deliberately never reads the in-memory JSON snapshot.
+        Missing or disconnected graph nodes produce no fabricated fallback.
+        """
+        with self._lock:
+            if self.mode == "local":
+                candidate = self._snapshot.get("candidate", self._snapshot.get("profile", {}))
+                facts = list(candidate.get("evidence", [])) if candidate.get("id") == candidate_id else []
+                job = next((j for j in self._snapshot.get("jobs", []) if j.get("id") == job_id), None)
+                weights = job_skill_matches(job or {}, [s for e in facts for s in e.get("skills", [])])
+                paths = {e["id"]: [skill_key(s) for s in e.get("skills", []) if skill_key(s) in weights] for e in facts}
+            else:
+                jobs = self._read("MATCH (j:Job {key: $job}) RETURN j.payload AS payload", {"job": f"Job:{job_id}"})
+                job = jobs[0] if jobs else None
+                facts = self.evidence_for_candidate(candidate_id)
+                def read_paths():
+                    rows = self._conn.execute(
+                        "MATCH (:Candidate {key: $candidate})-[:HAS_EVIDENCE]->(e)-[r]->(s:Skill)<-[:USES_SKILL]-(:Job {key: $job}) "
+                        "RETURN e.payload AS evidence, s.payload AS skill",
+                        {"candidate": f"Candidate:{candidate_id}", "job": f"Job:{job_id}"},
+                    ).fetchall()
+                    return [(json.loads(row["evidence"])["id"], json.loads(row["skill"])["name"]) for row in rows]
+                paths = {}
+                for identity, skill in self._run(read_paths):
+                    paths.setdefault(identity, []).append(skill)
+            if job is None:
+                raise ValueError("Job is absent from the graph projection")
+            return select_graph_evidence(facts, job, paths, limit=limit,
+                                         provider="Neo4j Relate" if self.mode == "relate" else "json")
 
     def policy_for_company(self, company_id: str) -> dict | None:
         with self._lock:

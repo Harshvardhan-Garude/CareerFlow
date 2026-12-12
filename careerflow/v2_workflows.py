@@ -186,6 +186,8 @@ class V2WorkflowEngine:
                   status TEXT, error_code TEXT, result_ref TEXT, artifact_reused INTEGER DEFAULT 0);
                 CREATE TABLE IF NOT EXISTS faults(run_id TEXT PRIMARY KEY, stage TEXT, fired INTEGER DEFAULT 0);
             """)
+            if "wait_seconds" not in {row[1] for row in db.execute("PRAGMA table_info(runs)")}:
+                db.execute("ALTER TABLE runs ADD COLUMN wait_seconds TEXT")
         if host_engine:
             if host_engine.started:
                 raise ValueError("Attach V2 before starting the existing worker")
@@ -244,8 +246,8 @@ class V2WorkflowEngine:
                 previous = db.execute("SELECT * FROM runs WHERE run_id=?", (run_id,)).fetchone()
                 if previous and (previous["workflow_id"] != workflow_id or previous["mode"] != self.mode or previous["kind"] != kind):
                     raise ValueError("Existing run identity and mode cannot change during recovery")
-                db.execute("INSERT OR IGNORE INTO runs(run_id,workflow_id,kind,mode,phase) VALUES(?,?,?,?,?)",
-                           (run_id, workflow_id, kind, self.mode, "CREATED"))
+                db.execute("INSERT OR IGNORE INTO runs(run_id,workflow_id,kind,mode,phase,wait_seconds) VALUES(?,?,?,?,?,?)",
+                           (run_id, workflow_id, kind, self.mode, "CREATED", json.dumps(self._wait_seconds(run))))
             if checkpoint_stage is not None:
                 if previous and previous["phase"] != "CREATED":
                     raise ValueError("A startup checkpoint must be armed before scheduling")
@@ -256,13 +258,24 @@ class V2WorkflowEngine:
                 if previous and previous["phase"] != "CREATED":
                     return workflow_id
                 if self.client.get_workflow_state(workflow_id) is None:
+                    wait_seconds = self._wait_seconds(run)
                     self.client.schedule_new_workflow(self._workflows[kind], instance_id=workflow_id,
-                        input={"run_id": run_id, "referral_seconds": self.seconds["referral"],
-                               "followup_seconds": self.seconds["followup"]})
+                        input={"run_id": run_id, "referral_seconds": wait_seconds["referral"],
+                               "followup_seconds": wait_seconds["followup"]})
                 self._phase(run_id, "SCHEDULED")
             else:
                 self.tick()
         return workflow_id
+
+    def _wait_seconds(self, run):
+        values = run.get("wait_seconds")
+        if values is None:
+            return self.seconds
+        if (not isinstance(values, dict) or set(values) != {"referral", "followup"}
+                or any(type(v) not in {int, float} for v in values.values())
+                or values["referral"] < 172800 or values["followup"] < 3600):
+            raise ValueError("Private workflow waiting periods must use normal durable timers")
+        return values
 
     def event(self, run_id, name, payload=None):
         _identifier(run_id)
@@ -472,7 +485,8 @@ class V2WorkflowEngine:
                                 pending = db.execute("SELECT deadline,cursor FROM runs WHERE run_id=?", (run_id,)).fetchone()
                             deadline = pending["deadline"] if pending["cursor"] == position else None
                             if not deadline:
-                                deadline = iso(now + timedelta(seconds=self.seconds[command["timer"]]))
+                                seconds = json.loads(run["wait_seconds"]) if run.get("wait_seconds") else self.seconds
+                                deadline = iso(now + timedelta(seconds=seconds[command["timer"]]))
                                 waiting = self._execute(run_id,_activity("transition",command["transition"],deadline=deadline))
                                 if command["timer"] == "followup" and waiting["status"] == "RESPONSE_RECEIVED":
                                     result = {"event_ref": None,"response_received":True}

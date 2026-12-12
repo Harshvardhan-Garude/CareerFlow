@@ -1,5 +1,6 @@
 """Loopback V2 dashboard API. Raw private values never enter workflow inputs."""
 from pathlib import Path
+import re
 import uuid
 
 from fastapi import APIRouter, HTTPException, Request
@@ -155,7 +156,10 @@ def resume(request: Request, run_id: str, kind: str):
     selected = result.get({"tex": "tex_path", "pdf": "pdf_path", "log": "compile_log_path"}[kind])
     if not selected:
         raise HTTPException(404, "Artifact not available; inspect compilation status")
-    path, root = Path(selected).resolve(), (service.data_dir / "outputs" / run_id).resolve()
+    storage_key = result.get("storage_key") or run_id
+    if not isinstance(storage_key, str) or not re.fullmatch(r"[0-9a-f]{32}", storage_key):
+        raise HTTPException(404, "Artifact not available")
+    path, root = Path(selected).resolve(), (service.data_dir / "outputs" / storage_key).resolve()
     if root not in path.parents or not path.is_file():
         raise HTTPException(404, "Artifact not available")
     return FileResponse(path, filename="tailored-resume." + kind, media_type="application/pdf" if kind == "pdf" else "text/plain")

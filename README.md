@@ -1,5 +1,9 @@
 # CareerFlow
 
+> **V3 development after the hackathon:** work continues on `codex/careerflow-v3`. The recorded submission is preserved at [the stable V2 tag](https://github.com/Harshvardhan-Garude/CareerFlow/tree/careerflow-hackathon-v2-2026-12-11) (`021ecae`). New work and its limits are reported separately in [Product results](docs/PRODUCT_RESULTS.md) and [Portfolio](docs/PORTFOLIO.md); historical V1/V2 evidence below remains unchanged.
+>
+> V3 verification: eight employer-verified shortlist jobs, three explicitly approved private preparations with compiled PDFs, six unsent drafts, and 470 passing tests. See the [safe synthetic dashboard screenshot](docs/assets/v3-synthetic-dashboard.jpg) and [synthetic PDF example](docs/assets/v3-synthetic-resume.pdf); these public examples contain no private V3 results. Recurring scheduling remains disabled.
+
 **Choose the right job, the right order, and the right moment—and keep the search moving after a worker crashes.**
 
 CareerFlow is a durable job-search strategy agent built for Durable Agents Hack Day. It ranks opportunities against verified candidate evidence, checks company application rules and prior submissions, prepares grounded materials, waits for referrals and approval, and tracks the application through follow-up.

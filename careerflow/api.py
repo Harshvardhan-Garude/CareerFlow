@@ -63,6 +63,25 @@ def create_app(settings: Settings | None = None):
                        resume_renderer=resume_manager.render)
         v2_engine = V2WorkflowEngine(v2, host_engine=engine, referral_seconds=cfg.referral_seconds,
                                      followup_seconds=cfg.followup_seconds, demo=cfg.demo)
+        from .v3_discovery import V3DiscoveryService
+        from .v3_workflows import V3WorkflowEngine, V3MailWorkflowEngine
+        from .v3_mail import V3MailService
+        from .v3_research import V3ResearchService
+        from .v3_sources import V3Sources
+        from .v3_schedule import V3ScheduleService, V3ScheduleWorkflowEngine
+        v3_sources = V3Sources(v2.discovery, data_dir=v2_dir / "v3-sources")
+        v3_discovery = V3DiscoveryService(v2, source=v3_sources)
+        v3_engine = V3WorkflowEngine(v3_discovery, host_engine=engine)
+        app.state.v3_discovery, app.state.v3_engine = v3_discovery, v3_engine
+        v3_mail = V3MailService(v2, event_flusher=v2_engine.flush_pending_mail_events,
+                               job_importer=v3_discovery._import_strongest)
+        v3_mail_engine = V3MailWorkflowEngine(v3_mail, host_engine=engine)
+        app.state.v3_mail, app.state.v3_mail_engine = v3_mail, v3_mail_engine
+        app.state.v3_sources = v3_sources
+        v3_schedule = V3ScheduleService(v3_discovery, v3_mail)
+        v3_schedule_engine = V3ScheduleWorkflowEngine(v3_schedule, host_engine=engine)
+        app.state.v3_schedule, app.state.v3_schedule_engine = v3_schedule, v3_schedule_engine
+        app.state.v3_research = V3ResearchService(v2, memory_mode=cfg.memory_mode)
         app.state.v2, app.state.v2_engine, app.state.resume_manager = v2, v2_engine, resume_manager
         app.state.cfg, app.state.service, app.state.engine, app.state.memory = cfg, service, engine, memory
         await asyncio.to_thread(engine.start_worker)
@@ -72,6 +91,9 @@ def create_app(settings: Settings | None = None):
                 try:
                     await asyncio.to_thread(engine.tick)
                     await asyncio.to_thread(v2_engine.tick)
+                    await asyncio.to_thread(v3_engine.tick)
+                    await asyncio.to_thread(v3_mail_engine.tick)
+                    await asyncio.to_thread(v3_schedule_engine.tick)
                 except Exception:
                     import logging
                     logging.getLogger("careerflow").exception("Local simulator tick failed")
@@ -87,12 +109,15 @@ def create_app(settings: Settings | None = None):
                 except asyncio.CancelledError:
                     pass
             await asyncio.to_thread(engine.stop_worker)
+            app.state.v3_research.close()
             v2.close()
             memory.close()
 
-    app = FastAPI(title="CareerFlow", version="0.2.0", lifespan=lifespan)
+    app = FastAPI(title="CareerFlow", version="0.3.0", lifespan=lifespan)
     from .v2_api import router as v2_router
     app.include_router(v2_router)
+    from .v3_api import router as v3_router
+    app.include_router(v3_router)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 
     @app.middleware("http")
@@ -246,6 +271,10 @@ def create_app(settings: Settings | None = None):
     @app.get("/v2", include_in_schema=False)
     def v2_dashboard():
         return FileResponse(static / "v2.html")
+
+    @app.get("/v3", include_in_schema=False)
+    def v3_dashboard():
+        return FileResponse(static / "v3.html")
 
     return app
 
